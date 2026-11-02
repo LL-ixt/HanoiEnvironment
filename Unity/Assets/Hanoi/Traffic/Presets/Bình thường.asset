@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0df6f3f230ef4314d9cb8dace80c08d2, type: 3}
+  m_Name: "B\xECnh th\u01B0\u1EDDng"
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficPreset
+  moto:
+    maxKmh: 40
+    limitFactor: 1
+    factorMin: 0.65
+    factorMax: 1
+    accel: 1.6
+    brake: 2.5
+    headway: 0.9
+    minGap: 1
+    sideGap: 1
+    patience: 6
+    straightBias: 4
+    lateralSpeed: 0.6
+  car:
+    maxKmh: 45
+    limitFactor: 1
+    factorMin: 0.75
+    factorMax: 1
+    accel: 1.6
+    brake: 2.5
+    headway: 0.9
+    minGap: 1
+    sideGap: 1.7
+    patience: 6
+    straightBias: 4
+    lateralSpeed: 0.6
+  targetCount: 40
+  carShare: 0.15
+  spawnInterval: {x: 1, y: 2.5}

@@ -530,6 +530,7 @@ public static class FlyoverBuilder
         var root = new GameObject("Flyovers");
         SceneManager.MoveGameObjectToScene(root, scene);
         foreach (var f in flys) BuildOne(f, roadY, root.transform, M);
+        MapTags.TagScene(scene);
         AssetDatabase.SaveAssets();
         EditorSceneManager.SaveScene(scene, ScenePath);
     }

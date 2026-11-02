@@ -380,6 +380,7 @@ public static class CityPlacer
             treesTotal += PlaceTrees(scene, c.tree, cross.WalkY);
             motosTotal += PlaceMotos(scene, c.moto, cross.WalkY, c.ix * 1000 + c.iy);
             propsTotal += PlaceProps(scene, c.prop, cross.WalkY);
+            MapTags.TagScene(scene);
             EditorSceneManager.SaveScene(scene, path);
             main.Add(new CityChunks.Chunk
             {
@@ -504,6 +505,7 @@ public static class CityPlacer
         reg.chunks = chunks;
         reg.loadMetro = CityTarget.IsMain;           // the metro scene is laid out on the main map
         reg.gameObject.AddComponent<ChunkStreamer>();
+        MapTags.TagScene(scene);
         EditorSceneManager.SaveScene(scene, MainScene);
         HanoiLighting.BakeEnvironment();
         EditorSceneManager.SaveScene(scene, MainScene);

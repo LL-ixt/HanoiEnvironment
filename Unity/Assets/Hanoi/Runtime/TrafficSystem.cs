@@ -10,8 +10,10 @@ using UnityEngine;
 ///    that overlaps it sideways, so two bikes can ride side by side;
 ///  - junctions without lights: a vehicle reserves its link when it must stop or go (stopping distance + margin);
 ///    a link whose conflicting links (cross / merge) are held by someone else is a stop line; waiting more than
-///    waitLimit s forces the entry (no gridlock);
-///  - speeds: 26-40 km/h (random factor) limited by the lane / link speed (curves);
+///    TrafficProfile.patience s forces the entry (no gridlock);
+///  - speeds: random factor of the profile's max speed, limited by the lane / link speed (curves);
+///  - behaviour per vehicle kind: motoProfile / carProfile (Plan TB), read every step, editable live in the window
+///    Hanoi/Flyover Test/Traffic/Behaviour;
 ///  - spawn at the lanes that enter at the map edge, despawn at the exits; every spawn re-rolls bike paint,
 ///    shirt and helmet from the pooled materials;
 ///  - each bike is placed from its two axle points on the lane (slopes of the flyover), leans / steers with the
@@ -42,13 +44,11 @@ public class TrafficSystem : MonoBehaviour
     public int targetCount = 40;
     public int seed = 7;
     public Vector2 spawnInterval = new Vector2(1f, 2.5f);
-    public float waitLimit = 6f;
+    public TrafficProfile motoProfile = TrafficProfile.Moto(), carProfile = TrafficProfile.Car();
     [Tooltip("Count vehicles in contact (statistics only, O(N^2): off in play mode, on in the editor tests).")]
     public bool measure = true;
 
-    // IDM
-    const float A = 1.6f, B = 2.5f, T = 0.9f, S0 = 1.0f, BikeLen = 1.9f, CarLen = 4.6f;
-    const float BikeMax = 40f / 3.6f, CarMax = 45f / 3.6f, LatGap = 1.0f, CarLatGap = 1.7f;
+    const float BikeLen = 1.9f, CarLen = 4.6f;
     const float JunctionZone = 15f;       // m before a lane's end where bikes stop passing each other
     const float ShortLane = 20f;          // m: a lane this short before a junction link is looked through
     const float Margin = 0.55f;           // lane edge kept free by the lateral offsets (half bike width + a little)
@@ -57,14 +57,21 @@ public class TrafficSystem : MonoBehaviour
     {
         public Slot slot;
         public int lane = -1, next = -1, next2 = -1, prev = -1, hold = -1, hold2 = -1;   // links held: the one on / next, and a second one ahead
-        public float s, v, acc, factor, latFrac, lat, wait, steer, lean, steerT, leanT, dist;
+        public float s, v, acc, roll, latFrac, lat, wait, steer, lean, steerT, leanT, dist;
         public bool active, force, blocked, onFly, car;
         public float len = BikeLen;
     }
 
     static GameObject Go(Slot sl) => sl.car != null ? sl.car.gameObject : sl.moto.gameObject;
     static float Half(Veh a, Veh o) => 0.5f * (a.len + o.len);
-    static float MaxSpeed(Veh a) => a.car ? CarMax : BikeMax;
+    TrafficProfile P(Veh a) => a.car ? carProfile : motoProfile;
+    float SideGap(Veh a, Veh o) => Mathf.Max(P(a).sideGap, P(o).sideGap);
+    /// Speed the vehicle wants under a lane / link speed limit.
+    float Wanted(Veh a, float laneSpeed)
+    {
+        var p = P(a);
+        return Mathf.Min(laneSpeed * p.limitFactor, p.MaxSpeed) * Mathf.Lerp(p.factorMin, p.factorMax, a.roll);
+    }
 
     public Stats stats = new Stats();
     System.Random rng;
@@ -139,11 +146,11 @@ public class TrafficSystem : MonoBehaviour
         if (a == null) return false;
         a.active = true;
         a.lane = lane; a.s = s; a.prev = -1; a.hold = a.hold2 = -1; a.next2 = -1;
-        a.next = Choose(lane);
-        a.factor = a.car ? Mathf.Lerp(0.75f, 1f, (float)rng.NextDouble()) : Mathf.Lerp(0.65f, 1f, (float)rng.NextDouble());
+        a.next = Choose(lane, P(a));
+        a.roll = (float)rng.NextDouble();
         a.latFrac = a.car ? 0f : (float)(rng.NextDouble() * 2 - 1);      // cars keep the lane centre
         a.lat = a.latFrac * LatMax(lane);
-        a.v = vFrac * Mathf.Max(2.5f, Mathf.Min(net.lanes[lane].speed, MaxSpeed(a)) * a.factor);
+        a.v = vFrac * Mathf.Max(2.5f, Wanted(a, net.lanes[lane].speed));
         a.acc = a.wait = a.steer = a.lean = a.steerT = a.leanT = a.dist = 0f;
         a.force = a.blocked = false;
         a.onFly = net.lanes[lane].fly;
@@ -175,24 +182,30 @@ public class TrafficSystem : MonoBehaviour
     float LatMax(int lane) => Mathf.Max(0f, net.lanes[lane].width / 2f - Margin) * (net.lanes[lane].link ? 0.4f : 1f);   // tight inside junctions
 
     /// Next lane of `lane` for a vehicle: random, straight ahead is preferred.
-    int Choose(int lane)
+    int Choose(int lane, TrafficProfile p)
     {
         var nx = net.lanes[lane].next;
         if (nx == null || nx.Length == 0) return -1;
         float tot = 0f;
-        foreach (var n in nx) tot += Weight(n);
+        foreach (var n in nx) tot += Weight(n, p);
         float u = (float)rng.NextDouble() * tot;
-        foreach (var n in nx) { if ((u -= Weight(n)) <= 0f) return n; }
+        foreach (var n in nx) { if ((u -= Weight(n, p)) <= 0f) return n; }
         return nx[nx.Length - 1];
     }
 
-    float Weight(int lane) => Mathf.Abs(net.lanes[lane].turn) < 35f ? 4f : 1f;
+    float Weight(int lane, TrafficProfile p) => Mathf.Abs(net.lanes[lane].turn) < 35f ? p.straightBias : 1f;
 
     // ------------------------------------------------------------------ simulation
     void Start()
     {
         if (!Application.isPlaying) return;
         measure = false;
+        Restart();
+    }
+
+    /// New traffic with the current settings.
+    public void Restart()
+    {
         Init();
         Populate(Mathf.RoundToInt(targetCount * 0.8f));
     }
@@ -233,8 +246,9 @@ public class TrafficSystem : MonoBehaviour
 
     float Accel(Veh a)
     {
+        var p = P(a);
         var ln = net.lanes[a.lane];
-        float v0 = Mathf.Max(2.5f, Mathf.Min(ln.speed, MaxSpeed(a)) * a.factor);
+        float v0 = Mathf.Max(2.5f, Wanted(a, ln.speed));
         float dEnd = ln.Length - a.s;
         float ratio = 0f;
         TrafficLane nl = a.next >= 0 ? net.lanes[a.next] : null;
@@ -248,8 +262,8 @@ public class TrafficSystem : MonoBehaviour
             var o = same[i];
             if (o == a || o.s <= a.s) continue;
             // no passing side by side near the end of a lane: the paths of the junction ahead split / merge there
-            if (dEnd >= JunctionZone && Mathf.Abs(o.lat - a.lat) >= (a.car || o.car ? CarLatGap : LatGap)) continue;
-            Lead(ref ratio, a.v, o.s - a.s - Half(a, o), o.v);
+            if (dEnd >= JunctionZone && Mathf.Abs(o.lat - a.lat) >= SideGap(a, o)) continue;
+            Lead(ref ratio, p, a.v, o.s - a.s - Half(a, o), o.v);
         }
         if (a.next >= 0)
         {
@@ -257,8 +271,8 @@ public class TrafficSystem : MonoBehaviour
             for (int i = 0; i < ahead.Count; i++)
             {
                 var o = ahead[i];
-                if (Mathf.Abs(o.lat - a.lat) >= (a.car || o.car ? CarLatGap : LatGap)) continue;
-                Lead(ref ratio, a.v, dEnd + o.s - Half(a, o), o.v);
+                if (Mathf.Abs(o.lat - a.lat) >= SideGap(a, o)) continue;
+                Lead(ref ratio, p, a.v, dEnd + o.s - Half(a, o), o.v);
             }
             if (atSplit)
             {
@@ -267,7 +281,7 @@ public class TrafficSystem : MonoBehaviour
                 {
                     if (sib == a.next) continue;
                     var other = byLane[sib];
-                    for (int i = 0; i < other.Count; i++) Lead(ref ratio, a.v, dEnd + other[i].s - Half(a, other[i]), other[i].v);
+                    for (int i = 0; i < other.Count; i++) Lead(ref ratio, p, a.v, dEnd + other[i].s - Half(a, other[i]), other[i].v);
                 }
             }
         }
@@ -277,38 +291,38 @@ public class TrafficSystem : MonoBehaviour
             for (int i = 0; i < past.Count; i++)
             {
                 var o = past[i];
-                if (Mathf.Abs(o.lat - a.lat) >= (a.car || o.car ? CarLatGap : LatGap)) continue;
-                Lead(ref ratio, a.v, dEnd + nl.Length + o.s - Half(a, o), o.v);
+                if (Mathf.Abs(o.lat - a.lat) >= SideGap(a, o)) continue;
+                Lead(ref ratio, p, a.v, dEnd + nl.Length + o.s - Half(a, o), o.v);
             }
         }
         a.blocked = false;
         if (nl != null)
         {
-            float vn = Mathf.Min(nl.speed, MaxSpeed(a)) * a.factor;    // slow down for the curve / lane ahead
-            if (vn < a.v) Lead(ref ratio, a.v, dEnd - 0.5f * a.len, vn);
+            float vn = Wanted(a, nl.speed);    // slow down for the curve / lane ahead
+            if (vn < a.v) Lead(ref ratio, p, a.v, dEnd - 0.5f * a.len, vn);
             // the junction ahead: its link is the next lane, or the one after a short lane between two junctions
             int tgt = -1;
             float dStop = dEnd;
             if (nl.link) tgt = a.next;
             else if (nl.Length < ShortLane && nl.next.Length > 0)
             {
-                if (a.next2 < 0) a.next2 = Choose(a.next);
+                if (a.next2 < 0) a.next2 = Choose(a.next, p);
                 if (a.next2 >= 0 && net.lanes[a.next2].link) { tgt = a.next2; dStop = dEnd + nl.Length; }
             }
-            if (tgt >= 0 && a.hold != tgt && a.hold2 != tgt && dStop < a.v * a.v / (2f * B) + 3f)
+            if (tgt >= 0 && a.hold != tgt && a.hold2 != tgt && dStop < a.v * a.v / (2f * p.brake) + 3f)
             {
                 if (a.force || CanEnter(tgt)) { Reserve(a, tgt); if (a.force) stats.forced++; }
-                else { a.blocked = true; Lead(ref ratio, a.v, dStop - 0.5f * a.len - 0.1f, 0f); }
+                else { a.blocked = true; Lead(ref ratio, p, a.v, dStop - 0.5f * a.len - 0.1f, 0f); }
             }
         }
         float free = 1f - Mathf.Pow(a.v / v0, 4f);
-        return Mathf.Clamp(A * (free - ratio * ratio), -7f, A);
+        return Mathf.Clamp(p.accel * (free - ratio * ratio), -7f, p.accel);
     }
 
-    static void Lead(ref float ratio, float v, float gap, float vl)
+    static void Lead(ref float ratio, TrafficProfile p, float v, float gap, float vl)
     {
         gap = Mathf.Max(gap, 0.1f);
-        float star = S0 + Mathf.Max(0f, v * T + v * (v - vl) / (2f * Mathf.Sqrt(A * B)));
+        float star = p.minGap + Mathf.Max(0f, v * p.headway + v * (v - vl) / (2f * Mathf.Sqrt(p.accel * p.brake)));
         ratio = Mathf.Max(ratio, star / gap);
     }
 
@@ -334,7 +348,7 @@ public class TrafficSystem : MonoBehaviour
         {
             a.wait += dt;
             stats.maxWait = Mathf.Max(stats.maxWait, a.wait);
-            if (a.wait > waitLimit && !a.force)
+            if (a.wait > P(a).patience && !a.force)
             {
                 a.force = true;
                 if (stats.overlaps.Count < 14)
@@ -357,7 +371,7 @@ public class TrafficSystem : MonoBehaviour
             a.prev = a.lane;
             a.lane = a.next;
             ln = net.lanes[a.lane];
-            a.next = a.next2 >= 0 ? a.next2 : Choose(a.lane);
+            a.next = a.next2 >= 0 ? a.next2 : Choose(a.lane, P(a));
             a.next2 = -1;
             if (ln.link && a.hold != a.lane)                                      // could not stop in time
             {
@@ -367,7 +381,7 @@ public class TrafficSystem : MonoBehaviour
             if (ln.fly && !a.onFly) stats.flyEnters++;
             a.onFly = ln.fly;
         }
-        a.lat = Mathf.MoveTowards(a.lat, a.latFrac * LatMax(a.lane), 0.6f * dt);
+        a.lat = Mathf.MoveTowards(a.lat, a.latFrac * LatMax(a.lane), P(a).lateralSpeed * dt);
         float k = net.Curvature(a.lane, a.s);
         a.steerT = a.car ? Mathf.Clamp(Mathf.Atan(a.slot.car.wheelbase * k) * Mathf.Rad2Deg, -30f, 30f) : a.slot.moto.SteerFor(k);
         a.leanT = a.car ? 0f : MotoRig.LeanFor(a.v, k);
@@ -486,6 +500,20 @@ public class TrafficSystem : MonoBehaviour
         }
         return best < float.MaxValue;
     }
+
+    // live numbers for the Behaviour window (the Stats averages need `measure`, off in play mode)
+    public float CurrentKmh
+    {
+        get
+        {
+            float sum = 0f;
+            int n = 0;
+            foreach (var a in vehs) if (a.active) { sum += a.v; n++; }
+            return n > 0 ? sum / n * 3.6f : 0f;
+        }
+    }
+
+    public int BlockedCount { get { int n = 0; foreach (var a in vehs) if (a.active && a.blocked) n++; return n; } }
 
     public int StuckCount(float seconds)
     {

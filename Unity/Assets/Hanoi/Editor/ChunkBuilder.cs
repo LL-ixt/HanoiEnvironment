@@ -230,6 +230,7 @@ public static class ChunkBuilder
             reg.chunks[i] = c;
         }
         EditorUtility.SetDirty(reg);
+        MapTags.TagScene(main);
         EditorSceneManager.SaveScene(main);
         Debug.Log($"[HLOD] {trees} trees merged as crown blobs ({missingTrees} without an HLOD mesh)");
         Debug.Log($"[HLOD] {results.Count} chunks, {totalHouses} buildings merged, {totalTris:N0} triangles in total " +

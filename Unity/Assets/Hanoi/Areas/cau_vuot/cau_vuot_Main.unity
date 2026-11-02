@@ -259,7 +259,7 @@ GameObject:
   - component: {fileID: 183152730}
   m_Layer: 0
   m_Name: cau_vuot_Chunk_01_01_HLOD
-  m_TagString: Untagged
+  m_TagString: HLOD
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4
@@ -353,7 +353,7 @@ GameObject:
   - component: {fileID: 382877268}
   m_Layer: 0
   m_Name: cau_vuot_Chunk_01_00_HLOD
-  m_TagString: Untagged
+  m_TagString: HLOD
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4
@@ -447,7 +447,7 @@ GameObject:
   - component: {fileID: 433009086}
   m_Layer: 0
   m_Name: cau_vuot_Chunk_02_00_HLOD
-  m_TagString: Untagged
+  m_TagString: HLOD
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4
@@ -677,7 +677,7 @@ GameObject:
   - component: {fileID: 765744843}
   m_Layer: 0
   m_Name: cau_vuot_Chunk_02_01_HLOD
-  m_TagString: Untagged
+  m_TagString: HLOD
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4
@@ -819,7 +819,7 @@ GameObject:
   - component: {fileID: 1239753890}
   m_Layer: 0
   m_Name: cau_vuot_Chunk_00_00_HLOD
-  m_TagString: Untagged
+  m_TagString: HLOD
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4
@@ -1087,7 +1087,7 @@ GameObject:
   - component: {fileID: 1375073041}
   m_Layer: 0
   m_Name: cau_vuot_Chunk_00_01_HLOD
-  m_TagString: Untagged
+  m_TagString: HLOD
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4
@@ -1182,7 +1182,7 @@ GameObject:
   - component: {fileID: 2098646122}
   m_Layer: 0
   m_Name: BlockGround
-  m_TagString: Untagged
+  m_TagString: BlockGround
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -131,6 +131,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_R_20_L68.0_6.9
       objectReference: {fileID: 0}
+    - target: {fileID: 2767351561927512574, guid: b48cd3a8bce0d9546b880070970634e7, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     - target: {fileID: 3255059343095073604, guid: b48cd3a8bce0d9546b880070970634e7, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.7
@@ -273,6 +277,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_L_15_L144.7_28.5
       objectReference: {fileID: 0}
+    - target: {fileID: 3281192264503284214, guid: 9dbdd5670fe74594893689a3698b6f98, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -320,7 +328,7 @@ GameObject:
   - component: {fileID: 27888114}
   m_Layer: 0
   m_Name: cau_vuot_Chunk_01_00_Road
-  m_TagString: Untagged
+  m_TagString: Road
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4
@@ -408,6 +416,10 @@ PrefabInstance:
     - target: {fileID: 4980673464392766284, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
       propertyPath: m_Name
       value: TW_T3_15F_Bw858242839
+      objectReference: {fileID: 0}
+    - target: {fileID: 4980673464392766284, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
+      propertyPath: m_TagString
+      value: BuildingTower
       objectReference: {fileID: 0}
     - target: {fileID: 5644479882225781238, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
       propertyPath: m_LocalScale.x
@@ -555,6 +567,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_R_18_L0.9_-105.3
       objectReference: {fileID: 0}
+    - target: {fileID: 2966419644803050028, guid: fa723266c429b8640b31d0f7b76d46eb, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -648,6 +664,10 @@ PrefabInstance:
     - target: {fileID: 5425077500377192631, guid: 6bacfe485b0829a489e9b76918785f26, type: 3}
       propertyPath: m_Name
       value: TH_D09_C_00_L161.8_-59.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5425077500377192631, guid: 6bacfe485b0829a489e9b76918785f26, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -743,6 +763,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_L_15_L82.4_-38.9
       objectReference: {fileID: 0}
+    - target: {fileID: 3281192264503284214, guid: 9dbdd5670fe74594893689a3698b6f98, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -788,6 +812,10 @@ PrefabInstance:
     - target: {fileID: 5766528936422069631, guid: 58d48b0a88df3dd4a8115dec74580cf6, type: 3}
       propertyPath: m_Name
       value: TH_D12_L_14_L107.0_-105.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5766528936422069631, guid: 58d48b0a88df3dd4a8115dec74580cf6, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 6578918132948307909, guid: 58d48b0a88df3dd4a8115dec74580cf6, type: 3}
       propertyPath: m_LocalScale.x
@@ -883,6 +911,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_R_19_L153.2_-67.7
       objectReference: {fileID: 0}
+    - target: {fileID: 8091076011208153646, guid: a1ebbd3705c05694e93672f4d43a7b72, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     - target: {fileID: 8863812420373528724, guid: a1ebbd3705c05694e93672f4d43a7b72, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.1
@@ -977,6 +1009,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Sau_0_024
       objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.118
@@ -1050,6 +1086,10 @@ PrefabInstance:
     - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_Name
       value: TR_Bang_0_038
+      objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
@@ -1173,6 +1213,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_07_L122.4_48.7
       objectReference: {fileID: 0}
+    - target: {fileID: 6748323786880746419, guid: 2a1f92f00efd5d040ab4f09db6df6aff, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1267,6 +1311,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_02_L28.6_-99.4
       objectReference: {fileID: 0}
+    - target: {fileID: 7878820069626212728, guid: 9cd0e740e24cd384fa78e5af9a0f9aa0, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1312,6 +1360,10 @@ PrefabInstance:
     - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_Name
       value: TR_Bang_0_036
+      objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
@@ -1386,6 +1438,10 @@ PrefabInstance:
     - target: {fileID: 1594106967923168251, guid: 82a9fe88f60b2f04c897f9642d4ade3e, type: 3}
       propertyPath: m_Name
       value: TH_D12_C_02_L39.6_-59.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1594106967923168251, guid: 82a9fe88f60b2f04c897f9642d4ade3e, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 2113515868342798657, guid: 82a9fe88f60b2f04c897f9642d4ade3e, type: 3}
       propertyPath: m_LocalScale.x
@@ -1529,6 +1585,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_00_L26.1_-69.8
       objectReference: {fileID: 0}
+    - target: {fileID: 5425077500377192631, guid: 6bacfe485b0829a489e9b76918785f26, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1623,6 +1683,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_05_L181.4_-133.2
       objectReference: {fileID: 0}
+    - target: {fileID: 5202318305300258271, guid: fdece64abe3e88049a5312f7ae873ee1, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1668,6 +1732,10 @@ PrefabInstance:
     - target: {fileID: 7149529215572566854, guid: c02229aceed9e454980184d87536a16a, type: 3}
       propertyPath: m_Name
       value: TH_D12_C_10_L61.5_1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149529215572566854, guid: c02229aceed9e454980184d87536a16a, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 7526617089831516668, guid: c02229aceed9e454980184d87536a16a, type: 3}
       propertyPath: m_LocalScale.x
@@ -1763,6 +1831,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_R_20_L24.3_-29.4
       objectReference: {fileID: 0}
+    - target: {fileID: 2333552587479702595, guid: 32bedb2b35f73c748895d8df621a5e80, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     - target: {fileID: 3110194152526808825, guid: 32bedb2b35f73c748895d8df621a5e80, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.1475
@@ -1856,6 +1928,10 @@ PrefabInstance:
     - target: {fileID: 8091076011208153646, guid: a1ebbd3705c05694e93672f4d43a7b72, type: 3}
       propertyPath: m_Name
       value: TH_D12_R_19_L76.8_-32.0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8091076011208153646, guid: a1ebbd3705c05694e93672f4d43a7b72, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 8863812420373528724, guid: a1ebbd3705c05694e93672f4d43a7b72, type: 3}
       propertyPath: m_LocalScale.x
@@ -1951,6 +2027,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Sau_0_015
       objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.985
@@ -2025,6 +2105,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Sau_0_025
       objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.905
@@ -2098,6 +2182,10 @@ PrefabInstance:
     - target: {fileID: 5887137267220902469, guid: 814942b9c6f390449b6b38b91112c0b5, type: 3}
       propertyPath: m_Name
       value: TH_D09_C_06_L57.2_-108.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5887137267220902469, guid: 814942b9c6f390449b6b38b91112c0b5, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 6555130595047516415, guid: 814942b9c6f390449b6b38b91112c0b5, type: 3}
       propertyPath: m_LocalScale.x
@@ -2193,6 +2281,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Sau_0_041
       objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.936
@@ -2267,6 +2359,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Bang_0_004
       objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.009
@@ -2340,6 +2436,10 @@ PrefabInstance:
     - target: {fileID: 2767351561927512574, guid: b48cd3a8bce0d9546b880070970634e7, type: 3}
       propertyPath: m_Name
       value: TH_D12_R_20_L90.0_-137.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2767351561927512574, guid: b48cd3a8bce0d9546b880070970634e7, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 3255059343095073604, guid: b48cd3a8bce0d9546b880070970634e7, type: 3}
       propertyPath: m_LocalScale.x
@@ -2483,6 +2583,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_R_18_L188.7_-33.6
       objectReference: {fileID: 0}
+    - target: {fileID: 2966419644803050028, guid: fa723266c429b8640b31d0f7b76d46eb, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2528,6 +2632,10 @@ PrefabInstance:
     - target: {fileID: 1519377355190162551, guid: fb5614b36adf00e48a9d754b8c29a004, type: 3}
       propertyPath: m_Name
       value: TH_D12_C_09_L48.4_-9.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519377355190162551, guid: fb5614b36adf00e48a9d754b8c29a004, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 2188249188713729741, guid: fb5614b36adf00e48a9d754b8c29a004, type: 3}
       propertyPath: m_LocalScale.x
@@ -2622,6 +2730,10 @@ PrefabInstance:
     - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_Name
       value: TR_Sau_0_017
+      objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
@@ -2745,6 +2857,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_R_18_L86.8_-117.3
       objectReference: {fileID: 0}
+    - target: {fileID: 6852213970082123254, guid: d1c0885709348a14d943f8cee11fb7d7, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2838,6 +2954,10 @@ PrefabInstance:
     - target: {fileID: 5477416049809122527, guid: 09b5cd6975bd56b4a8d82a484b734d7d, type: 3}
       propertyPath: m_Name
       value: TH_D12_R_21_L86.7_-133.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5477416049809122527, guid: 09b5cd6975bd56b4a8d82a484b734d7d, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2933,6 +3053,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_00_L95.9_-71.8
       objectReference: {fileID: 0}
+    - target: {fileID: 1916247563419978168, guid: 31bc1b5cf87010d4ba3335fe86f96c2a, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3027,6 +3151,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_L_13_L36.2_-115.5
       objectReference: {fileID: 0}
+    - target: {fileID: 6428033232647610328, guid: 6b21330c2fc792843baa017afa2fa2f2, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3072,6 +3200,10 @@ PrefabInstance:
     - target: {fileID: 4647701714187692535, guid: 3d425aaa736c01b428554f8329ac6fb0, type: 3}
       propertyPath: m_Name
       value: TH_D09_C_01_L70.0_-112.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4647701714187692535, guid: 3d425aaa736c01b428554f8329ac6fb0, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 5418996629603742541, guid: 3d425aaa736c01b428554f8329ac6fb0, type: 3}
       propertyPath: m_LocalScale.x
@@ -3215,6 +3347,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_00_L55.0_31.3
       objectReference: {fileID: 0}
+    - target: {fileID: 5425077500377192631, guid: 6bacfe485b0829a489e9b76918785f26, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3309,6 +3445,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_07_L114.5_-74.7
       objectReference: {fileID: 0}
+    - target: {fileID: 6353343514978960105, guid: 10f97f116913cbb40b2a6c25fd18494e, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3354,6 +3494,10 @@ PrefabInstance:
     - target: {fileID: 2333552587479702595, guid: 32bedb2b35f73c748895d8df621a5e80, type: 3}
       propertyPath: m_Name
       value: TH_D09_R_20_L159.5_-79.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2333552587479702595, guid: 32bedb2b35f73c748895d8df621a5e80, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 3110194152526808825, guid: 32bedb2b35f73c748895d8df621a5e80, type: 3}
       propertyPath: m_LocalScale.x
@@ -3449,6 +3593,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_XaCu_0_049
       objectReference: {fileID: 0}
+    - target: {fileID: 489367664036259090, guid: 1286563a03b27744d9e16dba203e2b6e, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 973135825711792040, guid: 1286563a03b27744d9e16dba203e2b6e, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.792
@@ -3522,6 +3670,10 @@ PrefabInstance:
     - target: {fileID: 1519377355190162551, guid: fb5614b36adf00e48a9d754b8c29a004, type: 3}
       propertyPath: m_Name
       value: TH_D12_C_09_L52.6_-48.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519377355190162551, guid: fb5614b36adf00e48a9d754b8c29a004, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 2188249188713729741, guid: fb5614b36adf00e48a9d754b8c29a004, type: 3}
       propertyPath: m_LocalScale.x
@@ -3616,6 +3768,10 @@ PrefabInstance:
     - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_Name
       value: TR_Sau_0_047
+      objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
@@ -3739,6 +3895,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_07_L49.4_-51.2
       objectReference: {fileID: 0}
+    - target: {fileID: 6748323786880746419, guid: 2a1f92f00efd5d040ab4f09db6df6aff, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3784,6 +3944,10 @@ PrefabInstance:
     - target: {fileID: 3510155985650131768, guid: 044914c5464edb746a1edc37cc14e0ee, type: 3}
       propertyPath: m_Name
       value: TR_HoaSua_0_033
+      objectReference: {fileID: 0}
+    - target: {fileID: 3510155985650131768, guid: 044914c5464edb746a1edc37cc14e0ee, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 4322686988828506498, guid: 044914c5464edb746a1edc37cc14e0ee, type: 3}
       propertyPath: m_LocalScale.x
@@ -3860,7 +4024,7 @@ GameObject:
   - component: {fileID: 413128113}
   m_Layer: 0
   m_Name: cau_vuot_Chunk_01_00_Sidewalk
-  m_TagString: Untagged
+  m_TagString: Sidewalk
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4
@@ -3997,6 +4161,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_10_L42.4_-56.9
       objectReference: {fileID: 0}
+    - target: {fileID: 5750251531302210205, guid: 3f11639e7f6e621448e71d602bd97119, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4090,6 +4258,10 @@ PrefabInstance:
     - target: {fileID: 1916247563419978168, guid: 31bc1b5cf87010d4ba3335fe86f96c2a, type: 3}
       propertyPath: m_Name
       value: TH_D12_C_00_L167.2_-123.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1916247563419978168, guid: 31bc1b5cf87010d4ba3335fe86f96c2a, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4185,6 +4357,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_07_L113.0_-71.0
       objectReference: {fileID: 0}
+    - target: {fileID: 6748323786880746419, guid: 2a1f92f00efd5d040ab4f09db6df6aff, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4279,6 +4455,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_R_18_L174.2_-0.4
       objectReference: {fileID: 0}
+    - target: {fileID: 6852213970082123254, guid: d1c0885709348a14d943f8cee11fb7d7, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4324,6 +4504,10 @@ PrefabInstance:
     - target: {fileID: 489367664036259090, guid: 1286563a03b27744d9e16dba203e2b6e, type: 3}
       propertyPath: m_Name
       value: TR_XaCu_0_052
+      objectReference: {fileID: 0}
+    - target: {fileID: 489367664036259090, guid: 1286563a03b27744d9e16dba203e2b6e, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 973135825711792040, guid: 1286563a03b27744d9e16dba203e2b6e, type: 3}
       propertyPath: m_LocalScale.x
@@ -4398,6 +4582,10 @@ PrefabInstance:
     - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_Name
       value: TR_Sau_0_019
+      objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
@@ -4521,6 +4709,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_L_15_L91.3_-133.7
       objectReference: {fileID: 0}
+    - target: {fileID: 4551791285273147984, guid: 233c2ea722ced344c8761337effcb157, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4566,6 +4758,10 @@ PrefabInstance:
     - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_Name
       value: TR_Sau_0_056
+      objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
@@ -4641,6 +4837,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Sau_0_026
       objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.865
@@ -4714,6 +4914,10 @@ PrefabInstance:
     - target: {fileID: 1594106967923168251, guid: 82a9fe88f60b2f04c897f9642d4ade3e, type: 3}
       propertyPath: m_Name
       value: TH_D12_C_02_L41.2_-103.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1594106967923168251, guid: 82a9fe88f60b2f04c897f9642d4ade3e, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 2113515868342798657, guid: 82a9fe88f60b2f04c897f9642d4ade3e, type: 3}
       propertyPath: m_LocalScale.x
@@ -4857,6 +5061,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_06_L92.4_37.4
       objectReference: {fileID: 0}
+    - target: {fileID: 581075547311640790, guid: 08a589d04e7155e4fae6280990dbc530, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4902,6 +5110,10 @@ PrefabInstance:
     - target: {fileID: 489367664036259090, guid: 1286563a03b27744d9e16dba203e2b6e, type: 3}
       propertyPath: m_Name
       value: TR_XaCu_0_046
+      objectReference: {fileID: 0}
+    - target: {fileID: 489367664036259090, guid: 1286563a03b27744d9e16dba203e2b6e, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 973135825711792040, guid: 1286563a03b27744d9e16dba203e2b6e, type: 3}
       propertyPath: m_LocalScale.x
@@ -4976,6 +5188,10 @@ PrefabInstance:
     - target: {fileID: 5887137267220902469, guid: 814942b9c6f390449b6b38b91112c0b5, type: 3}
       propertyPath: m_Name
       value: TH_D09_C_06_L51.6_-6.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5887137267220902469, guid: 814942b9c6f390449b6b38b91112c0b5, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 6555130595047516415, guid: 814942b9c6f390449b6b38b91112c0b5, type: 3}
       propertyPath: m_LocalScale.x
@@ -5071,6 +5287,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_04_L177.0_2.0
       objectReference: {fileID: 0}
+    - target: {fileID: 2540318055263010654, guid: b0ac24121d0ae6347a98f5589c65090e, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     - target: {fileID: 2885353134589617636, guid: b0ac24121d0ae6347a98f5589c65090e, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.92
@@ -5164,6 +5384,10 @@ PrefabInstance:
     - target: {fileID: 5766528936422069631, guid: 58d48b0a88df3dd4a8115dec74580cf6, type: 3}
       propertyPath: m_Name
       value: TH_D12_L_14_L117.4_-116.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5766528936422069631, guid: 58d48b0a88df3dd4a8115dec74580cf6, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 6578918132948307909, guid: 58d48b0a88df3dd4a8115dec74580cf6, type: 3}
       propertyPath: m_LocalScale.x
@@ -5259,6 +5483,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Sau_0_054
       objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.94
@@ -5332,6 +5560,10 @@ PrefabInstance:
     - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_Name
       value: TR_Sau_0_042
+      objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
@@ -5455,6 +5687,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_07_L41.3_-15.2
       objectReference: {fileID: 0}
+    - target: {fileID: 6353343514978960105, guid: 10f97f116913cbb40b2a6c25fd18494e, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5500,6 +5736,10 @@ PrefabInstance:
     - target: {fileID: 8256475323947874033, guid: 69b91548cf7ff46449acb38da56a01f0, type: 3}
       propertyPath: m_Name
       value: TH_D12_R_17_L164.1_-107.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8256475323947874033, guid: 69b91548cf7ff46449acb38da56a01f0, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 8781795125035576395, guid: 69b91548cf7ff46449acb38da56a01f0, type: 3}
       propertyPath: m_LocalScale.x
@@ -5595,6 +5835,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Sau_0_028
       objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.934
@@ -5668,6 +5912,10 @@ PrefabInstance:
     - target: {fileID: 7149529215572566854, guid: c02229aceed9e454980184d87536a16a, type: 3}
       propertyPath: m_Name
       value: TH_D12_C_10_L91.9_-59.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149529215572566854, guid: c02229aceed9e454980184d87536a16a, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 7526617089831516668, guid: c02229aceed9e454980184d87536a16a, type: 3}
       propertyPath: m_LocalScale.x
@@ -5811,6 +6059,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_05_L61.4_-109.5
       objectReference: {fileID: 0}
+    - target: {fileID: 7783212631329457299, guid: adb6d7521c366d249a38ef97facf5912, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5904,6 +6156,10 @@ PrefabInstance:
     - target: {fileID: 6901934437339208305, guid: 589ebccc577c39041ae7e506e6d8096a, type: 3}
       propertyPath: m_Name
       value: TH_D12_C_03_L78.4_-114.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901934437339208305, guid: 589ebccc577c39041ae7e506e6d8096a, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5999,6 +6255,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_00_L116.0_43.4
       objectReference: {fileID: 0}
+    - target: {fileID: 5425077500377192631, guid: 6bacfe485b0829a489e9b76918785f26, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6044,6 +6304,10 @@ PrefabInstance:
     - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_Name
       value: TR_Bang_0_000
+      objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
@@ -6345,6 +6609,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_L_13_L9.2_-83.0
       objectReference: {fileID: 0}
+    - target: {fileID: 6428033232647610328, guid: 6b21330c2fc792843baa017afa2fa2f2, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6390,6 +6658,10 @@ PrefabInstance:
     - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_Name
       value: TR_Sau_0_013
+      objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
@@ -6513,6 +6785,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_R_21_L121.0_-129.4
       objectReference: {fileID: 0}
+    - target: {fileID: 5477416049809122527, guid: 09b5cd6975bd56b4a8d82a484b734d7d, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6607,6 +6883,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_R_18_L52.9_34.6
       objectReference: {fileID: 0}
+    - target: {fileID: 6852213970082123254, guid: d1c0885709348a14d943f8cee11fb7d7, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6652,6 +6932,10 @@ PrefabInstance:
     - target: {fileID: 1519377355190162551, guid: fb5614b36adf00e48a9d754b8c29a004, type: 3}
       propertyPath: m_Name
       value: TH_D12_C_09_L93.1_-63.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519377355190162551, guid: fb5614b36adf00e48a9d754b8c29a004, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 2188249188713729741, guid: fb5614b36adf00e48a9d754b8c29a004, type: 3}
       propertyPath: m_LocalScale.x
@@ -6746,6 +7030,10 @@ PrefabInstance:
     - target: {fileID: 2767351561927512574, guid: b48cd3a8bce0d9546b880070970634e7, type: 3}
       propertyPath: m_Name
       value: TH_D12_R_20_L179.8_4.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2767351561927512574, guid: b48cd3a8bce0d9546b880070970634e7, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 3255059343095073604, guid: b48cd3a8bce0d9546b880070970634e7, type: 3}
       propertyPath: m_LocalScale.x
@@ -6889,6 +7177,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_07_L185.0_-138.2
       objectReference: {fileID: 0}
+    - target: {fileID: 6748323786880746419, guid: 2a1f92f00efd5d040ab4f09db6df6aff, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6983,6 +7275,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_R_18_L120.7_-116.2
       objectReference: {fileID: 0}
+    - target: {fileID: 6852213970082123254, guid: d1c0885709348a14d943f8cee11fb7d7, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7028,6 +7324,10 @@ PrefabInstance:
     - target: {fileID: 2333552587479702595, guid: 32bedb2b35f73c748895d8df621a5e80, type: 3}
       propertyPath: m_Name
       value: TH_D09_R_20_L184.5_-141.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2333552587479702595, guid: 32bedb2b35f73c748895d8df621a5e80, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 3110194152526808825, guid: 32bedb2b35f73c748895d8df621a5e80, type: 3}
       propertyPath: m_LocalScale.x
@@ -7122,6 +7422,10 @@ PrefabInstance:
     - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_Name
       value: TR_Sau_0_039
+      objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
@@ -7245,6 +7549,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_11_L174.9_-92.2
       objectReference: {fileID: 0}
+    - target: {fileID: 7888612822940955504, guid: 98c9d31d28e15f44791d2009c8e3d079, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7290,6 +7598,10 @@ PrefabInstance:
     - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_Name
       value: TR_Bang_0_007
+      objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
@@ -7574,6 +7886,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_10_L94.5_34.2
       objectReference: {fileID: 0}
+    - target: {fileID: 7149529215572566854, guid: c02229aceed9e454980184d87536a16a, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     - target: {fileID: 7526617089831516668, guid: c02229aceed9e454980184d87536a16a, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.9275
@@ -7716,6 +8032,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_09_L49.0_-105.7
       objectReference: {fileID: 0}
+    - target: {fileID: 7530374037678646781, guid: 4d5cbc48b7394ba44818a37c32e5f8ce, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7810,6 +8130,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_01_L21.2_-110.8
       objectReference: {fileID: 0}
+    - target: {fileID: 2923374145121691074, guid: 87242057f7c81cb4ebfb048e3e296269, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7855,6 +8179,10 @@ PrefabInstance:
     - target: {fileID: 5766528936422069631, guid: 58d48b0a88df3dd4a8115dec74580cf6, type: 3}
       propertyPath: m_Name
       value: TH_D12_L_14_L93.5_-10.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5766528936422069631, guid: 58d48b0a88df3dd4a8115dec74580cf6, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 6578918132948307909, guid: 58d48b0a88df3dd4a8115dec74580cf6, type: 3}
       propertyPath: m_LocalScale.x
@@ -7998,6 +8326,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_06_L59.0_25.2
       objectReference: {fileID: 0}
+    - target: {fileID: 581075547311640790, guid: 08a589d04e7155e4fae6280990dbc530, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8091,6 +8423,10 @@ PrefabInstance:
     - target: {fileID: 4506293670272778785, guid: 82eadebf459d96741a87dbb0804f0951, type: 3}
       propertyPath: m_Name
       value: TH_D09_L_14_L98.0_-65.0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4506293670272778785, guid: 82eadebf459d96741a87dbb0804f0951, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8186,6 +8522,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_07_L22.7_-72.5
       objectReference: {fileID: 0}
+    - target: {fileID: 6353343514978960105, guid: 10f97f116913cbb40b2a6c25fd18494e, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8280,6 +8620,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_08_L158.6_-74.8
       objectReference: {fileID: 0}
+    - target: {fileID: 5760392074046968199, guid: 5daa178da61154746815f52b9794c2c4, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8325,6 +8669,10 @@ PrefabInstance:
     - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_Name
       value: TR_Bang_0_005
+      objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
@@ -8448,6 +8796,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_06_L45.2_-104.5
       objectReference: {fileID: 0}
+    - target: {fileID: 581075547311640790, guid: 08a589d04e7155e4fae6280990dbc530, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8493,6 +8845,10 @@ PrefabInstance:
     - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_Name
       value: TR_Bang_0_002
+      objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
@@ -8616,6 +8972,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_11_L90.0_41.2
       objectReference: {fileID: 0}
+    - target: {fileID: 7888612822940955504, guid: 98c9d31d28e15f44791d2009c8e3d079, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8710,6 +9070,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_09_L193.0_-76.5
       objectReference: {fileID: 0}
+    - target: {fileID: 7530374037678646781, guid: 4d5cbc48b7394ba44818a37c32e5f8ce, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8803,6 +9167,10 @@ PrefabInstance:
     - target: {fileID: 581075547311640790, guid: 08a589d04e7155e4fae6280990dbc530, type: 3}
       propertyPath: m_Name
       value: TH_D12_C_06_L90.7_-55.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 581075547311640790, guid: 08a589d04e7155e4fae6280990dbc530, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9101,6 +9469,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_L_15_L175.4_-96.0
       objectReference: {fileID: 0}
+    - target: {fileID: 4551791285273147984, guid: 233c2ea722ced344c8761337effcb157, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9195,6 +9567,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_04_L119.1_46.0
       objectReference: {fileID: 0}
+    - target: {fileID: 1923593019709565343, guid: 98a1267c004248840b468dc205f79335, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9240,6 +9616,10 @@ PrefabInstance:
     - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_Name
       value: TR_Sau_0_044
+      objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
@@ -9315,6 +9695,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Bang_0_006
       objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.995
@@ -9388,6 +9772,10 @@ PrefabInstance:
     - target: {fileID: 2840528355896910740, guid: 49af2ca1072d62248b39547ddb614d07, type: 3}
       propertyPath: m_Name
       value: TW_T1_24F_Bw1184245771
+      objectReference: {fileID: 0}
+    - target: {fileID: 2840528355896910740, guid: 49af2ca1072d62248b39547ddb614d07, type: 3}
+      propertyPath: m_TagString
+      value: BuildingTower
       objectReference: {fileID: 0}
     - target: {fileID: 3179618104918980910, guid: 49af2ca1072d62248b39547ddb614d07, type: 3}
       propertyPath: m_LocalScale.x
@@ -9531,6 +9919,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_05_L98.4_-79.5
       objectReference: {fileID: 0}
+    - target: {fileID: 5202318305300258271, guid: fdece64abe3e88049a5312f7ae873ee1, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9625,6 +10017,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_R_21_L111.7_-67.6
       objectReference: {fileID: 0}
+    - target: {fileID: 5477416049809122527, guid: 09b5cd6975bd56b4a8d82a484b734d7d, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9670,6 +10066,10 @@ PrefabInstance:
     - target: {fileID: 2540318055263010654, guid: b0ac24121d0ae6347a98f5589c65090e, type: 3}
       propertyPath: m_Name
       value: TH_D12_C_04_L185.4_-134.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2540318055263010654, guid: b0ac24121d0ae6347a98f5589c65090e, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 2885353134589617636, guid: b0ac24121d0ae6347a98f5589c65090e, type: 3}
       propertyPath: m_LocalScale.x
@@ -9764,6 +10164,10 @@ PrefabInstance:
     - target: {fileID: 8091076011208153646, guid: a1ebbd3705c05694e93672f4d43a7b72, type: 3}
       propertyPath: m_Name
       value: TH_D12_R_19_L181.9_-129.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8091076011208153646, guid: a1ebbd3705c05694e93672f4d43a7b72, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 8863812420373528724, guid: a1ebbd3705c05694e93672f4d43a7b72, type: 3}
       propertyPath: m_LocalScale.x
@@ -9907,6 +10311,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_L_15_L154.6_-75.7
       objectReference: {fileID: 0}
+    - target: {fileID: 3281192264503284214, guid: 9dbdd5670fe74594893689a3698b6f98, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9952,6 +10360,10 @@ PrefabInstance:
     - target: {fileID: 2690274832467032176, guid: 0a1b4a2eef977ff42892083a853e36d6, type: 3}
       propertyPath: m_Name
       value: TH_D12_L_12_L157.2_-66.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2690274832467032176, guid: 0a1b4a2eef977ff42892083a853e36d6, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 3323117868520743626, guid: 0a1b4a2eef977ff42892083a853e36d6, type: 3}
       propertyPath: m_LocalScale.x
@@ -10095,6 +10507,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_R_17_L92.3_-23.9
       objectReference: {fileID: 0}
+    - target: {fileID: 2121645094952094505, guid: 0a7ebcb594f15dd4a80807e8b192afd0, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10189,6 +10605,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_L_13_L148.3_-62.5
       objectReference: {fileID: 0}
+    - target: {fileID: 6428033232647610328, guid: 6b21330c2fc792843baa017afa2fa2f2, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10234,6 +10654,10 @@ PrefabInstance:
     - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_Name
       value: TR_Bang_0_032
+      objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
@@ -10357,6 +10781,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_L_16_L177.7_-98.0
       objectReference: {fileID: 0}
+    - target: {fileID: 1009428794979744247, guid: 4058a0879ba2fb7459b64d1e9073cb6c, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10402,6 +10830,10 @@ PrefabInstance:
     - target: {fileID: 8091076011208153646, guid: a1ebbd3705c05694e93672f4d43a7b72, type: 3}
       propertyPath: m_Name
       value: TH_D12_R_19_L178.8_-90.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8091076011208153646, guid: a1ebbd3705c05694e93672f4d43a7b72, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 8863812420373528724, guid: a1ebbd3705c05694e93672f4d43a7b72, type: 3}
       propertyPath: m_LocalScale.x
@@ -10497,6 +10929,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_R_17_L190.9_-79.5
       objectReference: {fileID: 0}
+    - target: {fileID: 8256475323947874033, guid: 69b91548cf7ff46449acb38da56a01f0, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     - target: {fileID: 8781795125035576395, guid: 69b91548cf7ff46449acb38da56a01f0, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.89
@@ -10590,6 +11026,10 @@ PrefabInstance:
     - target: {fileID: 2540318055263010654, guid: b0ac24121d0ae6347a98f5589c65090e, type: 3}
       propertyPath: m_Name
       value: TH_D12_C_04_L85.7_47.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2540318055263010654, guid: b0ac24121d0ae6347a98f5589c65090e, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 2885353134589617636, guid: b0ac24121d0ae6347a98f5589c65090e, type: 3}
       propertyPath: m_LocalScale.x
@@ -10733,6 +11173,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_L_16_L61.3_21.7
       objectReference: {fileID: 0}
+    - target: {fileID: 6408319162404741470, guid: f3c94fe406ea909489743c96ea80edb6, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10826,6 +11270,10 @@ PrefabInstance:
     - target: {fileID: 7888612822940955504, guid: 98c9d31d28e15f44791d2009c8e3d079, type: 3}
       propertyPath: m_Name
       value: TH_D09_C_11_L102.2_-91.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7888612822940955504, guid: 98c9d31d28e15f44791d2009c8e3d079, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10921,6 +11369,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_03_L12.7_-108.2
       objectReference: {fileID: 0}
+    - target: {fileID: 6901934437339208305, guid: 589ebccc577c39041ae7e506e6d8096a, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10966,6 +11418,10 @@ PrefabInstance:
     - target: {fileID: 3510155985650131768, guid: 044914c5464edb746a1edc37cc14e0ee, type: 3}
       propertyPath: m_Name
       value: TR_HoaSua_0_010
+      objectReference: {fileID: 0}
+    - target: {fileID: 3510155985650131768, guid: 044914c5464edb746a1edc37cc14e0ee, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 4322686988828506498, guid: 044914c5464edb746a1edc37cc14e0ee, type: 3}
       propertyPath: m_LocalScale.x
@@ -11089,6 +11545,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_L_15_L187.8_-37.3
       objectReference: {fileID: 0}
+    - target: {fileID: 4551791285273147984, guid: 233c2ea722ced344c8761337effcb157, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11134,6 +11594,10 @@ PrefabInstance:
     - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_Name
       value: TR_Bang_0_035
+      objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
@@ -11257,6 +11721,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_L_15_L186.4_-126.3
       objectReference: {fileID: 0}
+    - target: {fileID: 4551791285273147984, guid: 233c2ea722ced344c8761337effcb157, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11302,6 +11770,10 @@ PrefabInstance:
     - target: {fileID: 4647701714187692535, guid: 3d425aaa736c01b428554f8329ac6fb0, type: 3}
       propertyPath: m_Name
       value: TH_D09_C_01_L103.4_-94.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4647701714187692535, guid: 3d425aaa736c01b428554f8329ac6fb0, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 5418996629603742541, guid: 3d425aaa736c01b428554f8329ac6fb0, type: 3}
       propertyPath: m_LocalScale.x
@@ -11396,6 +11868,10 @@ PrefabInstance:
     - target: {fileID: 5887137267220902469, guid: 814942b9c6f390449b6b38b91112c0b5, type: 3}
       propertyPath: m_Name
       value: TH_D09_C_06_L24.0_-98.0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5887137267220902469, guid: 814942b9c6f390449b6b38b91112c0b5, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 6555130595047516415, guid: 814942b9c6f390449b6b38b91112c0b5, type: 3}
       propertyPath: m_LocalScale.x
@@ -11539,6 +12015,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_00_L83.7_50.8
       objectReference: {fileID: 0}
+    - target: {fileID: 1916247563419978168, guid: 31bc1b5cf87010d4ba3335fe86f96c2a, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11633,6 +12113,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_L_16_L-5.2_-39.2
       objectReference: {fileID: 0}
+    - target: {fileID: 6408319162404741470, guid: f3c94fe406ea909489743c96ea80edb6, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11678,6 +12162,10 @@ PrefabInstance:
     - target: {fileID: 5887137267220902469, guid: 814942b9c6f390449b6b38b91112c0b5, type: 3}
       propertyPath: m_Name
       value: TH_D09_C_06_L180.5_-140.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5887137267220902469, guid: 814942b9c6f390449b6b38b91112c0b5, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 6555130595047516415, guid: 814942b9c6f390449b6b38b91112c0b5, type: 3}
       propertyPath: m_LocalScale.x
@@ -11821,6 +12309,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_04_L157.9_-70.7
       objectReference: {fileID: 0}
+    - target: {fileID: 1923593019709565343, guid: 98a1267c004248840b468dc205f79335, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11866,6 +12358,10 @@ PrefabInstance:
     - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_Name
       value: TR_Sau_0_029
+      objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
@@ -11941,6 +12437,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Sau_0_030
       objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.917
@@ -12014,6 +12514,10 @@ PrefabInstance:
     - target: {fileID: 489367664036259090, guid: 1286563a03b27744d9e16dba203e2b6e, type: 3}
       propertyPath: m_Name
       value: TR_XaCu_0_050
+      objectReference: {fileID: 0}
+    - target: {fileID: 489367664036259090, guid: 1286563a03b27744d9e16dba203e2b6e, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 973135825711792040, guid: 1286563a03b27744d9e16dba203e2b6e, type: 3}
       propertyPath: m_LocalScale.x
@@ -12137,6 +12641,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_L_14_L14.4_-37.7
       objectReference: {fileID: 0}
+    - target: {fileID: 4506293670272778785, guid: 82eadebf459d96741a87dbb0804f0951, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12182,6 +12690,10 @@ PrefabInstance:
     - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_Name
       value: TR_Sau_0_021
+      objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
@@ -12305,6 +12817,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_06_L59.7_-42.6
       objectReference: {fileID: 0}
+    - target: {fileID: 581075547311640790, guid: 08a589d04e7155e4fae6280990dbc530, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12399,6 +12915,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_06_L193.0_50.1
       objectReference: {fileID: 0}
+    - target: {fileID: 581075547311640790, guid: 08a589d04e7155e4fae6280990dbc530, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12444,6 +12964,10 @@ PrefabInstance:
     - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_Name
       value: TR_Sau_0_023
+      objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
@@ -12518,6 +13042,10 @@ PrefabInstance:
     - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_Name
       value: TR_Sau_0_022
+      objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
@@ -12641,6 +13169,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_06_L33.0_-100.8
       objectReference: {fileID: 0}
+    - target: {fileID: 581075547311640790, guid: 08a589d04e7155e4fae6280990dbc530, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12734,6 +13266,10 @@ PrefabInstance:
     - target: {fileID: 7783212631329457299, guid: adb6d7521c366d249a38ef97facf5912, type: 3}
       propertyPath: m_Name
       value: TH_D09_C_05_L36.2_-61.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 7783212631329457299, guid: adb6d7521c366d249a38ef97facf5912, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12829,6 +13365,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_07_L105.8_-102.2
       objectReference: {fileID: 0}
+    - target: {fileID: 6748323786880746419, guid: 2a1f92f00efd5d040ab4f09db6df6aff, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12874,6 +13414,10 @@ PrefabInstance:
     - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_Name
       value: TR_Bang_0_037
+      objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
@@ -12948,6 +13492,10 @@ PrefabInstance:
     - target: {fileID: 5887137267220902469, guid: 814942b9c6f390449b6b38b91112c0b5, type: 3}
       propertyPath: m_Name
       value: TH_D09_C_06_L153.9_-71.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5887137267220902469, guid: 814942b9c6f390449b6b38b91112c0b5, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 6555130595047516415, guid: 814942b9c6f390449b6b38b91112c0b5, type: 3}
       propertyPath: m_LocalScale.x
@@ -13091,6 +13639,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_09_L17.1_-109.6
       objectReference: {fileID: 0}
+    - target: {fileID: 7530374037678646781, guid: 4d5cbc48b7394ba44818a37c32e5f8ce, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13185,6 +13737,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_05_L97.2_-75.7
       objectReference: {fileID: 0}
+    - target: {fileID: 7783212631329457299, guid: adb6d7521c366d249a38ef97facf5912, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13230,6 +13786,10 @@ PrefabInstance:
     - target: {fileID: 4980673464392766284, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
       propertyPath: m_Name
       value: TW_T3_15F_Bw817572204
+      objectReference: {fileID: 0}
+    - target: {fileID: 4980673464392766284, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
+      propertyPath: m_TagString
+      value: BuildingTower
       objectReference: {fileID: 0}
     - target: {fileID: 5644479882225781238, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
       propertyPath: m_LocalScale.x
@@ -13328,6 +13888,10 @@ PrefabInstance:
     - target: {fileID: 8256475323947874033, guid: 69b91548cf7ff46449acb38da56a01f0, type: 3}
       propertyPath: m_Name
       value: TH_D12_R_17_L88.6_-142.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8256475323947874033, guid: 69b91548cf7ff46449acb38da56a01f0, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 8781795125035576395, guid: 69b91548cf7ff46449acb38da56a01f0, type: 3}
       propertyPath: m_LocalScale.x
@@ -13471,6 +14035,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_01_L125.7_51.4
       objectReference: {fileID: 0}
+    - target: {fileID: 2923374145121691074, guid: 87242057f7c81cb4ebfb048e3e296269, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13565,6 +14133,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_L_13_L34.1_-21.3
       objectReference: {fileID: 0}
+    - target: {fileID: 6428033232647610328, guid: 6b21330c2fc792843baa017afa2fa2f2, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13610,6 +14182,10 @@ PrefabInstance:
     - target: {fileID: 4980673464392766284, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
       propertyPath: m_Name
       value: TW_T3_15F_Bw1316608542
+      objectReference: {fileID: 0}
+    - target: {fileID: 4980673464392766284, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
+      propertyPath: m_TagString
+      value: BuildingTower
       objectReference: {fileID: 0}
     - target: {fileID: 5644479882225781238, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
       propertyPath: m_LocalScale.x
@@ -13757,6 +14333,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_L_15_L178.3_-85.8
       objectReference: {fileID: 0}
+    - target: {fileID: 3281192264503284214, guid: 9dbdd5670fe74594893689a3698b6f98, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13891,6 +14471,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Moto_000
       objectReference: {fileID: 0}
+    - target: {fileID: 2336937850212349263, guid: e993ed46a7bc64e4d8e387bcd02d6120, type: 3}
+      propertyPath: m_TagString
+      value: ParkedMoto
+      objectReference: {fileID: 0}
     - target: {fileID: 3109076090243657717, guid: e993ed46a7bc64e4d8e387bcd02d6120, type: 3}
       propertyPath: m_LocalPosition.x
       value: 49.4
@@ -13952,6 +14536,10 @@ PrefabInstance:
     - target: {fileID: 1329107130759806245, guid: 5041fa195d9125f48afa47100770bef1, type: 3}
       propertyPath: m_Name
       value: TH_D12_L_13_L-6.4_-54.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1329107130759806245, guid: 5041fa195d9125f48afa47100770bef1, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 1817834978735564703, guid: 5041fa195d9125f48afa47100770bef1, type: 3}
       propertyPath: m_LocalScale.x
@@ -14082,6 +14670,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TW_T3_15F_Bw840439595
       objectReference: {fileID: 0}
+    - target: {fileID: 4980673464392766284, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
+      propertyPath: m_TagString
+      value: BuildingTower
+      objectReference: {fileID: 0}
     - target: {fileID: 5644479882225781238, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.8898077
@@ -14180,6 +14772,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_10_L32.2_-114.2
       objectReference: {fileID: 0}
+    - target: {fileID: 7149529215572566854, guid: c02229aceed9e454980184d87536a16a, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     - target: {fileID: 7526617089831516668, guid: c02229aceed9e454980184d87536a16a, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.95
@@ -14273,6 +14869,10 @@ PrefabInstance:
     - target: {fileID: 2690274832467032176, guid: 0a1b4a2eef977ff42892083a853e36d6, type: 3}
       propertyPath: m_Name
       value: TH_D12_L_12_L65.1_4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2690274832467032176, guid: 0a1b4a2eef977ff42892083a853e36d6, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 3323117868520743626, guid: 0a1b4a2eef977ff42892083a853e36d6, type: 3}
       propertyPath: m_LocalScale.x
@@ -14416,6 +15016,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_R_17_L170.0_-58.4
       objectReference: {fileID: 0}
+    - target: {fileID: 2121645094952094505, guid: 0a7ebcb594f15dd4a80807e8b192afd0, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14461,6 +15065,10 @@ PrefabInstance:
     - target: {fileID: 2690274832467032176, guid: 0a1b4a2eef977ff42892083a853e36d6, type: 3}
       propertyPath: m_Name
       value: TH_D12_L_12_L119.7_-89.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2690274832467032176, guid: 0a1b4a2eef977ff42892083a853e36d6, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 3323117868520743626, guid: 0a1b4a2eef977ff42892083a853e36d6, type: 3}
       propertyPath: m_LocalScale.x
@@ -14604,6 +15212,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_01_L94.5_-67.4
       objectReference: {fileID: 0}
+    - target: {fileID: 2923374145121691074, guid: 87242057f7c81cb4ebfb048e3e296269, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14728,6 +15340,10 @@ PrefabInstance:
     - target: {fileID: 4506293670272778785, guid: 82eadebf459d96741a87dbb0804f0951, type: 3}
       propertyPath: m_Name
       value: TH_D09_L_14_L63.3_-39.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4506293670272778785, guid: 82eadebf459d96741a87dbb0804f0951, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15001,6 +15617,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_L_13_L-4.7_-101.5
       objectReference: {fileID: 0}
+    - target: {fileID: 6428033232647610328, guid: 6b21330c2fc792843baa017afa2fa2f2, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -15094,6 +15714,10 @@ PrefabInstance:
     - target: {fileID: 1923593019709565343, guid: 98a1267c004248840b468dc205f79335, type: 3}
       propertyPath: m_Name
       value: TH_D09_C_04_L153.1_-61.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1923593019709565343, guid: 98a1267c004248840b468dc205f79335, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15189,6 +15813,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_00_L53.1_-107.0
       objectReference: {fileID: 0}
+    - target: {fileID: 1916247563419978168, guid: 31bc1b5cf87010d4ba3335fe86f96c2a, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -15234,6 +15862,10 @@ PrefabInstance:
     - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_Name
       value: TR_Sau_0_014
+      objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
@@ -15487,6 +16119,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_10_L79.3_-35.1
       objectReference: {fileID: 0}
+    - target: {fileID: 7149529215572566854, guid: c02229aceed9e454980184d87536a16a, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     - target: {fileID: 7526617089831516668, guid: c02229aceed9e454980184d87536a16a, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.2475
@@ -15580,6 +16216,10 @@ PrefabInstance:
     - target: {fileID: 2333552587479702595, guid: 32bedb2b35f73c748895d8df621a5e80, type: 3}
       propertyPath: m_Name
       value: TH_D09_R_20_L-3.7_-52.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2333552587479702595, guid: 32bedb2b35f73c748895d8df621a5e80, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 3110194152526808825, guid: 32bedb2b35f73c748895d8df621a5e80, type: 3}
       propertyPath: m_LocalScale.x
@@ -15675,6 +16315,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_L_12_L1.0_41.8
       objectReference: {fileID: 0}
+    - target: {fileID: 3664138579432440482, guid: 5324a359e30000a4a9fd15935326b0a3, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     - target: {fileID: 4148503772149078040, guid: 5324a359e30000a4a9fd15935326b0a3, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.0625
@@ -15769,6 +16413,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Sau_0_011
       objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.981
@@ -15844,7 +16492,7 @@ GameObject:
   - component: {fileID: 1486688179}
   m_Layer: 0
   m_Name: cau_vuot_Chunk_01_00_Water
-  m_TagString: Untagged
+  m_TagString: Water
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4
@@ -15932,6 +16580,10 @@ PrefabInstance:
     - target: {fileID: 4980673464392766284, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
       propertyPath: m_Name
       value: TW_T3_15F_Bw1314119673
+      objectReference: {fileID: 0}
+    - target: {fileID: 4980673464392766284, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
+      propertyPath: m_TagString
+      value: BuildingTower
       objectReference: {fileID: 0}
     - target: {fileID: 5644479882225781238, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
       propertyPath: m_LocalScale.x
@@ -16031,6 +16683,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Bang_0_003
       objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.915
@@ -16104,6 +16760,10 @@ PrefabInstance:
     - target: {fileID: 2498875862478322622, guid: 9e0ce1109603c9c498ce1ea3ccc026a0, type: 3}
       propertyPath: m_Name
       value: TH_D09_C_03_L57.0_28.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2498875862478322622, guid: 9e0ce1109603c9c498ce1ea3ccc026a0, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 3019130252155756804, guid: 9e0ce1109603c9c498ce1ea3ccc026a0, type: 3}
       propertyPath: m_LocalScale.x
@@ -16247,6 +16907,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_05_L44.8_-12.3
       objectReference: {fileID: 0}
+    - target: {fileID: 7783212631329457299, guid: adb6d7521c366d249a38ef97facf5912, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16340,6 +17004,10 @@ PrefabInstance:
     - target: {fileID: 5425077500377192631, guid: 6bacfe485b0829a489e9b76918785f26, type: 3}
       propertyPath: m_Name
       value: TH_D09_C_00_L82.5_-116.0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5425077500377192631, guid: 6bacfe485b0829a489e9b76918785f26, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16435,6 +17103,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_08_L99.7_-83.3
       objectReference: {fileID: 0}
+    - target: {fileID: 2127930630829578096, guid: 781f9499a8353704697573c2d376508b, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16529,6 +17201,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_R_18_L8.2_-106.9
       objectReference: {fileID: 0}
+    - target: {fileID: 6852213970082123254, guid: d1c0885709348a14d943f8cee11fb7d7, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16576,7 +17252,7 @@ GameObject:
   - component: {fileID: 1604212351}
   m_Layer: 0
   m_Name: cau_vuot_Chunk_01_00_Kerb
-  m_TagString: Untagged
+  m_TagString: Sidewalk
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4
@@ -16664,6 +17340,10 @@ PrefabInstance:
     - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_Name
       value: TR_Bang_0_034
+      objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
@@ -16787,6 +17467,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_00_L89.4_-51.7
       objectReference: {fileID: 0}
+    - target: {fileID: 1916247563419978168, guid: 31bc1b5cf87010d4ba3335fe86f96c2a, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16832,6 +17516,10 @@ PrefabInstance:
     - target: {fileID: 2540318055263010654, guid: b0ac24121d0ae6347a98f5589c65090e, type: 3}
       propertyPath: m_Name
       value: TH_D12_C_04_L17.8_-34.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2540318055263010654, guid: b0ac24121d0ae6347a98f5589c65090e, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 2885353134589617636, guid: b0ac24121d0ae6347a98f5589c65090e, type: 3}
       propertyPath: m_LocalScale.x
@@ -16927,6 +17615,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_R_19_L174.5_-88.5
       objectReference: {fileID: 0}
+    - target: {fileID: 8091076011208153646, guid: a1ebbd3705c05694e93672f4d43a7b72, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     - target: {fileID: 8863812420373528724, guid: a1ebbd3705c05694e93672f4d43a7b72, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.92
@@ -17021,6 +17713,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_XaCu_0_053
       objectReference: {fileID: 0}
+    - target: {fileID: 489367664036259090, guid: 1286563a03b27744d9e16dba203e2b6e, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 973135825711792040, guid: 1286563a03b27744d9e16dba203e2b6e, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.928
@@ -17094,6 +17790,10 @@ PrefabInstance:
     - target: {fileID: 1519377355190162551, guid: fb5614b36adf00e48a9d754b8c29a004, type: 3}
       propertyPath: m_Name
       value: TH_D12_C_09_L87.6_44.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519377355190162551, guid: fb5614b36adf00e48a9d754b8c29a004, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 2188249188713729741, guid: fb5614b36adf00e48a9d754b8c29a004, type: 3}
       propertyPath: m_LocalScale.x
@@ -17188,6 +17888,10 @@ PrefabInstance:
     - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_Name
       value: TR_Bang_0_012
+      objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
@@ -17311,6 +18015,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_00_L4.6_49.7
       objectReference: {fileID: 0}
+    - target: {fileID: 5425077500377192631, guid: 6bacfe485b0829a489e9b76918785f26, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17356,6 +18064,10 @@ PrefabInstance:
     - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_Name
       value: TR_Bang_0_031
+      objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
@@ -17479,6 +18191,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_03_L58.0_-1.4
       objectReference: {fileID: 0}
+    - target: {fileID: 6901934437339208305, guid: 589ebccc577c39041ae7e506e6d8096a, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17572,6 +18288,10 @@ PrefabInstance:
     - target: {fileID: 5202318305300258271, guid: fdece64abe3e88049a5312f7ae873ee1, type: 3}
       propertyPath: m_Name
       value: TH_D12_C_05_L104.6_-98.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5202318305300258271, guid: fdece64abe3e88049a5312f7ae873ee1, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17667,6 +18387,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_L_15_L24.8_-112.0
       objectReference: {fileID: 0}
+    - target: {fileID: 4551791285273147984, guid: 233c2ea722ced344c8761337effcb157, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17761,6 +18485,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_L_15_L116.1_-78.8
       objectReference: {fileID: 0}
+    - target: {fileID: 4551791285273147984, guid: 233c2ea722ced344c8761337effcb157, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17838,6 +18566,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Sau_0_027
       objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.91
@@ -17911,6 +18643,10 @@ PrefabInstance:
     - target: {fileID: 2498875862478322622, guid: 9e0ce1109603c9c498ce1ea3ccc026a0, type: 3}
       propertyPath: m_Name
       value: TH_D09_C_03_L165.6_-59.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2498875862478322622, guid: 9e0ce1109603c9c498ce1ea3ccc026a0, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 3019130252155756804, guid: 9e0ce1109603c9c498ce1ea3ccc026a0, type: 3}
       propertyPath: m_LocalScale.x
@@ -18006,6 +18742,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Sau_0_045
       objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.119
@@ -18080,6 +18820,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Sau_0_040
       objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.891
@@ -18153,6 +18897,10 @@ PrefabInstance:
     - target: {fileID: 1594106967923168251, guid: 82a9fe88f60b2f04c897f9642d4ade3e, type: 3}
       propertyPath: m_Name
       value: TH_D12_C_02_L28.5_-113.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1594106967923168251, guid: 82a9fe88f60b2f04c897f9642d4ade3e, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 2113515868342798657, guid: 82a9fe88f60b2f04c897f9642d4ade3e, type: 3}
       propertyPath: m_LocalScale.x
@@ -18296,6 +19044,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_02_L100.9_-87.1
       objectReference: {fileID: 0}
+    - target: {fileID: 7878820069626212728, guid: 9cd0e740e24cd384fa78e5af9a0f9aa0, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18389,6 +19141,10 @@ PrefabInstance:
     - target: {fileID: 6748323786880746419, guid: 2a1f92f00efd5d040ab4f09db6df6aff, type: 3}
       propertyPath: m_Name
       value: TH_D09_C_07_L29.5_-67.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6748323786880746419, guid: 2a1f92f00efd5d040ab4f09db6df6aff, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18484,6 +19240,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_R_18_L183.9_-48.5
       objectReference: {fileID: 0}
+    - target: {fileID: 2966419644803050028, guid: fa723266c429b8640b31d0f7b76d46eb, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18529,6 +19289,10 @@ PrefabInstance:
     - target: {fileID: 2540318055263010654, guid: b0ac24121d0ae6347a98f5589c65090e, type: 3}
       propertyPath: m_Name
       value: TH_D12_C_04_L2.8_45.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2540318055263010654, guid: b0ac24121d0ae6347a98f5589c65090e, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 2885353134589617636, guid: b0ac24121d0ae6347a98f5589c65090e, type: 3}
       propertyPath: m_LocalScale.x
@@ -18672,6 +19436,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_06_L157.6_-60.7
       objectReference: {fileID: 0}
+    - target: {fileID: 581075547311640790, guid: 08a589d04e7155e4fae6280990dbc530, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18765,6 +19533,10 @@ PrefabInstance:
     - target: {fileID: 7530374037678646781, guid: 4d5cbc48b7394ba44818a37c32e5f8ce, type: 3}
       propertyPath: m_Name
       value: TH_D09_C_09_L54.7_-4.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7530374037678646781, guid: 4d5cbc48b7394ba44818a37c32e5f8ce, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18860,6 +19632,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_06_L181.0_-136.8
       objectReference: {fileID: 0}
+    - target: {fileID: 581075547311640790, guid: 08a589d04e7155e4fae6280990dbc530, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18905,6 +19681,10 @@ PrefabInstance:
     - target: {fileID: 90306651521805017, guid: b4a4422690bc05a47b4debacf8c6dd4c, type: 3}
       propertyPath: m_Name
       value: TH_D09_LR_22_L143.8_-122.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 90306651521805017, guid: b4a4422690bc05a47b4debacf8c6dd4c, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 723678518830936163, guid: b4a4422690bc05a47b4debacf8c6dd4c, type: 3}
       propertyPath: m_LocalScale.x
@@ -19000,6 +19780,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Sau_0_020
       objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.094
@@ -19073,6 +19857,10 @@ PrefabInstance:
     - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_Name
       value: TR_Bang_0_008
+      objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
@@ -19196,6 +19984,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_07_L65.8_-110.9
       objectReference: {fileID: 0}
+    - target: {fileID: 6748323786880746419, guid: 2a1f92f00efd5d040ab4f09db6df6aff, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19241,6 +20033,10 @@ PrefabInstance:
     - target: {fileID: 2690274832467032176, guid: 0a1b4a2eef977ff42892083a853e36d6, type: 3}
       propertyPath: m_Name
       value: TH_D12_L_12_L19.9_-96.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2690274832467032176, guid: 0a1b4a2eef977ff42892083a853e36d6, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 3323117868520743626, guid: 0a1b4a2eef977ff42892083a853e36d6, type: 3}
       propertyPath: m_LocalScale.x
@@ -19336,6 +20132,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_L_12_L112.9_40.8
       objectReference: {fileID: 0}
+    - target: {fileID: 2690274832467032176, guid: 0a1b4a2eef977ff42892083a853e36d6, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     - target: {fileID: 3323117868520743626, guid: 0a1b4a2eef977ff42892083a853e36d6, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.1525
@@ -19430,6 +20230,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_01_L56.0_-45.8
       objectReference: {fileID: 0}
+    - target: {fileID: 4647701714187692535, guid: 3d425aaa736c01b428554f8329ac6fb0, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     - target: {fileID: 5418996629603742541, guid: 3d425aaa736c01b428554f8329ac6fb0, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.2175
@@ -19523,6 +20327,10 @@ PrefabInstance:
     - target: {fileID: 4980673464392766284, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
       propertyPath: m_Name
       value: TW_T3_15F_Bw840439588
+      objectReference: {fileID: 0}
+    - target: {fileID: 4980673464392766284, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
+      propertyPath: m_TagString
+      value: BuildingTower
       objectReference: {fileID: 0}
     - target: {fileID: 5644479882225781238, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
       propertyPath: m_LocalScale.x
@@ -19622,6 +20430,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_R_19_L96.5_31.2
       objectReference: {fileID: 0}
+    - target: {fileID: 8091076011208153646, guid: a1ebbd3705c05694e93672f4d43a7b72, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     - target: {fileID: 8863812420373528724, guid: a1ebbd3705c05694e93672f4d43a7b72, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.845
@@ -19715,6 +20527,10 @@ PrefabInstance:
     - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_Name
       value: TR_Sau_0_051
+      objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
@@ -19838,6 +20654,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_C_08_L37.8_-18.2
       objectReference: {fileID: 0}
+    - target: {fileID: 5760392074046968199, guid: 5daa178da61154746815f52b9794c2c4, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19883,6 +20703,10 @@ PrefabInstance:
     - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_Name
       value: TR_Sau_0_055
+      objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
@@ -19958,6 +20782,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Sau_0_009
       objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.901
@@ -20031,6 +20859,10 @@ PrefabInstance:
     - target: {fileID: 5766528936422069631, guid: 58d48b0a88df3dd4a8115dec74580cf6, type: 3}
       propertyPath: m_Name
       value: TH_D12_L_14_L125.3_-128.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5766528936422069631, guid: 58d48b0a88df3dd4a8115dec74580cf6, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 6578918132948307909, guid: 58d48b0a88df3dd4a8115dec74580cf6, type: 3}
       propertyPath: m_LocalScale.x
@@ -20174,6 +21006,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_02_L185.9_-130.1
       objectReference: {fileID: 0}
+    - target: {fileID: 7878820069626212728, guid: 9cd0e740e24cd384fa78e5af9a0f9aa0, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20268,6 +21104,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_R_21_L19.3_-75.1
       objectReference: {fileID: 0}
+    - target: {fileID: 5477416049809122527, guid: 09b5cd6975bd56b4a8d82a484b734d7d, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20313,6 +21153,10 @@ PrefabInstance:
     - target: {fileID: 4980673464392766284, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
       propertyPath: m_Name
       value: TW_T3_15F_Bw858242838
+      objectReference: {fileID: 0}
+    - target: {fileID: 4980673464392766284, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
+      propertyPath: m_TagString
+      value: BuildingTower
       objectReference: {fileID: 0}
     - target: {fileID: 5644479882225781238, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
       propertyPath: m_LocalScale.x
@@ -20411,6 +21255,10 @@ PrefabInstance:
     - target: {fileID: 7149529215572566854, guid: c02229aceed9e454980184d87536a16a, type: 3}
       propertyPath: m_Name
       value: TH_D12_C_10_L21.1_-32.0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149529215572566854, guid: c02229aceed9e454980184d87536a16a, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 7526617089831516668, guid: c02229aceed9e454980184d87536a16a, type: 3}
       propertyPath: m_LocalScale.x
@@ -20554,6 +21402,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_04_L-2.5_-42.8
       objectReference: {fileID: 0}
+    - target: {fileID: 1923593019709565343, guid: 98a1267c004248840b468dc205f79335, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20599,6 +21451,10 @@ PrefabInstance:
     - target: {fileID: 3510155985650131768, guid: 044914c5464edb746a1edc37cc14e0ee, type: 3}
       propertyPath: m_Name
       value: TR_HoaSua_0_043
+      objectReference: {fileID: 0}
+    - target: {fileID: 3510155985650131768, guid: 044914c5464edb746a1edc37cc14e0ee, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 4322686988828506498, guid: 044914c5464edb746a1edc37cc14e0ee, type: 3}
       propertyPath: m_LocalScale.x
@@ -20673,6 +21529,10 @@ PrefabInstance:
     - target: {fileID: 2690274832467032176, guid: 0a1b4a2eef977ff42892083a853e36d6, type: 3}
       propertyPath: m_Name
       value: TH_D12_L_12_L180.0_-145.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2690274832467032176, guid: 0a1b4a2eef977ff42892083a853e36d6, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 3323117868520743626, guid: 0a1b4a2eef977ff42892083a853e36d6, type: 3}
       propertyPath: m_LocalScale.x
@@ -20767,6 +21627,10 @@ PrefabInstance:
     - target: {fileID: 2333552587479702595, guid: 32bedb2b35f73c748895d8df621a5e80, type: 3}
       propertyPath: m_Name
       value: TH_D09_R_20_L87.9_-47.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2333552587479702595, guid: 32bedb2b35f73c748895d8df621a5e80, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 3110194152526808825, guid: 32bedb2b35f73c748895d8df621a5e80, type: 3}
       propertyPath: m_LocalScale.x
@@ -20910,6 +21774,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_L_16_L181.3_-51.4
       objectReference: {fileID: 0}
+    - target: {fileID: 1009428794979744247, guid: 4058a0879ba2fb7459b64d1e9073cb6c, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20955,6 +21823,10 @@ PrefabInstance:
     - target: {fileID: 4980673464392766284, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
       propertyPath: m_Name
       value: TW_T3_15F_Bw840439589
+      objectReference: {fileID: 0}
+    - target: {fileID: 4980673464392766284, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
+      propertyPath: m_TagString
+      value: BuildingTower
       objectReference: {fileID: 0}
     - target: {fileID: 5644479882225781238, guid: 847440f01fb57004cb6fadcf78bbb8cc, type: 3}
       propertyPath: m_LocalScale.x
@@ -21053,6 +21925,10 @@ PrefabInstance:
     - target: {fileID: 489367664036259090, guid: 1286563a03b27744d9e16dba203e2b6e, type: 3}
       propertyPath: m_Name
       value: TR_XaCu_0_001
+      objectReference: {fileID: 0}
+    - target: {fileID: 489367664036259090, guid: 1286563a03b27744d9e16dba203e2b6e, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 973135825711792040, guid: 1286563a03b27744d9e16dba203e2b6e, type: 3}
       propertyPath: m_LocalScale.x
@@ -21176,6 +22052,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_R_17_L163.4_-123.4
       objectReference: {fileID: 0}
+    - target: {fileID: 2121645094952094505, guid: 0a7ebcb594f15dd4a80807e8b192afd0, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21269,6 +22149,10 @@ PrefabInstance:
     - target: {fileID: 5750251531302210205, guid: 3f11639e7f6e621448e71d602bd97119, type: 3}
       propertyPath: m_Name
       value: TH_D09_C_10_L32.9_-64.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5750251531302210205, guid: 3f11639e7f6e621448e71d602bd97119, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21364,6 +22248,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_R_17_L-0.2_-45.9
       objectReference: {fileID: 0}
+    - target: {fileID: 2121645094952094505, guid: 0a7ebcb594f15dd4a80807e8b192afd0, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21409,6 +22297,10 @@ PrefabInstance:
     - target: {fileID: 489367664036259090, guid: 1286563a03b27744d9e16dba203e2b6e, type: 3}
       propertyPath: m_Name
       value: TR_XaCu_0_048
+      objectReference: {fileID: 0}
+    - target: {fileID: 489367664036259090, guid: 1286563a03b27744d9e16dba203e2b6e, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 973135825711792040, guid: 1286563a03b27744d9e16dba203e2b6e, type: 3}
       propertyPath: m_LocalScale.x
@@ -21483,6 +22375,10 @@ PrefabInstance:
     - target: {fileID: 7284990324791600633, guid: a37911673516d5c42867f4cfcd95b7f0, type: 3}
       propertyPath: m_Name
       value: TH_D09_R_21_L45.7_-54.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7284990324791600633, guid: a37911673516d5c42867f4cfcd95b7f0, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 7949606193434738499, guid: a37911673516d5c42867f4cfcd95b7f0, type: 3}
       propertyPath: m_LocalScale.x
@@ -21578,6 +22474,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D12_R_17_L106.2_-117.2
       objectReference: {fileID: 0}
+    - target: {fileID: 8256475323947874033, guid: 69b91548cf7ff46449acb38da56a01f0, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     - target: {fileID: 8781795125035576395, guid: 69b91548cf7ff46449acb38da56a01f0, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.0925
@@ -21671,6 +22571,10 @@ PrefabInstance:
     - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_Name
       value: TR_Sau_0_018
+      objectReference: {fileID: 0}
+    - target: {fileID: 8537204385757086626, guid: cee20aed33afe8d40983966639132e19, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9021253782411221272, guid: cee20aed33afe8d40983966639132e19, type: 3}
       propertyPath: m_LocalScale.x
@@ -21857,6 +22761,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_C_07_L74.4_-113.5
       objectReference: {fileID: 0}
+    - target: {fileID: 6748323786880746419, guid: 2a1f92f00efd5d040ab4f09db6df6aff, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21902,6 +22810,10 @@ PrefabInstance:
     - target: {fileID: 2498875862478322622, guid: 9e0ce1109603c9c498ce1ea3ccc026a0, type: 3}
       propertyPath: m_Name
       value: TH_D09_C_03_L37.1_-102.0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2498875862478322622, guid: 9e0ce1109603c9c498ce1ea3ccc026a0, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 3019130252155756804, guid: 9e0ce1109603c9c498ce1ea3ccc026a0, type: 3}
       propertyPath: m_LocalScale.x
@@ -21996,6 +22908,10 @@ PrefabInstance:
     - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_Name
       value: TR_Bang_0_016
+      objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
@@ -22118,6 +23034,10 @@ PrefabInstance:
     - target: {fileID: 1009428794979744247, guid: 4058a0879ba2fb7459b64d1e9073cb6c, type: 3}
       propertyPath: m_Name
       value: TH_D12_L_16_L94.4_-27.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1009428794979744247, guid: 4058a0879ba2fb7459b64d1e9073cb6c, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

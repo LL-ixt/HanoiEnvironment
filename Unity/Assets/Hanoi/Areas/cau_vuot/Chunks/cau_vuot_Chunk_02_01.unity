@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 217588949}
   m_Layer: 0
   m_Name: cau_vuot_Chunk_02_01_Road
-  m_TagString: Untagged
+  m_TagString: Road
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4
@@ -317,6 +317,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Bang_0_001
       objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.042
@@ -424,6 +428,10 @@ PrefabInstance:
     - target: {fileID: 2333552587479702595, guid: 32bedb2b35f73c748895d8df621a5e80, type: 3}
       propertyPath: m_Name
       value: TH_D09_R_20_L197.7_142.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2333552587479702595, guid: 32bedb2b35f73c748895d8df621a5e80, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     - target: {fileID: 3110194152526808825, guid: 32bedb2b35f73c748895d8df621a5e80, type: 3}
       propertyPath: m_LocalScale.x
@@ -939,6 +947,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Bang_0_002
       objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.987
@@ -1061,6 +1073,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TH_D09_L_13_L197.2_72.9
       objectReference: {fileID: 0}
+    - target: {fileID: 6428033232647610328, guid: 6b21330c2fc792843baa017afa2fa2f2, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1108,7 +1124,7 @@ GameObject:
   - component: {fileID: 1782088172}
   m_Layer: 0
   m_Name: cau_vuot_Chunk_02_01_Kerb
-  m_TagString: Untagged
+  m_TagString: Sidewalk
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4
@@ -1406,6 +1422,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TR_Bang_0_000
       objectReference: {fileID: 0}
+    - target: {fileID: 2469529123431070696, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
+      propertyPath: m_TagString
+      value: Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 2958397713443938642, guid: 72b6704924ba8c349b6c48edc5444a25, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.114
@@ -1481,7 +1501,7 @@ GameObject:
   - component: {fileID: 2029468141}
   m_Layer: 0
   m_Name: cau_vuot_Chunk_02_01_Sidewalk
-  m_TagString: Untagged
+  m_TagString: Sidewalk
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4

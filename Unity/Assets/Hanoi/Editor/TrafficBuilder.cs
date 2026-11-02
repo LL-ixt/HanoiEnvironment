@@ -106,7 +106,9 @@ public static class TrafficBuilder
             c.SetActive(false);
         }
         Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(HanoiSetup.ProjectDir, ScenePath)));
+        MapTags.TagScene(scene);
         EditorSceneManager.SaveScene(scene, ScenePath);
+        EnsurePresets();
         int links = net.lanes.Count(l => l.link), fly = net.lanes.Count(l => l.fly && !l.link);
         Debug.Log($"[Traffic] scene {ScenePath}: {net.lanes.Count} lanes ({links} links, {fly} on the flyover), " +
                   $"{PoolSize} pooled bikes + {PoolCars} cars");
@@ -297,6 +299,89 @@ public static class TrafficBuilder
             foreach (var o in sys.stats.overlaps.Take(6)) Debug.Log($"[Traffic] seed {seed} overlap " + o);
         }
     });
+
+    // ------------------------------------------------------------------ behaviour presets (Plan TB)
+    public const string PresetDir = "Assets/Hanoi/Traffic/Presets";
+
+    /// The default presets: only the missing ones are created, edits made in the Behaviour window stay.
+    public static void EnsurePresets()
+    {
+        Directory.CreateDirectory(Path.Combine(HanoiSetup.ProjectDir, PresetDir));
+        AssetDatabase.Refresh();
+        void Make(string name, Action<TrafficPreset> fill)
+        {
+            string path = $"{PresetDir}/{name}.asset";
+            if (AssetDatabase.LoadAssetAtPath<TrafficPreset>(path) != null) return;
+            var p = ScriptableObject.CreateInstance<TrafficPreset>();
+            fill(p);
+            AssetDatabase.CreateAsset(p, path);
+        }
+        Make("Bình thường", p => { });
+        Make("Thong thả", p =>
+        {
+            p.moto = new TrafficProfile { maxKmh = 30f, factorMin = 0.7f, accel = 1.2f, brake = 2f, headway = 1.4f, minGap = 1.6f, sideGap = 1.3f, patience = 10f, lateralSpeed = 0.4f };
+            p.car = new TrafficProfile { maxKmh = 35f, factorMin = 0.8f, accel = 1.2f, brake = 2f, headway = 1.6f, minGap = 2f, sideGap = 2f, patience = 10f };
+            p.targetCount = 20;
+            p.spawnInterval = new Vector2(2f, 4f);
+        });
+        Make("Giờ cao điểm", p =>
+        {
+            p.moto = new TrafficProfile { maxKmh = 35f, factorMin = 0.6f, accel = 2f, brake = 3f, headway = 0.6f, minGap = 0.6f, sideGap = 1f, patience = 3f, lateralSpeed = 1f };
+            p.car = new TrafficProfile { maxKmh = 40f, factorMin = 0.7f, accel = 1.8f, brake = 3f, headway = 0.8f, minGap = 0.8f, sideGap = 1.7f, patience = 4f };
+            p.targetCount = 40;
+            p.spawnInterval = new Vector2(0.3f, 0.8f);
+        });
+        AssetDatabase.SaveAssets();
+    }
+
+    public static TrafficPreset[] LoadPresets() => AssetDatabase.FindAssets("t:TrafficPreset", new[] { PresetDir })
+        .Select(g => AssetDatabase.LoadAssetAtPath<TrafficPreset>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
+
+    /// Every preset on 12 seeds (120 s each) + shots, then a live change: the numbers must move the right way, no contacts.
+    [MenuItem("Hanoi/Flyover Test/Traffic/Test Behaviour Presets")]
+    public static void RunPresets() => CityTarget.With(CityTarget.FlyoverTest, PresetsInTarget);
+
+    static void PresetsInTarget()
+    {
+        EnsurePresets();
+        OpenInTarget();
+        EditorSettings.asyncShaderCompilation = false;
+        var sys = UnityEngine.Object.FindFirstObjectByType<TrafficSystem>();
+        var keep = ScriptableObject.CreateInstance<TrafficPreset>();
+        keep.CaptureFrom(sys);
+        var (flys, roadY) = FlyoverBuilder.Load();
+        var path = new FlyoverBuilder.Path3(flys[0], roadY);
+        var mid = path.Pos((flys[0].clear_from + flys[0].clear_to) / 2f); mid.y = 0.2f;
+        var inward = new Vector3(-mid.x, 0f, -mid.z).normalized;
+        var cam = Camera.main;
+        var presets = LoadPresets();
+        for (int i = 0; i < presets.Length; i++)
+        {
+            presets[i].ApplyTo(sys);
+            sys.measure = true;
+            foreach (int seed in Enumerable.Range(1, 12))
+            {
+                sys.seed = seed;
+                sys.Restart();
+                sys.Simulate(120f);
+                Debug.Log($"[TB] {presets[i].name} seed {seed}: {sys.Summary()}");
+                foreach (var o in sys.stats.overlaps.Where(o => !o.Contains("FORCED")).Take(4)) Debug.Log($"[TB] {presets[i].name} seed {seed} contact " + o);
+            }
+            HanoiSetup.ShotSized(cam, $"tb1_preset{i}_top", mid + Vector3.up * 160f, mid, 1400, 1400);
+            if (sys.FindVehicleNear(mid, out var p, out var fwd))
+                HanoiSetup.Shot(cam, $"tb1_preset{i}_chase", p - fwd * 9f + Vector3.up * 2.4f + new Vector3(fwd.z, 0f, -fwd.x) * 2.5f, p + Vector3.up * 1f);
+        }
+        keep.ApplyTo(sys);
+        sys.seed = 1;
+        sys.Restart();
+        sys.Simulate(30f);
+        float before = sys.CurrentKmh;
+        sys.motoProfile.maxKmh = sys.carProfile.maxKmh = 20f;
+        sys.Simulate(20f);
+        Debug.Log($"[TB] live change, max speed -> 20 km/h on running traffic: {before:F1} -> {sys.CurrentKmh:F1} km/h, {sys.ActiveCount} vehicles");
+        keep.ApplyTo(sys);
+        UnityEngine.Object.DestroyImmediate(keep);
+    }
 
     public static void RunBatch()
     {
