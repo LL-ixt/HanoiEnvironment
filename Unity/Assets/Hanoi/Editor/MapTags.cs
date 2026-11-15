@@ -50,7 +50,7 @@ public static class MapTags
                     foreach (Transform c in root.transform)
                     {
                         var v = c.GetComponent<BuildingVariant>();
-                        visit(c.gameObject, v != null && v.type == "tower" ? BuildingTower : Building);
+                        visit(c.gameObject, (v != null && v.type == "tower") || c.name.StartsWith("Poly_") ? BuildingTower : Building);
                     }
                     break;
                 case "Trees": case "TreesManual": Children(root, Tree, visit); break;
@@ -73,6 +73,8 @@ public static class MapTags
                 case "Traffic":                                   // pooled bikes + cars of TrafficBuilder
                     var pool = root.transform.Find("Pool");
                     if (pool != null) Children(pool.gameObject, TrafficVehicle, visit);
+                    var signals = root.transform.Find("Signals");    // traffic light poles
+                    if (signals != null) Children(signals.gameObject, StreetProp, visit);
                     break;
             }
         }

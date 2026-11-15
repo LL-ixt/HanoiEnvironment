@@ -20,14 +20,55 @@ public static class TrafficBuilder
     const int PoolSize = 48;      // bikes
     const int PoolCars = 14;      // cars (~15 % of the traffic)
 
-    [Serializable] class CityJ { public StreetJ street; public TrafficJ traffic; }
-    [Serializable] class StreetJ { public float road_y; }
-    [Serializable] class TrafficJ { public LaneJ[] lanes; public int[] conflicts; }
-    [Serializable] class LaneJ { public int id; public string kind; public float width, speed; public int[] next; public bool src, sink; public float[] pts; }
+    [Serializable] class CityJ { public StreetJ street; public TrafficJ traffic; public SignalsJ signals; public RoadJ[] roads; public BlockJ[] buildings; }
+    [Serializable] class RoadJ { public string id, name; }
+    [Serializable] class BlockJ { public float[] footprint; public int[] footprint_n; }
+    [Serializable] class StreetJ { public float road_y, kerb_h; }
+    [Serializable] class TrafficJ { public LaneJ[] lanes; public int[] conflicts; public NodeJ[] nodes; }
+    [Serializable] class LaneJ { public int id; public string kind; public float width, speed; public int[] next; public bool src, sink; public float[] pts; public string road, node; }
+    [Serializable] class NodeJ { public string id, kind, name; public bool portal; public float x, y; public int[] lanes_in, lanes_out; }
+    [Serializable] class SignalsJ { public JunctionJ[] junctions; public ApproachJ[] approaches; }
+    [Serializable] class JunctionJ { public int id; public int[] links; }
+    [Serializable] class ApproachJ { public int junction, phase; public string name; public int[] lanes; public float[] stops; public bool pole; public float x, y, yaw; }
 
     // ------------------------------------------------------------------ build
     [MenuItem("Hanoi/Flyover Test/Traffic/Build Traffic Scene")]
     public static void Build() => CityTarget.With(CityTarget.FlyoverTest, BuildInTarget);
+
+    /// Plan GATE: the area of Map/scenarios/hust_tdn.json (Map/out_hust_tdn -> Assets/Hanoi/Areas/hust_tdn).
+    public const string GateArea = "hust_tdn";
+    [MenuItem("Hanoi/Cong Bach Khoa/Build Traffic Scene")]
+    public static void BuildGate() => CityTarget.With(CityTarget.Area(GateArea), BuildInTarget);
+    [MenuItem("Hanoi/Cong Bach Khoa/Open City + Traffic")]
+    public static void OpenGate() => CityTarget.With(CityTarget.Area(GateArea), OpenInTarget);
+
+    /// Which people the traffic scene plays: the area's own roster, or the generated load of about 1000 vehicles at once.
+    public const string Roster1000 = "Roster_1000xe.asset";
+    [MenuItem("Hanoi/Cong Bach Khoa/Lộ trình: 1000 xe (test)")]
+    public static void UseRoster1000() => UseRoster(Roster1000);
+    [MenuItem("Hanoi/Cong Bach Khoa/Lộ trình: bình thường")]
+    public static void UseRosterNormal() => UseRoster("Roster.asset");
+    [MenuItem("Hanoi/Cong Bach Khoa/Lộ trình: 1000 xe (test)", true)]
+    [MenuItem("Hanoi/Cong Bach Khoa/Lộ trình: bình thường", true)]
+    static bool CanSwitchRoster() => !EditorApplication.isPlaying;
+
+    static void UseRoster(string file) => CityTarget.With(CityTarget.Area(GateArea), () =>
+    {
+        var roster = AssetDatabase.LoadAssetAtPath<TrafficRoster>(CityTarget.Dir + "/" + file);
+        if (roster == null) { Debug.LogWarning($"[Traffic] {CityTarget.Dir}/{file} does not exist"); return; }
+        var sys = UnityEngine.Object.FindFirstObjectByType<TrafficSystem>();
+        if (sys == null || sys.gameObject.scene.path != TargetScene) { OpenInTarget(); sys = UnityEngine.Object.FindFirstObjectByType<TrafficSystem>(); }
+        sys.roster = roster;                    // saved at once, no undo step: one would mark the scene modified again after Play
+        EditorUtility.SetDirty(sys);
+        EditorSceneManager.SaveScene(sys.gameObject.scene);
+        Debug.Log($"[Traffic] roster {file}: {roster.people.Count} people, pool at play {roster.poolBikes} bikes / {roster.poolCars} cars");
+    });
+
+    /// The traffic scene of the current CityTarget (FlyoverTest: same path as ScenePath).
+    static string TargetScene => CityTarget.Dir + "/Traffic.unity";
+
+    /// The people and routes of the current CityTarget (Plan GATE R1).
+    public static string RosterPath => CityTarget.Dir + "/Roster.asset";
 
     static TrafficNet LoadNet()
     {
@@ -46,10 +87,33 @@ public static class TrafficBuilder
             {
                 pts = pts, next = j.next ?? new int[0], width = j.width, speed = j.speed / 3.6f,
                 src = j.src, sink = j.sink, link = j.kind == "link", fly = j.pts.Where((v, k) => k % 3 == 2).Max() > 0.05f,
+                road = j.road ?? "", node = j.node ?? "", roadName = "",
             };
             TrafficNet.Measure(l);
             net.lanes.Add(l);
         }
+        if (c.roads != null)
+        {
+            var names = new System.Collections.Generic.Dictionary<string, string>();
+            foreach (var r in c.roads) if (!string.IsNullOrEmpty(r.id)) names[r.id] = r.name ?? "";
+            foreach (var l in net.lanes) if (names.TryGetValue(l.road, out var nm)) l.roadName = nm;
+        }
+        if (c.buildings != null)
+            foreach (var b in c.buildings)
+            {
+                if (b.footprint == null || b.footprint.Length < 6) continue;
+                int count = b.footprint_n != null && b.footprint_n.Length > 0 ? b.footprint_n[0] : b.footprint.Length / 2;   // outer ring first
+                var ring = new Vector2[count];
+                for (int k = 0; k < count; k++) ring[k] = new Vector2(b.footprint[2 * k], b.footprint[2 * k + 1]);
+                net.blocks.Add(new TrafficBlock { ring = ring });
+            }
+        if (T.nodes != null)
+            foreach (var n in T.nodes)
+                net.nodes.Add(new TrafficNode
+                {
+                    id = n.id, kind = n.kind, name = n.name, portal = n.portal, pos = new Vector3(n.x, roadY, n.y),
+                    inLanes = n.lanes_in ?? new int[0], outLanes = n.lanes_out ?? new int[0],
+                });
         var conf = new System.Collections.Generic.List<int>[net.lanes.Count];
         for (int i = 0; i < conf.Length; i++) conf[i] = new System.Collections.Generic.List<int>();
         for (int i = 0; i + 1 < T.conflicts.Length; i += 2)
@@ -58,16 +122,73 @@ public static class TrafficBuilder
             conf[T.conflicts[i + 1]].Add(T.conflicts[i]);
         }
         for (int i = 0; i < conf.Length; i++) net.lanes[i].conflicts = conf[i].ToArray();
+        if (c.signals?.approaches != null)
+            foreach (var a in c.signals.approaches)
+                for (int i = 0; i < a.lanes.Length; i++)
+                {
+                    var l = net.lanes[a.lanes[i]];
+                    l.signal = a.junction + 1;
+                    l.phase = a.phase;
+                    l.stopS = a.stops[i];
+                }
+        if (c.signals?.junctions != null)
+            foreach (var j in c.signals.junctions)
+                foreach (int k in j.links) net.lanes[k].signalled = true;
         return net;
     }
+
+    /// The poles of city.json "signals" under the system (replaces the old ones): they show the junction clock, see TrafficSystem.
+    static int PlacePoles(TrafficSystem sys)
+    {
+        var c = JsonUtility.FromJson<CityJ>(File.ReadAllText(CityTarget.CityJson));
+        var old = sys.transform.Find("Signals");
+        if (old != null) UnityEngine.Object.DestroyImmediate(old.gameObject);
+        sys.poles.Clear();
+        if (c.signals?.approaches == null || c.signals.approaches.Length == 0) return 0;
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(HanoiSignals.PrefabPath);
+        if (prefab == null) throw new Exception("traffic light prefab missing: run Hanoi/Signals/Import Signal first");
+        var root = new GameObject("Signals").transform;
+        root.SetParent(sys.transform, false);
+        float walkY = c.street.road_y + c.street.kerb_h;
+        foreach (var a in c.signals.approaches)
+        {
+            if (!a.pole) continue;
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, root);
+            go.name = $"Signal_{sys.poles.Count:00} {a.name}";
+            go.transform.SetPositionAndRotation(new Vector3(a.x, walkY, a.y), Quaternion.Euler(0f, a.yaw, 0f));
+            var sig = go.GetComponent<TrafficSignal>();
+            sig.auto = false;
+            sys.poles.Add(new TrafficSystem.SignalPole { sig = sig, junction = a.junction, phase = a.phase });
+        }
+        return sys.poles.Count;
+    }
+
+    /// Lanes + poles of the current city.json into the open traffic scene: the pool and the behaviour values stay.
+    [MenuItem("Hanoi/Flyover Test/Traffic/Update Lanes + Signals")]
+    public static void UpdateSignals() => CityTarget.With(CityTarget.FlyoverTest, () =>
+    {
+        var sys = UnityEngine.Object.FindFirstObjectByType<TrafficSystem>();
+        if (sys == null) { Debug.LogWarning("[Traffic] no TrafficSystem open: Hanoi/Flyover Test/Traffic/Open City + Flyover + Traffic first"); return; }
+        Undo.RegisterFullObjectHierarchyUndo(sys.gameObject, "Update lanes + signals");
+        sys.net = LoadNet();
+        int n = PlacePoles(sys);
+        MapTags.TagScene(sys.gameObject.scene);
+        EditorUtility.SetDirty(sys);
+        EditorSceneManager.MarkSceneDirty(sys.gameObject.scene);
+        Debug.Log($"[Traffic] {sys.net.lanes.Count} lanes, {sys.net.lanes.Count(l => l.signal > 0)} with a light, {n} poles (Ctrl+S saves the scene)");
+    });
 
     static void BuildInTarget()
     {
         var net = LoadNet();
+        var roster = AssetDatabase.LoadAssetAtPath<TrafficRoster>(RosterPath);   // who drives where, kept when the map is rebuilt; none = random traffic
+        int bikes = roster != null && roster.poolBikes > 0 ? roster.poolBikes : PoolSize;
+        int cars = roster != null && roster.poolCars > 0 ? roster.poolCars : PoolCars;
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         var root = new GameObject("Traffic");
         var sys = root.AddComponent<TrafficSystem>();
         sys.net = net;
+        sys.roster = roster;
         sys.bikeMats = Enumerable.Range(0, HanoiMotos.Paints.Length).Select(HanoiMotos.LoadMaterial).ToArray();
         sys.helmets = HanoiRiders.Helmets.Length;
         sys.riderMats = Enumerable.Range(0, HanoiRiders.Shirts.Length)
@@ -80,7 +201,7 @@ public static class TrafficBuilder
             throw new Exception("moto rig / rider prefabs missing: run HanoiMotos.ImportMotos and HanoiRiders.ImportRiders first");
         var pool = new GameObject("Pool").transform;
         pool.SetParent(root.transform, false);
-        for (int i = 0; i < PoolSize; i++)
+        for (int i = 0; i < bikes; i++)
         {
             var b = (GameObject)PrefabUtility.InstantiatePrefab(rigPrefab, pool);
             b.name = $"Bike_{i:00}";
@@ -98,20 +219,21 @@ public static class TrafficBuilder
         sys.carMats = Enumerable.Range(0, HanoiCars.Paints.Length)
             .Select(k => HanoiCars.LoadParked(k).GetComponentInChildren<Renderer>().sharedMaterial).ToArray();
         sys.carWeights = HanoiCars.PaintWeights;
-        for (int i = 0; i < PoolCars; i++)
+        for (int i = 0; i < cars; i++)
         {
             var c = (GameObject)PrefabUtility.InstantiatePrefab(carPrefab, pool);
             c.name = $"Car_{i:00}";
             sys.slots.Add(new TrafficSystem.Slot { car = c.GetComponent<CarRig>(), paint = c.GetComponentsInChildren<Renderer>() });
             c.SetActive(false);
         }
-        Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(HanoiSetup.ProjectDir, ScenePath)));
+        PlacePoles(sys);
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(HanoiSetup.ProjectDir, TargetScene)));
         MapTags.TagScene(scene);
-        EditorSceneManager.SaveScene(scene, ScenePath);
+        EditorSceneManager.SaveScene(scene, TargetScene);
         EnsurePresets();
         int links = net.lanes.Count(l => l.link), fly = net.lanes.Count(l => l.fly && !l.link);
-        Debug.Log($"[Traffic] scene {ScenePath}: {net.lanes.Count} lanes ({links} links, {fly} on the flyover), " +
-                  $"{PoolSize} pooled bikes + {PoolCars} cars");
+        Debug.Log($"[Traffic] scene {TargetScene}: {net.lanes.Count} lanes ({links} links, {fly} on the flyover), " +
+                  $"{bikes} pooled bikes + {cars} cars, roster {(roster != null ? roster.people.Count : 0)} people");
     }
 
     // ------------------------------------------------------------------ open
@@ -123,7 +245,7 @@ public static class TrafficBuilder
         CityPlacer.OpenAll();
         if (File.Exists(Path.Combine(HanoiSetup.ProjectDir, FlyoverBuilder.ScenePath)))
             EditorSceneManager.OpenScene(FlyoverBuilder.ScenePath, OpenSceneMode.Additive);
-        EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+        EditorSceneManager.OpenScene(TargetScene, OpenSceneMode.Additive);
     }
 
     // ------------------------------------------------------------------ test + shots
@@ -197,7 +319,7 @@ public static class TrafficBuilder
     [MenuItem("Hanoi/Flyover Test/Traffic/Stress Test (rush hour)")]
     public static void RunStress() => CityTarget.With(CityTarget.FlyoverTest, StressInTarget);
 
-    static void GrowPool(TrafficSystem sys, int bikes, int cars)
+    public static void GrowPool(TrafficSystem sys, int bikes, int cars)
     {
         var pool = sys.transform.Find("Pool");
         var bikePrefab = HanoiMotos.LoadPrefab("SM_Moto_SH_Rig");
@@ -365,7 +487,7 @@ public static class TrafficBuilder
                 sys.Restart();
                 sys.Simulate(120f);
                 Debug.Log($"[TB] {presets[i].name} seed {seed}: {sys.Summary()}");
-                foreach (var o in sys.stats.overlaps.Where(o => !o.Contains("FORCED")).Take(4)) Debug.Log($"[TB] {presets[i].name} seed {seed} contact " + o);
+                foreach (var o in sys.stats.overlaps.Where(o => o.Contains(" d ")).Take(4)) Debug.Log($"[TB] {presets[i].name} seed {seed} contact " + o);
             }
             HanoiSetup.ShotSized(cam, $"tb1_preset{i}_top", mid + Vector3.up * 160f, mid, 1400, 1400);
             if (sys.FindVehicleNear(mid, out var p, out var fwd))

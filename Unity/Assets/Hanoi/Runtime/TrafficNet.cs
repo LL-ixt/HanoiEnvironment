@@ -20,13 +20,60 @@ public class TrafficLane
     public float width;        // m
     public float speed;        // m/s
     public bool src, sink, link, fly;
+    public int signal;         // traffic light: 0 = none, else index in TrafficSystem's junction clocks + 1
+    public int phase;          // phase of that junction this lane gets green in (0 / 1)
+    public float stopS;        // stop line, arc length on this lane
+    public bool signalled;     // a link inside a signalled junction: the phase change clears it, no need to force in
+    public string road;        // OSM way id ("" for a link)
+    public string roadName;    // name of that way ("" if it has none)
+    public string node;        // id of the junction of a link ("" for a lane)
     public float Length => s[s.Length - 1];
+}
+
+/// A place routes are picked on (city.json traffic.nodes): where lanes start or end.
+[Serializable]
+public class TrafficNode
+{
+    public string id, name;
+    public string kind;        // junction, join (two road pieces continuing each other), border, dead
+    public bool portal;
+    public Vector3 pos;
+    public int[] inLanes, outLanes;
+}
+
+/// Outline of a big building, only drawn on the 2D map of the route editor.
+[Serializable]
+public class TrafficBlock
+{
+    public Vector2[] ring;     // x = Unity x, y = Unity z
 }
 
 [Serializable]
 public class TrafficNet
 {
     public List<TrafficLane> lanes = new List<TrafficLane>();
+    public List<TrafficNode> nodes = new List<TrafficNode>();
+    public List<TrafficBlock> blocks = new List<TrafficBlock>();
+
+    /// Changes when the lane graph changes: the lanes stored in a route are valid only for the code they were made with.
+    public int Signature()
+    {
+        unchecked
+        {
+            int h = (int)2166136261;
+            void Mix(int v) { h = (h ^ v) * 16777619; }
+            Mix(lanes.Count);
+            foreach (var l in lanes)
+            {
+                Mix(Mathf.RoundToInt(l.pts[0].x * 10f));
+                Mix(Mathf.RoundToInt(l.pts[0].z * 10f));
+                Mix(Mathf.RoundToInt(l.pts[l.pts.Length - 1].x * 10f));
+                Mix(Mathf.RoundToInt(l.pts[l.pts.Length - 1].z * 10f));
+                foreach (int n in l.next) Mix(n);
+            }
+            return h;
+        }
+    }
 
     /// Fills s / k of a lane from its points.
     public static void Measure(TrafficLane l)

@@ -33,10 +33,10 @@ public static class CityPlacer
     static string CityJson => CityTarget.CityJson;
 
     // ------------------------------------------------------------------ city.json
-    [Serializable] class City { public float[] bounds; public Grid chunk; public StreetJ street; public Big[] buildings; public LotJ[] lots; public ChunkJ[] chunks; }
+    [Serializable] class City { public bool poly_buildings; public float[] bounds; public Grid chunk; public StreetJ street; public Big[] buildings; public LotJ[] lots; public ChunkJ[] chunks; }
     [Serializable] class StreetJ { public float road_y, kerb_h, kerb_lip, kerb_angle, kerb_w, stone; public float[] profile; }
     [Serializable] class Grid { public float size, x0, y0; public int nx, ny; }
-    [Serializable] class Big { public string id, name; public float levels, area, cx, cy, length, width; public float[] axis; }
+    [Serializable] class Big : PolyBuilding.Data { }
     [Serializable] class LotJ { public float cx, cy, width, depth; public float[] front; public int block; }
     [Serializable] class ChunkJ
     {
@@ -60,6 +60,7 @@ public static class CityPlacer
     {
         public string key, id;          // lot key, variant id
         public BuildingVariant variant; // valid only until the next scene is opened
+        public Big poly;                // set: extruded from its outline (PolyBuilding), no variant
         public Vector3 pos, scale;
         public Quaternion rot;
         public int seed;
@@ -194,6 +195,11 @@ public static class CityPlacer
         var res = new List<Placement>();
         foreach (var b in city.buildings)
         {
+            if (city.poly_buildings && b.footprint != null && b.footprint.Length >= 6 && b.roof != null && b.roof.Length >= 6)
+            {   // the real outline (PolyBuilding); a building without a usable outline still gets a tower
+                res.Add(new Placement { key = "B" + b.id, id = "Poly", poly = b, pos = new Vector3(b.cx, 0f, b.cy), rot = Quaternion.identity, scale = Vector3.one, seed = Hash(b.cx, b.cy) });
+                continue;
+            }
             float lv = Levels(b);
             float jitter = (Hash(b.cx, b.cy) & 1023) / 1023f;
             // low / mid rise reads best as old housing blocks; tall ones choose freely by floor count
@@ -366,12 +372,18 @@ public static class CityPlacer
             {
                 if (keep.Contains(p.key) || tomb.Contains(p.key)) continue;
                 string vid = p.id;
-                if (!prefabs.TryGetValue(vid, out var prefab))
-                    prefabs[vid] = prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{LibPrefabDir}/{vid}.prefab");
-                var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, bRoot);
+                GameObject go;
+                if (p.poly != null)
+                    go = PolyBuilding.Place(p.poly, Levels(p.poly), p.pos, bRoot, CityDir + "/PolyMeshes");
+                else
+                {
+                    if (!prefabs.TryGetValue(vid, out var prefab))
+                        prefabs[vid] = prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{LibPrefabDir}/{vid}.prefab");
+                    go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, bRoot);
+                    go.transform.SetPositionAndRotation(p.pos, p.rot);
+                    go.transform.localScale = p.scale;
+                }
                 go.name = $"{vid}_{p.key}";
-                go.transform.SetPositionAndRotation(p.pos, p.rot);
-                go.transform.localScale = p.scale;
                 var pb = go.AddComponent<PlacedBuilding>();
                 pb.variantId = vid; pb.lotKey = p.key; pb.seed = p.seed;
             }

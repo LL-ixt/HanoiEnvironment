@@ -23,7 +23,7 @@ KERB_R = 3.0              # m: kerb fillet radius at street corners
 KERB_FILLET_MAX = 8.0     # m2: closing pieces bigger than this are narrow medians, not corners
 
 
-def build_roads(ways, nodes, area, overrides, flags):
+def build_roads(ways, nodes, area, overrides, flags, scenario=None):
     roads = []
     for wid, (refs, tags) in ways.items():
         cls = tags.get('highway')
@@ -49,8 +49,14 @@ def build_roads(ways, nodes, area, overrides, flags):
         ow = tags.get('oneway')
         oneway = 1 if ow in ('yes', '1', 'true') or tags.get('junction') in ('roundabout', 'circular') else \
             -1 if ow == '-1' else 0        # +1 = along the way, -1 = against it, 0 = both ways (traffic lanes)
-        roads.append(dict(id=wid, cls=cls, width=width, lanes=lanes, oneway=oneway, layer=layer, bridge=bridge,
+        moto_both = oneway != 0 and any(tags.get(k) == 'no' for k in ('oneway:motorcycle', 'oneway:moped'))   # one-way for cars only
+        roads.append(dict(id=wid, cls=cls, width=width, lanes=lanes, oneway=oneway, moto_both=moto_both, layer=layer, bridge=bridge,
                           tunnel=tunnel, refs=refs, line=LineString(coords), name=tags.get('name', '')))
+
+    if scenario:                           # Map/scenarios: service ways that get traffic lanes, real gate widths
+        for r in roads:
+            r['drive'] = r['id'] in scenario.get('drive_service', ())
+            r['width'] = scenario.get('road_width', {}).get(r['id'], r['width'])
 
     # overrides
     for props, g in overrides:

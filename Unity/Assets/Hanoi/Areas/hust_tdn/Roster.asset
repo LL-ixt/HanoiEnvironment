@@ -1,0 +1,9187 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7cebe13d2da5da4a8e58d21891e8505, type: 3}
+  m_Name: Roster
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficRoster
+  clockStart: 41700
+  poolBikes: 90
+  poolCars: 8
+  rerouteOn: 1
+  rerouteMinSec: 20
+  rerouteMinPct: 15
+  rerouteCooldown: 30
+  rerouteMaxPerLeg: 2
+  routes:
+  - id: T001
+    name: "C\u1ED5ng ph\xEDa \u0111\xF4ng \u2192 Ph\u1ED1 Hoa L\u01B0"
+    forCars: 1
+    points:
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135442
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 1884778092
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907398
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 421501422
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e36185525_112_266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 440000009801000009000000490100003c0000003c0100003a0000006c01000038000000a001000036000000c200000034000000c800000032000000110100007f000000a701000058000000fb0000002400000059010000820000002e01000005000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T002
+    name: "C\u1ED5ng ph\xEDa \u0111\xF4ng \u2192 Ng\xF5 27 \u0110\u01B0\u1EDDng \u0110\u1EA1i
+      C\u1ED3 Vi\u1EC7t (qua \u0110\u01B0\u1EDDng \u0110\u1EA1i C\u1ED3 Vi\u1EC7t)"
+    forCars: 1
+    points:
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135442
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 1884778092
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 2218557528
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 2218557529
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e601468009_363_189
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 440000009801000009000000490100003c0000003c0100003a0000006c01000038000000a001000036000000c200000034000000c8000000320000000e0100007c000000a401000055000000fc000000650000000001000088000000e30000008c000000040100004a000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T003
+    name: "C\u1ED5ng ph\xEDa \u0111\xF4ng \u2192 Ng\xF5 27 \u0110\u01B0\u1EDDng \u0110\u1EA1i
+      C\u1ED3 Vi\u1EC7t (qua Ng\xF5 1 Ph\u1ED1 T\u1EA1 Quang B\u1EEDu)"
+    forCars: 0
+    points:
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504946
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 9246563205
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 9246563210
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e601468009_363_166
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 440000009801000009000000490100003c0000003c0100003a0000006b0100001b000000cc010000a0000000d401000047000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T004
+    name: "C\u1ED5ng ph\xEDa \u0111\xF4ng \u2192 Ph\u1ED1 Tr\u1EA7n \u0110\u1EA1i
+      Ngh\u0129a"
+    forCars: 1
+    points:
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e37731777_-130_-266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 44000000990100000a000000170100000c000000730100000e000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T005
+    name: "C\u1ED5ng ph\xEDa \u0111\xF4ng \u2192 \u0110\u01B0\u1EDDng \u0110\u1EA1i
+      C\u1ED3 Vi\u1EC7t"
+    forCars: 1
+    points:
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 8822946768
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442575424
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 422434376
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135445
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 1755146855
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e813363002_-363_141
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 44000000990100000a00000019010000ab00000072010000a9000000d6000000a7000000c80100009f000000530100001e000000cc00000020000000330100009d000000af0100005c000000b00100006a0000008c01000077000000f60000006f000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T006
+    name: "C\u1ED5ng ph\xEDa \u0111\xF4ng \u2192 C\u1EA7u v\u01B0\u1EE3t \u0110\u1EA1i
+      C\u1ED3 Vi\u1EC7t - Tr\u1EA7n Kh\xE1t Ch\xE2n"
+    forCars: 1
+    points:
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135442
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 1884778092
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 2218557528
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 12669487993
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 4539157478
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e1368031449_363_229
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 440000009801000009000000490100003c0000003c0100003a0000006c01000038000000a001000036000000c200000034000000c8000000320000000e0100007c000000a401000055000000fc000000650000000001000088000000e7000000b700000079010000b8000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T007
+    name: "C\u1ED5ng ph\xEDa t\xE2y \u2192 C\u1EA7u v\u01B0\u1EE3t \u0110\u1EA1i
+      C\u1ED3 Vi\u1EC7t - Tr\u1EA7n Kh\xE1t Ch\xE2n (qua Ph\u1ED1 T\u1EA1 Quang B\u1EEDu)"
+    forCars: 1
+    points:
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135442
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 1884778092
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 2218557528
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 12669487993
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 4539157478
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e1368031449_363_229
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 810000001d0100000b0000009601000009000000490100003c0000003c0100003a0000006c01000038000000a001000036000000c200000034000000c8000000320000000e0100007c000000a401000055000000fc000000650000000001000088000000e7000000b700000079010000b8000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T008
+    name: "C\u1ED5ng ph\xEDa t\xE2y \u2192 C\u1EA7u v\u01B0\u1EE3t \u0110\u1EA1i
+      C\u1ED3 Vi\u1EC7t - Tr\u1EA7n Kh\xE1t Ch\xE2n (qua Ph\u1ED1 Tr\u1EA7n \u0110\u1EA1i
+      Ngh\u0129a)"
+    forCars: 1
+    points:
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 8822946768
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442575424
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 422434376
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135445
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135442
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 1884778092
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 2218557528
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 12669487993
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 4539157478
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e1368031449_363_229
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 8100000020010000ab00000072010000a9000000d6000000a7000000c80100009f000000530100001e000000cc00000020000000320100009c000000ac01000059000000b101000078000000130100007c000000a401000055000000fc000000650000000001000088000000e7000000b700000079010000b8000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T009
+    name: "C\u1ED5ng ph\xEDa \u0111\xF4ng \u2192 Ng\xE1ch 40/2 T\u1EA1 Quang B\u1EEDu"
+    forCars: 1
+    points:
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 448040867
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 4666455112
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e472432750_-2_-266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 44000000990100000a000000170100000c000000740100005f0000007c01000042000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T010
+    name: "C\u1ED5ng ph\xEDa t\xE2y \u2192 Ph\u1ED1 T\u1EA1 Quang B\u1EEDu"
+    forCars: 1
+    points:
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e472431976_61_-266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 810000001d0100000b00000096010000090000004a0100003d000000460100003f000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T011
+    name: "C\u1ED5ng ph\xEDa t\xE2y \u2192 H\u1EA7m chui Kim Li\xEAn"
+    forCars: 1
+    points:
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 8822946768
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442575424
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 422434376
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135445
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 1755146855
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e37862085_-363_131
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 8100000020010000ab00000072010000a9000000d6000000a7000000c80100009f000000530100001e000000cc00000020000000330100009d000000af0100005c000000b00100006a0000008c01000077000000f300000017000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T012
+    name: "C\u1ED5ng ph\xEDa t\xE2y \u2192 \u0110\u01B0\u1EDDng \u0110\u1EA1i C\u1ED3
+      Vi\u1EC7t"
+    forCars: 1
+    points:
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 8822946768
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442575424
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 422434376
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135445
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 1755146855
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e813363002_-363_141
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 8100000020010000ab00000072010000a9000000d6000000a7000000c80100009f000000530100001e000000cc00000020000000330100009d000000af0100005c000000b00100006a0000008c01000077000000f60000006f000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T013
+    name: "C\u1ED5ng ph\xEDa \u0111\xF4ng \u2192 H\u1EA7m chui Kim Li\xEAn"
+    forCars: 1
+    points:
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 8822946768
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442575424
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 422434376
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135445
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 1755146855
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e37862085_-363_131
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 44000000990100000a00000019010000ab00000072010000a9000000d6000000a7000000c80100009f000000530100001e000000cc00000020000000330100009d000000af0100005c000000b00100006a0000008c01000077000000f300000017000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T014
+    name: "C\u1ED5ng ph\xEDa t\xE2y \u2192 Ng\xE1ch 40/2 T\u1EA1 Quang B\u1EEDu"
+    forCars: 1
+    points:
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 448040867
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 4666455112
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e472432750_-2_-266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 810000001e0100000c000000740100005f0000007c01000042000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T015
+    name: "C\u1ED5ng ph\xEDa \u0111\xF4ng \u2192 Ph\u1ED1 T\u1EA1 Quang B\u1EEDu"
+    forCars: 1
+    points:
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e472431976_61_-266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 4400000098010000090000004a0100003d000000460100003f000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T016
+    name: "C\u1ED5ng ph\xEDa t\xE2y \u2192 Ph\u1ED1 Hoa L\u01B0 (qua Ph\u1ED1 Tr\u1EA7n
+      \u0110\u1EA1i Ngh\u0129a)"
+    forCars: 1
+    points:
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 8822946768
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442575424
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 422434376
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135445
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135442
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 1884778092
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907398
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 421501422
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e36185525_112_266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 8100000020010000ab00000072010000a9000000d6000000a7000000c80100009f000000530100001e000000cc00000020000000330100009d000000af0100005c000000b40100007b000000160100007f000000a701000058000000fb0000002400000059010000820000002e01000005000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T017
+    name: "C\u1ED5ng ph\xEDa t\xE2y \u2192 Ph\u1ED1 Hoa L\u01B0 (qua Ph\u1ED1 T\u1EA1
+      Quang B\u1EEDu)"
+    forCars: 1
+    points:
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135442
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 1884778092
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907398
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 421501422
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e36185525_112_266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 810000001d0100000b0000009601000009000000490100003c0000003c0100003a0000006c01000038000000a001000036000000c200000034000000c800000032000000110100007f000000a701000058000000fb0000002400000059010000820000002e01000005000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T018
+    name: "C\u1ED5ng ph\xEDa t\xE2y \u2192 Ph\u1ED1 Tr\u1EA7n \u0110\u1EA1i Ngh\u0129a"
+    forCars: 1
+    points:
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e37731777_-130_-266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 810000001e0100000c000000730100000e000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T019
+    name: "C\u1ED5ng ph\xEDa t\xE2y \u2192 Ng\xF5 27 \u0110\u01B0\u1EDDng \u0110\u1EA1i
+      C\u1ED3 Vi\u1EC7t (qua Ph\u1ED1 T\u1EA1 Quang B\u1EEDu) #1"
+    forCars: 0
+    points:
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504946
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 9246563205
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 9246563210
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e601468009_363_166
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 810000001d0100000b0000009601000009000000490100003c0000003c0100003a0000006b0100001b000000cc010000a0000000d401000047000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T020
+    name: "C\u1ED5ng ph\xEDa t\xE2y \u2192 Ng\xF5 27 \u0110\u01B0\u1EDDng \u0110\u1EA1i
+      C\u1ED3 Vi\u1EC7t (qua Ph\u1ED1 T\u1EA1 Quang B\u1EEDu) #2"
+    forCars: 1
+    points:
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135442
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 1884778092
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 2218557528
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 2218557529
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e601468009_363_189
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 810000001d0100000b0000009601000009000000490100003c0000003c0100003a0000006c01000038000000a001000036000000c200000034000000c8000000320000000e0100007c000000a401000055000000fc000000650000000001000088000000e30000008c000000040100004a000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T021
+    name: "C\u1ED5ng ph\xEDa t\xE2y \u2192 Ng\xF5 27 \u0110\u01B0\u1EDDng \u0110\u1EA1i
+      C\u1ED3 Vi\u1EC7t (qua \u0110\u01B0\u1EDDng \u0110\u1EA1i C\u1ED3 Vi\u1EC7t)"
+    forCars: 1
+    points:
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 8822946768
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442575424
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 422434376
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135445
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135442
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 1884778092
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 2218557528
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 2218557529
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: e601468009_363_189
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 8100000020010000ab00000072010000a9000000d6000000a7000000c80100009f000000530100001e000000cc00000020000000320100009c000000ac01000059000000b101000078000000130100007c000000a401000055000000fc000000650000000001000088000000e30000008c000000040100004a000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T022
+    name: "Ph\u1ED1 Nguy\u1EC5n \u0110\xECnh Chi\u1EC3u \u2192 C\u1ED5ng ph\xEDa
+      t\xE2y"
+    forCars: 1
+    points:
+    - node: e36084921_-67_266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927892
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 000000008501000069000000b5010000780000001201000031000000c600000033000000c0000000350000009e010000370000006a01000039000000390100002d0000003d0100002f0000006e010000aa0000002301000080000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T023
+    name: "\u0110\u01B0\u1EDDng \u0110\u1EA1i C\u1ED3 Vi\u1EC7t \u2192 C\u1ED5ng
+      ph\xEDa t\xE2y (qua Ng\xF5 30 Ph\u1ED1 T\u1EA1 Quang B\u1EEDu) #1"
+    forCars: 1
+    points:
+    - node: e397989527_363_242
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907400
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 2218557531
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 12783034925
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 14279424113
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907398
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 421501422
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927892
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 280000002a0100002b00000062010000870000000d010000bf000000ed000000ae000000f0000000bc0000005f0100008400000031010000740000008e01000069000000b5010000780000001201000031000000c600000033000000c0000000350000009e010000370000006a01000039000000390100002d0000003d0100002f0000006e010000aa0000002301000080000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T024
+    name: "\u0110\u01B0\u1EDDng \u0110\u1EA1i C\u1ED3 Vi\u1EC7t \u2192 C\u1ED5ng
+      ph\xEDa t\xE2y (qua Ng\xF5 30 Ph\u1ED1 T\u1EA1 Quang B\u1EEDu) #2"
+    forCars: 1
+    points:
+    - node: e704626470_-363_109
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442575425
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135445
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135442
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 1884778092
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907398
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 421501422
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927892
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 5e000000580100009b000000360100009d000000af0100005c000000b40100007b000000160100007f000000a701000058000000fb000000240000005b0100008400000031010000740000008e01000069000000b5010000780000001201000031000000c600000033000000c0000000350000009e010000370000006a01000039000000390100002d0000003d0100002f0000006e010000aa0000002301000080000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T025
+    name: "\u0110\u01B0\u1EDDng \u0110\u1EA1i C\u1ED3 Vi\u1EC7t \u2192 C\u1ED5ng
+      ph\xEDa t\xE2y (\u0111\u01B0\u1EDDng 3)"
+    forCars: 1
+    points:
+    - node: e704626470_-363_109
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442575425
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442575424
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 8822946768
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 5d000000550100001c000000510100009e000000c7010000a6000000d4000000a800000070010000aa0000002301000080000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T026
+    name: "Ph\u1ED1 Hoa L\u01B0 \u2192 C\u1ED5ng ph\xEDa t\xE2y"
+    forCars: 1
+    points:
+    - node: e36185525_112_266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 421501422
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927892
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 040000002d010000740000008e01000069000000b5010000780000001201000031000000c600000033000000c0000000350000009e010000370000006a01000039000000390100002d0000003d0100002f0000006e010000aa0000002301000080000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T027
+    name: "C\u1EA7u v\u01B0\u1EE3t \u0110\u1EA1i C\u1ED3 Vi\u1EC7t - Tr\u1EA7n Kh\xE1t
+      Ch\xE2n \u2192 C\u1ED5ng ph\xEDa \u0111\xF4ng"
+    forCars: 1
+    points:
+    - node: e1368031449_363_229
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 4539157478
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 2218557531
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 12783034925
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 14279424113
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907398
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 421501422
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: b90000007a0100002c0000000a010000bf000000ed000000ae000000f0000000bc0000005f0100008400000031010000740000008e01000069000000b5010000780000001201000031000000c600000033000000c0000000350000009e010000370000006a010000390000003a0100003b0000004b010000080000009501000043000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T028
+    name: "Ph\u1ED1 B\xE0 Tri\u1EC7u \u2192 C\u1ED5ng ph\xEDa \u0111\xF4ng"
+    forCars: 1
+    points:
+    - node: e838419178_250_266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907400
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 2218557531
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 12783034925
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 14279424113
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907398
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 421501422
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 7000000065010000870000000d010000bf000000ed000000ae000000f0000000bc0000005f0100008400000031010000740000008e01000069000000b5010000780000001201000031000000c600000033000000c0000000350000009e010000370000006a010000390000003a0100003b0000004b010000080000009501000043000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T029
+    name: "H\u1EA7m chui Kim Li\xEAn \u2192 C\u1ED5ng ph\xEDa \u0111\xF4ng (\u0111\u01B0\u1EDDng
+      1)"
+    forCars: 1
+    points:
+    - node: e163843403_-363_119
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135445
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135442
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 1884778092
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907398
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 421501422
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 23000000ab0100005c000000b40100007b000000160100007f000000a701000058000000fb000000240000005b0100008400000031010000740000008e01000069000000b5010000780000001201000031000000c600000033000000c0000000350000009e010000370000006a010000390000003a0100003b0000004b010000080000009501000043000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T030
+    name: "H\u1EA7m chui Kim Li\xEAn \u2192 C\u1ED5ng ph\xEDa \u0111\xF4ng (\u0111\u01B0\u1EDDng
+      2)"
+    forCars: 1
+    points:
+    - node: e163843403_-363_119
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135445
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 22000000a801000059000000b1010000780000001201000031000000c600000033000000c0000000350000009e010000370000006a010000390000003a0100003b0000004b010000080000009501000043000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T031
+    name: "Ph\u1ED1 Tr\u1EA7n \u0110\u1EA1i Ngh\u0129a \u2192 C\u1ED5ng ph\xEDa t\xE2y"
+    forCars: 1
+    points:
+    - node: e37731777_-130_-266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 0f000000750100000d0000001b01000080000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T032
+    name: "\u0110\u01B0\u1EDDng \u0110\u1EA1i C\u1ED3 Vi\u1EC7t \u2192 C\u1ED5ng
+      ph\xEDa \u0111\xF4ng (qua Ph\u1ED1 T\u1EA1 Quang B\u1EEDu) #1"
+    forCars: 1
+    points:
+    - node: e704626470_-363_109
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442575425
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135445
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135442
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 1884778092
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907398
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 421501422
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 5e000000580100009b000000360100009d000000af0100005c000000b40100007b000000160100007f000000a701000058000000fb000000240000005b0100008400000031010000740000008e01000069000000b5010000780000001201000031000000c600000033000000c0000000350000009e010000370000006a010000390000003a0100003b0000004b010000080000009501000043000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T033
+    name: "\u0110\u01B0\u1EDDng \u0110\u1EA1i C\u1ED3 Vi\u1EC7t \u2192 C\u1ED5ng
+      ph\xEDa \u0111\xF4ng (qua Ph\u1ED1 T\u1EA1 Quang B\u1EEDu) #2"
+    forCars: 1
+    points:
+    - node: e397989527_363_242
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907400
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 2218557531
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 12783034925
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 14279424113
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907398
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 421501422
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 280000002a0100002b00000062010000870000000d010000bf000000ed000000ae000000f0000000bc0000005f0100008400000031010000740000008e01000069000000b5010000780000001201000031000000c600000033000000c0000000350000009e010000370000006a010000390000003a0100003b0000004b010000080000009501000043000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T034
+    name: "\u0110\u01B0\u1EDDng \u0110\u1EA1i C\u1ED3 Vi\u1EC7t \u2192 C\u1ED5ng
+      ph\xEDa \u0111\xF4ng (qua Ph\u1ED1 Tr\u1EA7n \u0110\u1EA1i Ngh\u0129a)"
+    forCars: 1
+    points:
+    - node: e704626470_-363_109
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442575425
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442575424
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 8822946768
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 5d000000550100001c000000510100009e000000c7010000a6000000d4000000a800000070010000aa000000210100000b0000009701000043000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T035
+    name: "Ph\u1ED1 Nguy\u1EC5n \u0110\xECnh Chi\u1EC3u \u2192 C\u1ED5ng ph\xEDa
+      \u0111\xF4ng"
+    forCars: 1
+    points:
+    - node: e36084921_-67_266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 000000008501000069000000b5010000780000001201000031000000c600000033000000c0000000350000009e010000370000006a010000390000003a0100003b0000004b010000080000009501000043000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T036
+    name: "Ng\xE1ch 40/2 T\u1EA1 Quang B\u1EEDu \u2192 C\u1ED5ng ph\xEDa t\xE2y"
+    forCars: 1
+    points:
+    - node: e472432750_-2_-266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 4666455112
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 448040867
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 410000007b01000060000000770100000d0000001b01000080000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T037
+    name: "Ng\xE1ch 40/2 T\u1EA1 Quang B\u1EEDu \u2192 C\u1ED5ng ph\xEDa \u0111\xF4ng"
+    forCars: 1
+    points:
+    - node: e472432750_-2_-266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 4666455112
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 448040867
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 410000007b01000060000000770100000d0000001a0100000b0000009701000043000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T038
+    name: "C\u1EA7u v\u01B0\u1EE3t \u0110\u1EA1i C\u1ED3 Vi\u1EC7t - Tr\u1EA7n Kh\xE1t
+      Ch\xE2n \u2192 C\u1ED5ng ph\xEDa t\xE2y"
+    forCars: 1
+    points:
+    - node: e1368031449_363_229
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 4539157478
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 2218557531
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 12783034925
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 14279424113
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907398
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 421501422
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927892
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: b90000007a0100002c0000000a010000bf000000ed000000ae000000f0000000bc0000005f0100008400000031010000740000008e01000069000000b5010000780000001201000031000000c600000033000000c0000000350000009e010000370000006a01000039000000390100002d0000003d0100002f0000006e010000aa0000002301000080000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T039
+    name: "H\u1EA7m chui Kim Li\xEAn \u2192 C\u1ED5ng ph\xEDa t\xE2y (\u0111\u01B0\u1EDDng
+      1)"
+    forCars: 1
+    points:
+    - node: e163843403_-363_119
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135445
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927892
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 22000000a801000059000000b1010000780000001201000031000000c600000033000000c0000000350000009e010000370000006a01000039000000390100002d0000003d0100002f0000006e010000aa0000002301000080000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T040
+    name: "H\u1EA7m chui Kim Li\xEAn \u2192 C\u1ED5ng ph\xEDa t\xE2y (\u0111\u01B0\u1EDDng
+      2)"
+    forCars: 1
+    points:
+    - node: e163843403_-363_119
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135445
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 6617135442
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 1884778092
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907398
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 421501422
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927892
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 23000000ab0100005c000000b40100007b000000160100007f000000a701000058000000fb000000240000005b0100008400000031010000740000008e01000069000000b5010000780000001201000031000000c600000033000000c0000000350000009e010000370000006a01000039000000390100002d0000003d0100002f0000006e010000aa0000002301000080000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T041
+    name: "Ng\xF5 27 \u0110\u01B0\u1EDDng \u0110\u1EA1i C\u1ED3 Vi\u1EC7t \u2192
+      C\u1ED5ng ph\xEDa t\xE2y"
+    forCars: 0
+    points:
+    - node: e601468009_363_166
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 9246563210
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 9246563205
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504946
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927892
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 48000000d2010000a1000000ce0100001a0000006801000039000000390100002d0000003d0100002f0000006e010000aa0000002301000080000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T042
+    name: "Ph\u1ED1 T\u1EA1 Quang B\u1EEDu \u2192 C\u1ED5ng ph\xEDa \u0111\xF4ng"
+    forCars: 1
+    points:
+    - node: e472431976_61_-266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 40000000480100003e0000004d010000080000009501000043000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T043
+    name: "Ph\u1ED1 B\xE0 Tri\u1EC7u \u2192 C\u1ED5ng ph\xEDa t\xE2y"
+    forCars: 1
+    points:
+    - node: e838419178_250_266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907400
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 2218557531
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 12783034925
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 14279424113
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907398
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 421501422
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927892
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 7000000065010000870000000d010000bf000000ed000000ae000000f0000000bc0000005f0100008400000031010000740000008e01000069000000b5010000780000001201000031000000c600000033000000c0000000350000009e010000370000006a01000039000000390100002d0000003d0100002f0000006e010000aa0000002301000080000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T044
+    name: "Ph\u1ED1 T\u1EA1 Quang B\u1EEDu \u2192 C\u1ED5ng ph\xEDa t\xE2y"
+    forCars: 1
+    points:
+    - node: e472431976_61_-266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 40000000480100003e0000004d01000008000000940100000a0000001801000080000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T045
+    name: "Ph\u1ED1 Cao \u0110\u1EA1t \u2192 C\u1ED5ng ph\xEDa \u0111\xF4ng"
+    forCars: 1
+    points:
+    - node: e36085035_337_266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 421501307
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907400
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 2218557531
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 12783034925
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 14279424113
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907398
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 421501422
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 02000000260100002b00000062010000870000000d010000bf000000ed000000ae000000f0000000bc0000005f0100008400000031010000740000008e01000069000000b5010000780000001201000031000000c600000033000000c0000000350000009e010000370000006a010000390000003a0100003b0000004b010000080000009501000043000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T046
+    name: "Ph\u1ED1 Tr\u1EA7n \u0110\u1EA1i Ngh\u0129a \u2192 C\u1ED5ng ph\xEDa \u0111\xF4ng"
+    forCars: 1
+    points:
+    - node: e37731777_-130_-266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 0f000000750100000d0000001a0100000b0000009701000043000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T047
+    name: "Ph\u1ED1 Cao \u0110\u1EA1t \u2192 C\u1ED5ng ph\xEDa t\xE2y"
+    forCars: 1
+    points:
+    - node: e36085035_337_266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 421501307
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907400
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 2218557531
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 12783034925
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 14279424113
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442907398
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 421501422
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927892
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 02000000260100002b00000062010000870000000d010000bf000000ed000000ae000000f0000000bc0000005f0100008400000031010000740000008e01000069000000b5010000780000001201000031000000c600000033000000c0000000350000009e010000370000006a01000039000000390100002d0000003d0100002f0000006e010000aa0000002301000080000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T048
+    name: "Ph\u1ED1 Hoa L\u01B0 \u2192 C\u1ED5ng ph\xEDa \u0111\xF4ng"
+    forCars: 1
+    points:
+    - node: e36185525_112_266
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 421501422
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5519934728
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 7144648397
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 282921280
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 040000002d010000740000008e01000069000000b5010000780000001201000031000000c600000033000000c0000000350000009e010000370000006a010000390000003a0100003b0000004b010000080000009501000043000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T049
+    name: "Ng\xF5 27 \u0110\u01B0\u1EDDng \u0110\u1EA1i C\u1ED3 Vi\u1EC7t \u2192
+      C\u1ED5ng ph\xEDa \u0111\xF4ng"
+    forCars: 0
+    points:
+    - node: e601468009_363_166
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 9246563210
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 9246563205
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504946
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 48000000d2010000a1000000ce0100001a00000068010000390000003a0100003b0000004b010000080000009501000043000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T050
+    name: "C\u1ED5ng ph\xEDa \u0111\xF4ng \u2192 Ng\xF5 16 ph\u1ED1 T\u1EA1 Quang
+      B\u1EEDu"
+    forCars: 0
+    points:
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 11774876784
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 11774876788
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 440000009801000009000000490100003c0000003c0100003a0000006c01000038000000a001000036000000c3000000b1000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T051
+    name: "Ng\xF5 16 ph\u1ED1 T\u1EA1 Quang B\u1EEDu \u2192 C\u1ED5ng ph\xEDa \u0111\xF4ng"
+    forCars: 0
+    points:
+    - node: 11774876788
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 11774876784
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: b2000000c5000000350000009e010000370000006a010000390000003a0100003b0000004b010000080000009501000043000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T052
+    name: "C\u1ED5ng ph\xEDa \u0111\xF4ng \u2192 Ng\xF5 22 Ph\u1ED1 T\u1EA1 Quang
+      B\u1EEDu"
+    forCars: 0
+    points:
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5716530391
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 11774876774
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 440000009801000009000000490100003c0000003c0100003a0000006c01000038000000a1010000af000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T053
+    name: "Ng\xF5 22 Ph\u1ED1 T\u1EA1 Quang B\u1EEDu \u2192 C\u1ED5ng ph\xEDa \u0111\xF4ng"
+    forCars: 0
+    points:
+    - node: 11774876774
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5716530391
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: b0000000a3010000370000006a010000390000003a0100003b0000004b010000080000009501000043000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T054
+    name: "C\u1ED5ng ph\xEDa t\xE2y \u2192 Ng\xF5 16 ph\u1ED1 T\u1EA1 Quang B\u1EEDu"
+    forCars: 0
+    points:
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 11774876784
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 11774876788
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 810000001d0100000b0000009601000009000000490100003c0000003c0100003a0000006c01000038000000a001000036000000c3000000b1000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T055
+    name: "C\u1ED5ng ph\xEDa t\xE2y \u2192 Ng\xF5 22 Ph\u1ED1 T\u1EA1 Quang B\u1EEDu"
+    forCars: 0
+    points:
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5716530391
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 11774876774
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 810000001d0100000b0000009601000009000000490100003c0000003c0100003a0000006c01000038000000a1010000af000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T056
+    name: "C\u1ED5ng ph\xEDa \u0111\xF4ng \u2192 5716530386"
+    forCars: 1
+    points:
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504946
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5716530389
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5716530386
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 440000009801000009000000490100003c0000003c0100003a0000006b0100001b000000cb010000190000009c0100004b000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T057
+    name: "5716530386 \u2192 C\u1ED5ng ph\xEDa \u0111\xF4ng"
+    forCars: 1
+    points:
+    - node: 5716530386
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5716530389
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504946
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329917
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5684329915
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 4c0000009d01000018000000c90100001a00000068010000390000003a0100003b0000004b010000080000009501000043000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T058
+    name: "C\u1ED5ng ph\xEDa t\xE2y \u2192 5716530386"
+    forCars: 1
+    points:
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 283127795
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504946
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5716530389
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 5716530386
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 810000001d0100000b0000009601000009000000490100003c0000003c0100003a0000006b0100001b000000cb010000190000009c0100004b000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T059
+    name: "C\u1ED5ng ph\xEDa t\xE2y \u2192 Ng\xE3 ba Ng\xF5 30 (qua Ng\xF5 30)"
+    forCars: 0
+    points:
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 444504947
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927907
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927892
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 8100000020010000ab00000071010000300000003f0100002e000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  - id: T060
+    name: "C\u1ED5ng ph\xEDa t\xE2y \u2192 Ng\xE3 ba Ng\xF5 30 (qua T\u1EA1 Quang
+      B\u1EEDu)"
+    forCars: 0
+    points:
+    - node: 426927875
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 442572167
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    - node: 426927892
+      road: 
+      x: 0
+      y: 0
+      hx: 0
+      hy: 0
+    lanes: 810000001d0100000b0000009601000009000000490100003c000000
+    startS: 0
+    endS: -1
+    netCode: -1650284962
+  people:
+  - name: "Test: tan h\u1ECDc v\u1EC1 1"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.4327826
+    shirt: 0.35408378
+    helmet: 0.94386226
+    roll: 0.10126645
+    lat: 0.2849111
+    depart: 42264
+    legs:
+    - routes:
+      - T014
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 2"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.6821231
+    shirt: 0.6548879
+    helmet: 0.28272924
+    roll: 0.61534643
+    lat: 0.4085031
+    depart: 42146
+    legs:
+    - routes:
+      - T021
+      - T020
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 3"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.7979477
+    shirt: 0.16946715
+    helmet: 0.7937836
+    roll: 0.30722824
+    lat: 0.64605683
+    depart: 43092
+    legs:
+    - routes:
+      - T009
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 4"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.9918761
+    shirt: 0.8063016
+    helmet: 0.8587436
+    roll: 0.06250332
+    lat: 0.028787507
+    depart: 42333
+    legs:
+    - routes:
+      - T001
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 5"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.43433392
+    shirt: 0.6754055
+    helmet: 0.6773817
+    roll: 0.47287467
+    lat: -0.5109625
+    depart: 42683
+    legs:
+    - routes:
+      - T009
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 6"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.3951431
+    shirt: 0.1552801
+    helmet: 0.9498368
+    roll: 0.0850396
+    lat: 0.94731283
+    depart: 42616
+    legs:
+    - routes:
+      - T015
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 7"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.08615324
+    shirt: 0.3119028
+    helmet: 0.5487333
+    roll: 0.30649573
+    lat: 0.9957821
+    depart: 42871
+    legs:
+    - routes:
+      - T005
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 8"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.42897153
+    shirt: 0.9559821
+    helmet: 0.40228406
+    roll: 0.7742917
+    lat: 0.8952743
+    depart: 42529
+    legs:
+    - routes:
+      - T004
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 9"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.46954432
+    shirt: 0.3602169
+    helmet: 0.38687503
+    roll: 0.3701462
+    lat: -0.98479825
+    depart: 42586
+    legs:
+    - routes:
+      - T002
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 10"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.026342014
+    shirt: 0.88625926
+    helmet: 0.22596964
+    roll: 0.8729625
+    lat: -0.04738497
+    depart: 42810
+    legs:
+    - routes:
+      - T002
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 11"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.36869723
+    shirt: 0.55733985
+    helmet: 0.30602676
+    roll: 0.068474635
+    lat: -0.66481096
+    depart: 42538
+    legs:
+    - routes:
+      - T010
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 12"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.8511143
+    shirt: 0.99596626
+    helmet: 0.31809005
+    roll: 0.984146
+    lat: 0.30257905
+    depart: 42427
+    legs:
+    - routes:
+      - T003
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 13"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.16129506
+    shirt: 0.019356702
+    helmet: 0.022440292
+    roll: 0.131379
+    lat: -0.8507787
+    depart: 42898
+    legs:
+    - routes:
+      - T015
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 14"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.82520604
+    shirt: 0.99586993
+    helmet: 0.12119953
+    roll: 0.84592533
+    lat: 0.3880245
+    depart: 42613
+    legs:
+    - routes:
+      - T010
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 15"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.1793103
+    shirt: 0.08359994
+    helmet: 0.6809197
+    roll: 0.6363015
+    lat: -0.5245347
+    depart: 42374
+    legs:
+    - routes:
+      - T016
+      - T017
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 16"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.62172747
+    shirt: 0.601184
+    helmet: 0.18067451
+    roll: 0.58553976
+    lat: 0.36572304
+    depart: 42723
+    legs:
+    - routes:
+      - T005
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 17"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.87486047
+    shirt: 0.059721567
+    helmet: 0.35614142
+    roll: 0.8270195
+    lat: 0.40343127
+    depart: 42121
+    legs:
+    - routes:
+      - T021
+      - T020
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 18"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.739085
+    shirt: 0.8003899
+    helmet: 0.38087782
+    roll: 0.73920494
+    lat: 0.59251004
+    depart: 42878
+    legs:
+    - routes:
+      - T007
+      - T008
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 19"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.04423489
+    shirt: 0.7245648
+    helmet: 0.96117824
+    roll: 0.8613466
+    lat: -0.3915019
+    depart: 42350
+    legs:
+    - routes:
+      - T019
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 20"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.34467173
+    shirt: 0.37730497
+    helmet: 0.8795424
+    roll: 0.3245364
+    lat: -0.34461764
+    depart: 42019
+    legs:
+    - routes:
+      - T012
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 21"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.38248834
+    shirt: 0.15560903
+    helmet: 0.0960045
+    roll: 0.95168984
+    lat: -0.034824103
+    depart: 42395
+    legs:
+    - routes:
+      - T007
+      - T008
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 22"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.23599346
+    shirt: 0.010903558
+    helmet: 0.14876078
+    roll: 0.2810014
+    lat: 0.8992582
+    depart: 42203
+    legs:
+    - routes:
+      - T004
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 23"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.6676649
+    shirt: 0.44491413
+    helmet: 0.4364287
+    roll: 0.939928
+    lat: 0.8909241
+    depart: 42270
+    legs:
+    - routes:
+      - T018
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 24"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.68554527
+    shirt: 0.82111466
+    helmet: 0.35923287
+    roll: 0.062033627
+    lat: 0.022316042
+    depart: 43117
+    legs:
+    - routes:
+      - T003
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 25"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.6523392
+    shirt: 0.20306194
+    helmet: 0.6210454
+    roll: 0.2641906
+    lat: -0.40751344
+    depart: 42884
+    legs:
+    - routes:
+      - T011
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 26"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.5866126
+    shirt: 0.3283741
+    helmet: 0.73380995
+    roll: 0.15013388
+    lat: 0.31288043
+    depart: 42226
+    legs:
+    - routes:
+      - T004
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 27"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 1
+    paint: 0.90049016
+    shirt: 0.16396481
+    helmet: 0.02995582
+    roll: 0.6781856
+    lat: 0
+    depart: 42713
+    legs:
+    - routes:
+      - T004
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 28"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.061003234
+    shirt: 0.52173537
+    helmet: 0.08905486
+    roll: 0.11603613
+    lat: -0.9202819
+    depart: 42222
+    legs:
+    - routes:
+      - T017
+      - T016
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 29"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.61169386
+    shirt: 0.13323589
+    helmet: 0.32230645
+    roll: 0.6814341
+    lat: -0.53176343
+    depart: 42585
+    legs:
+    - routes:
+      - T014
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 30"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.57358384
+    shirt: 0.16944554
+    helmet: 0.47248378
+    roll: 0.0032606483
+    lat: -0.48409843
+    depart: 42685
+    legs:
+    - routes:
+      - T009
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 31"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.8813645
+    shirt: 0.6820975
+    helmet: 0.14181702
+    roll: 0.8286976
+    lat: -0.37219185
+    depart: 42597
+    legs:
+    - routes:
+      - T017
+      - T016
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 32"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.19183724
+    shirt: 0.113705516
+    helmet: 0.54694223
+    roll: 0.5123918
+    lat: -0.2109322
+    depart: 42511
+    legs:
+    - routes:
+      - T021
+      - T020
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 33"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.13143101
+    shirt: 0.32757404
+    helmet: 0.44257167
+    roll: 0.68113375
+    lat: -0.6074809
+    depart: 41989
+    legs:
+    - routes:
+      - T004
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 34"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.68835664
+    shirt: 0.29149684
+    helmet: 0.8810088
+    roll: 0.39664963
+    lat: 0.52464044
+    depart: 42510
+    legs:
+    - routes:
+      - T010
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 35"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 1
+    paint: 0.39335382
+    shirt: 0.23569614
+    helmet: 0.21375617
+    roll: 0.4598783
+    lat: 0
+    depart: 42142
+    legs:
+    - routes:
+      - T004
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 36"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.0058436804
+    shirt: 0.37726858
+    helmet: 0.7891609
+    roll: 0.64415747
+    lat: 0.10758093
+    depart: 41770
+    legs:
+    - routes:
+      - T001
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 37"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.4117635
+    shirt: 0.3542526
+    helmet: 0.23651312
+    roll: 0.28504625
+    lat: 0.8006808
+    depart: 42173
+    legs:
+    - routes:
+      - T013
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 38"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.08457486
+    shirt: 0.11500068
+    helmet: 0.21737936
+    roll: 0.12677005
+    lat: 0.9731957
+    depart: 42420
+    legs:
+    - routes:
+      - T021
+      - T020
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 39"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.089159586
+    shirt: 0.47706747
+    helmet: 0.58770657
+    roll: 0.45320022
+    lat: 0.36502588
+    depart: 42200
+    legs:
+    - routes:
+      - T006
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 40"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.5307356
+    shirt: 0.86117077
+    helmet: 0.94518363
+    roll: 0.9720497
+    lat: 0.23033085
+    depart: 42422
+    legs:
+    - routes:
+      - T015
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 41"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.4722107
+    shirt: 0.21002044
+    helmet: 0.14378923
+    roll: 0.27422565
+    lat: 0.8393254
+    depart: 42604
+    legs:
+    - routes:
+      - T005
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 42"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.0326503
+    shirt: 0.9933057
+    helmet: 0.89605683
+    roll: 0.15329202
+    lat: 0.034497805
+    depart: 42318
+    legs:
+    - routes:
+      - T014
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 43"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.14084874
+    shirt: 0.39780045
+    helmet: 0.5415418
+    roll: 0.77486694
+    lat: -0.0691649
+    depart: 42537
+    legs:
+    - routes:
+      - T021
+      - T020
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 44"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.7773795
+    shirt: 0.25622565
+    helmet: 0.1539618
+    roll: 0.5091996
+    lat: 0.5936873
+    depart: 42426
+    legs:
+    - routes:
+      - T005
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 45"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.75433904
+    shirt: 0.42945707
+    helmet: 0.09493255
+    roll: 0.5889595
+    lat: 0.31484053
+    depart: 42305
+    legs:
+    - routes:
+      - T017
+      - T016
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 46"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.024034504
+    shirt: 0.3735278
+    helmet: 0.34811658
+    roll: 0.32730365
+    lat: -0.8273342
+    depart: 42642
+    legs:
+    - routes:
+      - T015
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 47"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.6962586
+    shirt: 0.72102594
+    helmet: 0.91455954
+    roll: 0.15078625
+    lat: -0.07691534
+    depart: 42903
+    legs:
+    - routes:
+      - T017
+      - T016
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 48"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.63810974
+    shirt: 0.6014178
+    helmet: 0.45306513
+    roll: 0.24977541
+    lat: 0.62172675
+    depart: 42724
+    legs:
+    - routes:
+      - T008
+      - T007
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 49"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.92798764
+    shirt: 0.2582902
+    helmet: 0.3779254
+    roll: 0.79052883
+    lat: 0.6622704
+    depart: 42250
+    legs:
+    - routes:
+      - T003
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 50"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.7224334
+    shirt: 0.21066056
+    helmet: 0.96435595
+    roll: 0.5046728
+    lat: 0.6745578
+    depart: 42701
+    legs:
+    - routes:
+      - T009
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 51"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.7467688
+    shirt: 0.88099563
+    helmet: 0.69808596
+    roll: 0.5782567
+    lat: -0.12911347
+    depart: 43212
+    legs:
+    - routes:
+      - T014
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 52"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.09553058
+    shirt: 0.3749412
+    helmet: 0.7715424
+    roll: 0.71589625
+    lat: -0.4970488
+    depart: 42299
+    legs:
+    - routes:
+      - T012
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 53"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.28955954
+    shirt: 0.43833902
+    helmet: 0.8683156
+    roll: 0.012685756
+    lat: 0.92798084
+    depart: 42224
+    legs:
+    - routes:
+      - T007
+      - T008
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 54"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.7402194
+    shirt: 0.39199358
+    helmet: 0.43272084
+    roll: 0.6694777
+    lat: -0.5883729
+    depart: 42193
+    legs:
+    - routes:
+      - T009
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 55"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.7520836
+    shirt: 0.6010134
+    helmet: 0.2800993
+    roll: 0.3708559
+    lat: 0.46225515
+    depart: 42318
+    legs:
+    - routes:
+      - T021
+      - T020
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 56"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.6238524
+    shirt: 0.3993105
+    helmet: 0.7275434
+    roll: 0.7157488
+    lat: 0.91803956
+    depart: 43412
+    legs:
+    - routes:
+      - T015
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 57"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.8014283
+    shirt: 0.38924184
+    helmet: 0.44198978
+    roll: 0.6225771
+    lat: 0.4225118
+    depart: 42703
+    legs:
+    - routes:
+      - T013
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 58"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.015024523
+    shirt: 0.6509188
+    helmet: 0.7579349
+    roll: 0.40061843
+    lat: -0.6996142
+    depart: 42901
+    legs:
+    - routes:
+      - T011
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 59"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.91606486
+    shirt: 0.68312395
+    helmet: 0.9326849
+    roll: 0.9241815
+    lat: -0.35092017
+    depart: 42695
+    legs:
+    - routes:
+      - T006
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 60"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.325647
+    shirt: 0.8973838
+    helmet: 0.22377104
+    roll: 0.5445014
+    lat: -0.86846566
+    depart: 41723
+    legs:
+    - routes:
+      - T010
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 61"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.5688434
+    shirt: 0.57382214
+    helmet: 0.027590586
+    roll: 0.10570522
+    lat: 0.6976527
+    depart: 42752
+    legs:
+    - routes:
+      - T021
+      - T020
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 62"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.5655559
+    shirt: 0.3914523
+    helmet: 0.6552845
+    roll: 0.15019007
+    lat: 0.030440785
+    depart: 42923
+    legs:
+    - routes:
+      - T007
+      - T008
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 63"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.29803717
+    shirt: 0.6980699
+    helmet: 0.7843577
+    roll: 0.027292171
+    lat: -0.06296146
+    depart: 42796
+    legs:
+    - routes:
+      - T011
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 64"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.2595646
+    shirt: 0.56559694
+    helmet: 0.25747365
+    roll: 0.71010983
+    lat: 0.17879254
+    depart: 42536
+    legs:
+    - routes:
+      - T015
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 65"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.22632569
+    shirt: 0.35160628
+    helmet: 0.37181044
+    roll: 0.6857511
+    lat: -0.77862215
+    depart: 42514
+    legs:
+    - routes:
+      - T020
+      - T021
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 66"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.14065939
+    shirt: 0.36756575
+    helmet: 0.022749476
+    roll: 0.12803899
+    lat: 0.5845711
+    depart: 42907
+    legs:
+    - routes:
+      - T015
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 67"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 1
+    paint: 0.07240865
+    shirt: 0.37198266
+    helmet: 0.9066023
+    roll: 0.8665163
+    lat: 0
+    depart: 42584
+    legs:
+    - routes:
+      - T014
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 68"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.5607938
+    shirt: 0.5915829
+    helmet: 0.14987445
+    roll: 0.88784176
+    lat: -0.4319865
+    depart: 42543
+    legs:
+    - routes:
+      - T020
+      - T021
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 69"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.91660327
+    shirt: 0.38627052
+    helmet: 0.10605521
+    roll: 0.8655052
+    lat: -0.8345943
+    depart: 42679
+    legs:
+    - routes:
+      - T003
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 70"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.029710647
+    shirt: 0.71862274
+    helmet: 0.13417307
+    roll: 0.25366917
+    lat: -0.6536526
+    depart: 42444
+    legs:
+    - routes:
+      - T010
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 71"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.61839074
+    shirt: 0.110729985
+    helmet: 0.9482701
+    roll: 0.7251878
+    lat: -0.6272001
+    depart: 42237
+    legs:
+    - routes:
+      - T009
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 72"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.6194854
+    shirt: 0.500803
+    helmet: 0.73396826
+    roll: 0.5445141
+    lat: 0.3817156
+    depart: 43483
+    legs:
+    - routes:
+      - T016
+      - T017
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 73"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.82389945
+    shirt: 0.9007584
+    helmet: 0.62460583
+    roll: 0.8305452
+    lat: 0.12480199
+    depart: 42152
+    legs:
+    - routes:
+      - T011
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 74"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.7146681
+    shirt: 0.5221178
+    helmet: 0.932533
+    roll: 0.9717592
+    lat: -0.07731816
+    depart: 42821
+    legs:
+    - routes:
+      - T019
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 75"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.6791053
+    shirt: 0.96573514
+    helmet: 0.97497296
+    roll: 0.844878
+    lat: -0.0038551935
+    depart: 42550
+    legs:
+    - routes:
+      - T008
+      - T007
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 76"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.16997401
+    shirt: 0.92225826
+    helmet: 0.7955355
+    roll: 0.06954317
+    lat: -0.008352216
+    depart: 42178
+    legs:
+    - routes:
+      - T010
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 77"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.8097237
+    shirt: 0.34422886
+    helmet: 0.65955794
+    roll: 0.0945797
+    lat: 0.53011185
+    depart: 42559
+    legs:
+    - routes:
+      - T006
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 78"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.2106419
+    shirt: 0.27782193
+    helmet: 0.81291497
+    roll: 0.585486
+    lat: 0.65474445
+    depart: 41925
+    legs:
+    - routes:
+      - T014
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 79"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.7044055
+    shirt: 0.6197217
+    helmet: 0.6680625
+    roll: 0.01409454
+    lat: 0.4524625
+    depart: 42560
+    legs:
+    - routes:
+      - T016
+      - T017
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 80"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.10565996
+    shirt: 0.69237036
+    helmet: 0.25754428
+    roll: 0.15852098
+    lat: 0.1422875
+    depart: 42766
+    legs:
+    - routes:
+      - T019
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 81"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.13112025
+    shirt: 0.43534133
+    helmet: 0.023115003
+    roll: 0.5332513
+    lat: -0.53465325
+    depart: 42626
+    legs:
+    - routes:
+      - T006
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 82"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.65854615
+    shirt: 0.018269023
+    helmet: 0.45537272
+    roll: 0.80400056
+    lat: 0.15014793
+    depart: 42459
+    legs:
+    - routes:
+      - T014
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 83"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.4900427
+    shirt: 0.8239625
+    helmet: 0.053108446
+    roll: 0.39561802
+    lat: 0.07039475
+    depart: 42117
+    legs:
+    - routes:
+      - T021
+      - T020
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 84"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 1
+    paint: 0.5519872
+    shirt: 0.045392152
+    helmet: 0.6999057
+    roll: 0.051025342
+    lat: 0
+    depart: 42382
+    legs:
+    - routes:
+      - T011
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 85"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.83407915
+    shirt: 0.68306655
+    helmet: 0.5165327
+    roll: 0.62081885
+    lat: 0.6765516
+    depart: 42205
+    legs:
+    - routes:
+      - T017
+      - T016
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 86"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.38114175
+    shirt: 0.65871006
+    helmet: 0.6607138
+    roll: 0.5120448
+    lat: -0.78564805
+    depart: 42432
+    legs:
+    - routes:
+      - T013
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 87"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.71440184
+    shirt: 0.87187445
+    helmet: 0.45494926
+    roll: 0.19570729
+    lat: 0.49935028
+    depart: 42211
+    legs:
+    - routes:
+      - T021
+      - T020
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 88"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.19079243
+    shirt: 0.3060098
+    helmet: 0.5933953
+    roll: 0.54135513
+    lat: 0.72808444
+    depart: 42804
+    legs:
+    - routes:
+      - T009
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 89"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.17715484
+    shirt: 0.44780642
+    helmet: 0.28127393
+    roll: 0.56673396
+    lat: -0.858106
+    depart: 42689
+    legs:
+    - routes:
+      - T005
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 90"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.25962055
+    shirt: 0.30605045
+    helmet: 0.8868313
+    roll: 0.9691097
+    lat: -0.7264853
+    depart: 42905
+    legs:
+    - routes:
+      - T013
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 91"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.8711437
+    shirt: 0.7526034
+    helmet: 0.6053092
+    roll: 0.76902765
+    lat: 0.6653005
+    depart: 43432
+    legs:
+    - routes:
+      - T007
+      - T008
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 92"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.9777755
+    shirt: 0.81759644
+    helmet: 0.8178948
+    roll: 0.10401406
+    lat: -0.6651995
+    depart: 42483
+    legs:
+    - routes:
+      - T017
+      - T016
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 93"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.5625068
+    shirt: 0.9158894
+    helmet: 0.19439898
+    roll: 0.07980666
+    lat: 0.4512672
+    depart: 42039
+    legs:
+    - routes:
+      - T009
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 94"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.40459782
+    shirt: 0.7970229
+    helmet: 0.5720646
+    roll: 0.061462317
+    lat: 0.30536905
+    depart: 43293
+    legs:
+    - routes:
+      - T014
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 95"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.3039827
+    shirt: 0.7935098
+    helmet: 0.84545404
+    roll: 0.7164309
+    lat: -0.8107964
+    depart: 42089
+    legs:
+    - routes:
+      - T010
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 96"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.5187676
+    shirt: 0.5865099
+    helmet: 0.6338914
+    roll: 0.65706426
+    lat: 0.68823
+    depart: 41888
+    legs:
+    - routes:
+      - T016
+      - T017
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 97"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.8582587
+    shirt: 0.16346087
+    helmet: 0.71275705
+    roll: 0.9996487
+    lat: -0.1885782
+    depart: 42808
+    legs:
+    - routes:
+      - T008
+      - T007
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 98"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.87146866
+    shirt: 0.9845042
+    helmet: 0.0011577541
+    roll: 0.5904925
+    lat: 0.4341055
+    depart: 42447
+    legs:
+    - routes:
+      - T019
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 99"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.6827056
+    shirt: 0.69974744
+    helmet: 0.10551802
+    roll: 0.81808794
+    lat: -0.67373705
+    depart: 42270
+    legs:
+    - routes:
+      - T015
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 100"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.046343125
+    shirt: 0.6353848
+    helmet: 0.7607002
+    roll: 0.9259735
+    lat: 0.8705021
+    depart: 42602
+    legs:
+    - routes:
+      - T019
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 101"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.27651545
+    shirt: 0.43002224
+    helmet: 0.014260062
+    roll: 0.64027107
+    lat: 0.43008244
+    depart: 42443
+    legs:
+    - routes:
+      - T001
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 102"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 1
+    paint: 0.45840725
+    shirt: 0.0012676949
+    helmet: 0.09289372
+    roll: 0.98492235
+    lat: 0
+    depart: 42409
+    legs:
+    - routes:
+      - T016
+      - T017
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 103"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.49071053
+    shirt: 0.53878677
+    helmet: 0.2708444
+    roll: 0.39526856
+    lat: 0.60229236
+    depart: 42601
+    legs:
+    - routes:
+      - T018
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 104"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.03505955
+    shirt: 0.1957847
+    helmet: 0.0048440723
+    roll: 0.37437388
+    lat: 0.8630022
+    depart: 42460
+    legs:
+    - routes:
+      - T014
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 105"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.5137443
+    shirt: 0.2590939
+    helmet: 0.9637248
+    roll: 0.8531
+    lat: 0.24189946
+    depart: 42321
+    legs:
+    - routes:
+      - T003
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 106"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.77673984
+    shirt: 0.6240504
+    helmet: 0.10900467
+    roll: 0.2584359
+    lat: 0.3183008
+    depart: 42323
+    legs:
+    - routes:
+      - T005
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 107"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.47895736
+    shirt: 0.42558318
+    helmet: 0.58072215
+    roll: 0.5983811
+    lat: -0.98758733
+    depart: 42454
+    legs:
+    - routes:
+      - T017
+      - T016
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 108"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.44262034
+    shirt: 0.47302386
+    helmet: 0.5926959
+    roll: 0.7916224
+    lat: -0.35445422
+    depart: 42167
+    legs:
+    - routes:
+      - T012
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 109"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.78707796
+    shirt: 0.6935928
+    helmet: 0.44802606
+    roll: 0.84451455
+    lat: 0.7570032
+    depart: 42045
+    legs:
+    - routes:
+      - T008
+      - T007
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 110"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.4208146
+    shirt: 0.21792966
+    helmet: 0.47237352
+    roll: 0.6571293
+    lat: 0.24817872
+    depart: 42417
+    legs:
+    - routes:
+      - T010
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 111"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.060938578
+    shirt: 0.9920544
+    helmet: 0.41818163
+    roll: 0.38109845
+    lat: -0.5653175
+    depart: 42921
+    legs:
+    - routes:
+      - T018
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 112"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.4275338
+    shirt: 0.9051504
+    helmet: 0.5879267
+    roll: 0.26043487
+    lat: 0.71517044
+    depart: 42695
+    legs:
+    - routes:
+      - T020
+      - T021
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 113"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.7198795
+    shirt: 0.59519714
+    helmet: 0.4732311
+    roll: 0.707155
+    lat: 0.82334065
+    depart: 43114
+    legs:
+    - routes:
+      - T016
+      - T017
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 114"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 1
+    paint: 0.16753307
+    shirt: 0.23461178
+    helmet: 0.5532449
+    roll: 0.20971832
+    lat: 0
+    depart: 42448
+    legs:
+    - routes:
+      - T020
+      - T021
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 115"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.23068483
+    shirt: 0.05646509
+    helmet: 0.57478565
+    roll: 0.37965474
+    lat: 0.5387956
+    depart: 42079
+    legs:
+    - routes:
+      - T007
+      - T008
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 116"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.6147883
+    shirt: 0.6360895
+    helmet: 0.8387248
+    roll: 0.110604
+    lat: 0.8843282
+    depart: 42160
+    legs:
+    - routes:
+      - T021
+      - T020
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 117"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.67099446
+    shirt: 0.079719156
+    helmet: 0.5633588
+    roll: 0.30306557
+    lat: -0.80842435
+    depart: 42206
+    legs:
+    - routes:
+      - T011
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 118"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.017075937
+    shirt: 0.54705465
+    helmet: 0.494111
+    roll: 0.6521434
+    lat: -0.054259602
+    depart: 42962
+    legs:
+    - routes:
+      - T015
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 119"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.89640987
+    shirt: 0.62398064
+    helmet: 0.16396575
+    roll: 0.30473414
+    lat: -0.46560824
+    depart: 42725
+    legs:
+    - routes:
+      - T015
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 120"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.56425416
+    shirt: 0.3191542
+    helmet: 0.12567279
+    roll: 0.07857486
+    lat: 0.72477
+    depart: 42288
+    legs:
+    - routes:
+      - T013
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 121"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.6195486
+    shirt: 0.109693885
+    helmet: 0.41340077
+    roll: 0.8507061
+    lat: 0.631624
+    depart: 42231
+    legs:
+    - routes:
+      - T006
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 122"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.26242158
+    shirt: 0.5003703
+    helmet: 0.03615409
+    roll: 0.8838741
+    lat: -0.22302102
+    depart: 42587
+    legs:
+    - routes:
+      - T008
+      - T007
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 123"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.7963107
+    shirt: 0.8210409
+    helmet: 0.5770435
+    roll: 0.26320812
+    lat: -0.73764414
+    depart: 42481
+    legs:
+    - routes:
+      - T020
+      - T021
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 124"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.5959066
+    shirt: 0.18663622
+    helmet: 0.87337375
+    roll: 0.93167555
+    lat: -0.83143055
+    depart: 42122
+    legs:
+    - routes:
+      - T018
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 125"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.2651848
+    shirt: 0.31553105
+    helmet: 0.9629537
+    roll: 0.7602761
+    lat: -0.30268157
+    depart: 42332
+    legs:
+    - routes:
+      - T018
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 126"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.97985435
+    shirt: 0.13447118
+    helmet: 0.37598068
+    roll: 0.19694342
+    lat: -0.29096684
+    depart: 42209
+    legs:
+    - routes:
+      - T015
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 127"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.117890276
+    shirt: 0.9890583
+    helmet: 0.7051412
+    roll: 0.19418766
+    lat: 0.068968594
+    depart: 41842
+    legs:
+    - routes:
+      - T016
+      - T017
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 128"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.6017735
+    shirt: 0.6719508
+    helmet: 0.1937691
+    roll: 0.28606287
+    lat: -0.121185645
+    depart: 42329
+    legs:
+    - routes:
+      - T017
+      - T016
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 129"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.06729406
+    shirt: 0.4149216
+    helmet: 0.17958318
+    roll: 0.72545075
+    lat: 0.6198082
+    depart: 42657
+    legs:
+    - routes:
+      - T020
+      - T021
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 130"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.28577703
+    shirt: 0.2540656
+    helmet: 0.06038719
+    roll: 0.59373146
+    lat: -0.25793627
+    depart: 42652
+    legs:
+    - routes:
+      - T010
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 131"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.27287388
+    shirt: 0.43688732
+    helmet: 0.17852156
+    roll: 0.44220924
+    lat: -0.82337624
+    depart: 42726
+    legs:
+    - routes:
+      - T021
+      - T020
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 132"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.0067765075
+    shirt: 0.94042045
+    helmet: 0.715883
+    roll: 0.23564376
+    lat: 0.3044682
+    depart: 43083
+    legs:
+    - routes:
+      - T015
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 133"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.5478991
+    shirt: 0.08609253
+    helmet: 0.108139366
+    roll: 0.6603592
+    lat: 0.027624771
+    depart: 43016
+    legs:
+    - routes:
+      - T018
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 134"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.0919751
+    shirt: 0.35943627
+    helmet: 0.42961788
+    roll: 0.82431644
+    lat: 0.28335002
+    depart: 42053
+    legs:
+    - routes:
+      - T013
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 135"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.75619704
+    shirt: 0.13000818
+    helmet: 0.23215656
+    roll: 0.8163593
+    lat: -0.1253143
+    depart: 42401
+    legs:
+    - routes:
+      - T011
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 136"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.058222238
+    shirt: 0.58035326
+    helmet: 0.73705983
+    roll: 0.5908842
+    lat: -0.11089634
+    depart: 42606
+    legs:
+    - routes:
+      - T015
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 137"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.6963399
+    shirt: 0.34066445
+    helmet: 0.17488676
+    roll: 0.18582645
+    lat: 0.22104552
+    depart: 42127
+    legs:
+    - routes:
+      - T016
+      - T017
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 138"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.4665686
+    shirt: 0.072101206
+    helmet: 0.3425515
+    roll: 0.882283
+    lat: -0.83722377
+    depart: 42727
+    legs:
+    - routes:
+      - T001
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 139"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.8095253
+    shirt: 0.7868202
+    helmet: 0.6585403
+    roll: 0.24696782
+    lat: 0.026975105
+    depart: 42252
+    legs:
+    - routes:
+      - T004
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 140"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.30165875
+    shirt: 0.7182377
+    helmet: 0.80897707
+    roll: 0.8965349
+    lat: 0.61132133
+    depart: 42664
+    legs:
+    - routes:
+      - T010
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 141"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.834554
+    shirt: 0.64661604
+    helmet: 0.23077469
+    roll: 0.91967
+    lat: -0.5970108
+    depart: 43208
+    legs:
+    - routes:
+      - T017
+      - T016
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 142"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.3328454
+    shirt: 0.036967915
+    helmet: 0.29514602
+    roll: 0.75994104
+    lat: 0.8621573
+    depart: 42569
+    legs:
+    - routes:
+      - T001
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 143"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.024963807
+    shirt: 0.6720689
+    helmet: 0.51180196
+    roll: 0.13907509
+    lat: 0.44033727
+    depart: 42869
+    legs:
+    - routes:
+      - T003
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 144"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.46276954
+    shirt: 0.80760586
+    helmet: 0.08594351
+    roll: 0.43301374
+    lat: -0.33219635
+    depart: 42177
+    legs:
+    - routes:
+      - T014
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 145"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 1
+    paint: 0.27382013
+    shirt: 0.7675996
+    helmet: 0.32923758
+    roll: 0.35310376
+    lat: 0
+    depart: 42391
+    legs:
+    - routes:
+      - T012
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 146"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.9654563
+    shirt: 0.896141
+    helmet: 0.73340845
+    roll: 0.027202476
+    lat: -0.25201756
+    depart: 42176
+    legs:
+    - routes:
+      - T002
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 147"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.0916996
+    shirt: 0.19950134
+    helmet: 0.4531637
+    roll: 0.7229969
+    lat: 0.58357036
+    depart: 43077
+    legs:
+    - routes:
+      - T003
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 148"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.86213225
+    shirt: 0.42603922
+    helmet: 0.76816934
+    roll: 0.3534742
+    lat: 0.88650763
+    depart: 41835
+    legs:
+    - routes:
+      - T020
+      - T021
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 149"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.1586982
+    shirt: 0.017026799
+    helmet: 0.45547777
+    roll: 0.32523918
+    lat: -0.57182384
+    depart: 42504
+    legs:
+    - routes:
+      - T008
+      - T007
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 150"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.97900784
+    shirt: 0.66797495
+    helmet: 0.17141674
+    roll: 0.02809518
+    lat: -0.07130817
+    depart: 42610
+    legs:
+    - routes:
+      - T010
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 151"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.48559704
+    shirt: 0.7892124
+    helmet: 0.59680873
+    roll: 0.31366643
+    lat: 0.12191886
+    depart: 42568
+    legs:
+    - routes:
+      - T021
+      - T020
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 152"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.22901884
+    shirt: 0.28185487
+    helmet: 0.5076746
+    roll: 0.81965375
+    lat: 0.9522318
+    depart: 42209
+    legs:
+    - routes:
+      - T004
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 153"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.3112249
+    shirt: 0.5976732
+    helmet: 0.91119343
+    roll: 0.12832426
+    lat: -0.8167502
+    depart: 43039
+    legs:
+    - routes:
+      - T011
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 154"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.4038848
+    shirt: 0.29013622
+    helmet: 0.3406028
+    roll: 0.34304583
+    lat: -0.46416172
+    depart: 42414
+    legs:
+    - routes:
+      - T019
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 155"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.5910913
+    shirt: 0.28327334
+    helmet: 0.6378146
+    roll: 0.14229247
+    lat: -0.41837937
+    depart: 42142
+    legs:
+    - routes:
+      - T017
+      - T016
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 156"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.3896731
+    shirt: 0.7953455
+    helmet: 0.464385
+    roll: 0.29546076
+    lat: -0.65838
+    depart: 42692
+    legs:
+    - routes:
+      - T002
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 157"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.3668021
+    shirt: 0.36837435
+    helmet: 0.45721275
+    roll: 0.6535385
+    lat: -0.22746038
+    depart: 42191
+    legs:
+    - routes:
+      - T008
+      - T007
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 158"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.60663015
+    shirt: 0.65445477
+    helmet: 0.6022122
+    roll: 0.36364475
+    lat: 0.8356352
+    depart: 43061
+    legs:
+    - routes:
+      - T021
+      - T020
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 159"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.88702905
+    shirt: 0.27486357
+    helmet: 0.033857003
+    roll: 0.90285945
+    lat: 0.37618983
+    depart: 43428
+    legs:
+    - routes:
+      - T018
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 160"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 1
+    paint: 0.8761472
+    shirt: 0.28283072
+    helmet: 0.7085976
+    roll: 0.9150342
+    lat: 0
+    depart: 42627
+    legs:
+    - routes:
+      - T005
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 161"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.75602263
+    shirt: 0.43618977
+    helmet: 0.31617975
+    roll: 0.75834394
+    lat: 0.8410898
+    depart: 42477
+    legs:
+    - routes:
+      - T021
+      - T020
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 162"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.37764314
+    shirt: 0.14285846
+    helmet: 0.43191332
+    roll: 0.8055026
+    lat: 0.6467485
+    depart: 42387
+    legs:
+    - routes:
+      - T003
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 163"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.15408334
+    shirt: 0.77773046
+    helmet: 0.028869329
+    roll: 0.843274
+    lat: 0.5331465
+    depart: 42359
+    legs:
+    - routes:
+      - T017
+      - T016
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 164"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.9661671
+    shirt: 0.6951007
+    helmet: 0.20189096
+    roll: 0.97558254
+    lat: -0.97424334
+    depart: 42819
+    legs:
+    - routes:
+      - T017
+      - T016
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 165"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.24274576
+    shirt: 0.7642368
+    helmet: 0.41540608
+    roll: 0.725011
+    lat: 0.33499777
+    depart: 41993
+    legs:
+    - routes:
+      - T011
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 166"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.29687935
+    shirt: 0.73337513
+    helmet: 0.064532585
+    roll: 0.757202
+    lat: -0.8861144
+    depart: 42500
+    legs:
+    - routes:
+      - T019
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 167"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.5473166
+    shirt: 0.99579775
+    helmet: 0.39108256
+    roll: 0.13457313
+    lat: 0.3650849
+    depart: 42793
+    legs:
+    - routes:
+      - T015
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 168"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.5502667
+    shirt: 0.21963298
+    helmet: 0.951999
+    roll: 0.5263721
+    lat: -0.22030693
+    depart: 42516
+    legs:
+    - routes:
+      - T001
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 169"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.20226057
+    shirt: 0.012809171
+    helmet: 0.44254124
+    roll: 0.068675585
+    lat: 0.803269
+    depart: 42546
+    legs:
+    - routes:
+      - T020
+      - T021
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 170"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 1
+    paint: 0.09794358
+    shirt: 0.5247489
+    helmet: 0.55637544
+    roll: 0.803761
+    lat: 0
+    depart: 42533
+    legs:
+    - routes:
+      - T021
+      - T020
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 171"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.088409856
+    shirt: 0.98790306
+    helmet: 0.6847039
+    roll: 0.4631733
+    lat: -0.5008522
+    depart: 42978
+    legs:
+    - routes:
+      - T021
+      - T020
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 172"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.6159678
+    shirt: 0.1034621
+    helmet: 0.2971306
+    roll: 0.2545748
+    lat: 0.27512467
+    depart: 42637
+    legs:
+    - routes:
+      - T010
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 173"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.74464375
+    shirt: 0.7960193
+    helmet: 0.310941
+    roll: 0.7580381
+    lat: -0.14390734
+    depart: 42035
+    legs:
+    - routes:
+      - T005
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 174"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.62140745
+    shirt: 0.3380009
+    helmet: 0.71342045
+    roll: 0.1908187
+    lat: 0.29757208
+    depart: 42381
+    legs:
+    - routes:
+      - T018
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 175"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.056734905
+    shirt: 0.13269569
+    helmet: 0.6143775
+    roll: 0.7050436
+    lat: -0.16276333
+    depart: 42041
+    legs:
+    - routes:
+      - T019
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 176"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.1609217
+    shirt: 0.21518256
+    helmet: 0.7019165
+    roll: 0.35749924
+    lat: -0.51937467
+    depart: 42345
+    legs:
+    - routes:
+      - T007
+      - T008
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 177"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 1
+    paint: 0.15759064
+    shirt: 0.18164207
+    helmet: 0.656965
+    roll: 0.69962776
+    lat: 0
+    depart: 42864
+    legs:
+    - routes:
+      - T007
+      - T008
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 178"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.7060911
+    shirt: 0.9899376
+    helmet: 0.98487157
+    roll: 0.36028916
+    lat: -0.12632036
+    depart: 42215
+    legs:
+    - routes:
+      - T013
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 179"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.5375047
+    shirt: 0.14854893
+    helmet: 0.7553436
+    roll: 0.74444443
+    lat: 0.70394254
+    depart: 42609
+    legs:
+    - routes:
+      - T008
+      - T007
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 180"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.35639548
+    shirt: 0.25450915
+    helmet: 0.5908909
+    roll: 0.5145089
+    lat: 0.7855107
+    depart: 42199
+    legs:
+    - routes:
+      - T020
+      - T021
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 181"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.14065142
+    shirt: 0.5005
+    helmet: 0.69450104
+    roll: 0.6643854
+    lat: -0.57455593
+    depart: 41755
+    legs:
+    - routes:
+      - T019
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 182"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.6283646
+    shirt: 0.110748716
+    helmet: 0.0710647
+    roll: 0.587246
+    lat: -0.0047554565
+    depart: 42546
+    legs:
+    - routes:
+      - T004
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 183"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.4127138
+    shirt: 0.64188254
+    helmet: 0.034120377
+    roll: 0.1558059
+    lat: -0.5012135
+    depart: 42111
+    legs:
+    - routes:
+      - T001
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 184"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.3011109
+    shirt: 0.13621742
+    helmet: 0.26689216
+    roll: 0.7197925
+    lat: -0.6024633
+    depart: 42093
+    legs:
+    - routes:
+      - T015
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 185"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.54564214
+    shirt: 0.4939711
+    helmet: 0.5513315
+    roll: 0.37100765
+    lat: -0.6507485
+    depart: 42517
+    legs:
+    - routes:
+      - T012
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 186"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 1
+    paint: 0.7410923
+    shirt: 0.3257295
+    helmet: 0.43789518
+    roll: 0.6707369
+    lat: 0
+    depart: 42521
+    legs:
+    - routes:
+      - T001
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 187"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.41499212
+    shirt: 0.7611401
+    helmet: 0.9072824
+    roll: 0.70568746
+    lat: -0.22528079
+    depart: 42046
+    legs:
+    - routes:
+      - T012
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 188"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.38847762
+    shirt: 0.4606176
+    helmet: 0.6976152
+    roll: 0.31128874
+    lat: 0.8109505
+    depart: 41741
+    legs:
+    - routes:
+      - T008
+      - T007
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 189"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.8336645
+    shirt: 0.0037464825
+    helmet: 0.26813745
+    roll: 0.39540178
+    lat: -0.09304797
+    depart: 42683
+    legs:
+    - routes:
+      - T019
+      dwellMin: 0
+  - name: "Test: tan h\u1ECDc v\u1EC1 190"
+    group: "Test: tan h\u1ECDc v\u1EC1"
+    car: 0
+    paint: 0.24640137
+    shirt: 0.6999995
+    helmet: 0.57062507
+    roll: 0.9153527
+    lat: 0.35193226
+    depart: 42632
+    legs:
+    - routes:
+      - T009
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 1"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.3066804
+    shirt: 0.8021405
+    helmet: 0.4455467
+    roll: 0.22498316
+    lat: -0.9775867
+    depart: 43069
+    legs:
+    - routes:
+      - T025
+      - T024
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 2"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.27940878
+    shirt: 0.7030883
+    helmet: 0.23534574
+    roll: 0.73132193
+    lat: -0.82199687
+    depart: 42980
+    legs:
+    - routes:
+      - T032
+      - T034
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 3"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.8959534
+    shirt: 0.81265014
+    helmet: 0.6535486
+    roll: 0.9268362
+    lat: -0.8015171
+    depart: 42310
+    legs:
+    - routes:
+      - T042
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 4"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.6870929
+    shirt: 0.74400216
+    helmet: 0.68564564
+    roll: 0.09306132
+    lat: -0.91895777
+    depart: 43048
+    legs:
+    - routes:
+      - T045
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 5"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.017603008
+    shirt: 0.4885406
+    helmet: 0.34221247
+    roll: 0.4856535
+    lat: 0.28486404
+    depart: 42642
+    legs:
+    - routes:
+      - T037
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 6"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.0742504
+    shirt: 0.4346817
+    helmet: 0.08909364
+    roll: 0.29635447
+    lat: 0.30626366
+    depart: 43002
+    legs:
+    - routes:
+      - T034
+      - T032
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 7"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.9273238
+    shirt: 0.9688762
+    helmet: 0.1689677
+    roll: 0.5324554
+    lat: 0.18463175
+    depart: 42602
+    legs:
+    - routes:
+      - T043
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 8"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 1
+    paint: 0.07547405
+    shirt: 0.8301327
+    helmet: 0.7697471
+    roll: 0.33990794
+    lat: 0
+    depart: 42631
+    legs:
+    - routes:
+      - T044
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 9"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.30535233
+    shirt: 0.9067955
+    helmet: 0.20599793
+    roll: 0.44331226
+    lat: 0.817372
+    depart: 42729
+    legs:
+    - routes:
+      - T023
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 10"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.16521685
+    shirt: 0.92531496
+    helmet: 0.7300971
+    roll: 0.4140529
+    lat: -0.64731324
+    depart: 42758
+    legs:
+    - routes:
+      - T034
+      - T032
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 11"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.68334585
+    shirt: 0.07042767
+    helmet: 0.43508473
+    roll: 0.8469414
+    lat: 0.5686879
+    depart: 42856
+    legs:
+    - routes:
+      - T047
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 12"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.4881238
+    shirt: 0.29068053
+    helmet: 0.73271734
+    roll: 0.4837569
+    lat: 0.5607486
+    depart: 42774
+    legs:
+    - routes:
+      - T036
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 13"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.3399047
+    shirt: 0.30417764
+    helmet: 0.16040888
+    roll: 0.1983311
+    lat: 0.76652724
+    depart: 42379
+    legs:
+    - routes:
+      - T043
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 14"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.7463203
+    shirt: 0.84543514
+    helmet: 0.77486664
+    roll: 0.72025037
+    lat: -0.2678975
+    depart: 42637
+    legs:
+    - routes:
+      - T041
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 15"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.5312715
+    shirt: 0.58747655
+    helmet: 0.9057228
+    roll: 0.88798386
+    lat: 0.90361136
+    depart: 42664
+    legs:
+    - routes:
+      - T037
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 16"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.9073958
+    shirt: 0.52316296
+    helmet: 0.059291184
+    roll: 0.052690957
+    lat: 0.10686584
+    depart: 42905
+    legs:
+    - routes:
+      - T030
+      - T029
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 17"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.01151772
+    shirt: 0.82803786
+    helmet: 0.071531005
+    roll: 0.03799943
+    lat: 0.509974
+    depart: 42960
+    legs:
+    - routes:
+      - T047
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 18"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.40672028
+    shirt: 0.36226937
+    helmet: 0.8665956
+    roll: 0.7084904
+    lat: -0.5484108
+    depart: 43296
+    legs:
+    - routes:
+      - T037
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 19"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.69311625
+    shirt: 0.099036746
+    helmet: 0.7824012
+    roll: 0.29549128
+    lat: 0.60758096
+    depart: 42853
+    legs:
+    - routes:
+      - T022
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 20"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.32490587
+    shirt: 0.2349571
+    helmet: 0.39537868
+    roll: 0.7603382
+    lat: 0.08054722
+    depart: 42799
+    legs:
+    - routes:
+      - T049
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 21"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.35872245
+    shirt: 0.18013066
+    helmet: 0.12863456
+    roll: 0.08822898
+    lat: 0.7823842
+    depart: 43168
+    legs:
+    - routes:
+      - T030
+      - T029
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 22"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.98071337
+    shirt: 0.6375938
+    helmet: 0.99022824
+    roll: 0.9549505
+    lat: -0.5889723
+    depart: 42614
+    legs:
+    - routes:
+      - T044
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 23"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.85654473
+    shirt: 0.79363817
+    helmet: 0.84564954
+    roll: 0.1308226
+    lat: -0.55891246
+    depart: 42916
+    legs:
+    - routes:
+      - T036
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 24"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.13942812
+    shirt: 0.9374084
+    helmet: 0.6500048
+    roll: 0.5129856
+    lat: 0.9408044
+    depart: 42702
+    legs:
+    - routes:
+      - T036
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 25"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.89527935
+    shirt: 0.36581266
+    helmet: 0.0061696814
+    roll: 0.68731207
+    lat: -0.5105423
+    depart: 42882
+    legs:
+    - routes:
+      - T034
+      - T032
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 26"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.6335144
+    shirt: 0.60116726
+    helmet: 0.45257226
+    roll: 0.5650843
+    lat: -0.33103776
+    depart: 42608
+    legs:
+    - routes:
+      - T042
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 27"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.18258406
+    shirt: 0.30433542
+    helmet: 0.56452215
+    roll: 0.4499819
+    lat: -0.0036686813
+    depart: 42773
+    legs:
+    - routes:
+      - T037
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 28"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.35146442
+    shirt: 0.37174052
+    helmet: 0.9755449
+    roll: 0.9652396
+    lat: -0.15759678
+    depart: 42249
+    legs:
+    - routes:
+      - T048
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 29"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.52646255
+    shirt: 0.5514331
+    helmet: 0.5404241
+    roll: 0.86496395
+    lat: -0.0068463595
+    depart: 43167
+    legs:
+    - routes:
+      - T047
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 30"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.97259027
+    shirt: 0.826487
+    helmet: 0.68487024
+    roll: 0.68042827
+    lat: -0.96743983
+    depart: 42492
+    legs:
+    - routes:
+      - T026
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 31"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.19190903
+    shirt: 0.13548245
+    helmet: 0.86229604
+    roll: 0.6857139
+    lat: -0.3877348
+    depart: 43040
+    legs:
+    - routes:
+      - T027
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 32"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 1
+    paint: 0.85464424
+    shirt: 0.87315905
+    helmet: 0.33445352
+    roll: 0.79239464
+    lat: 0
+    depart: 42582
+    legs:
+    - routes:
+      - T039
+      - T040
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 33"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.06794531
+    shirt: 0.55276483
+    helmet: 0.9599048
+    roll: 0.5679837
+    lat: -0.55994964
+    depart: 43498
+    legs:
+    - routes:
+      - T034
+      - T032
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 34"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.9489595
+    shirt: 0.16844255
+    helmet: 0.30741492
+    roll: 0.67854637
+    lat: 0.13693026
+    depart: 42039
+    legs:
+    - routes:
+      - T030
+      - T029
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 35"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.55883133
+    shirt: 0.12841153
+    helmet: 0.23924758
+    roll: 0.90233326
+    lat: -0.09306903
+    depart: 42483
+    legs:
+    - routes:
+      - T045
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 36"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.6286551
+    shirt: 0.017403245
+    helmet: 0.6105991
+    roll: 0.15157244
+    lat: 0.46669042
+    depart: 43137
+    legs:
+    - routes:
+      - T046
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 37"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.3482722
+    shirt: 0.7162253
+    helmet: 0.78115517
+    roll: 0.68129504
+    lat: -0.27429432
+    depart: 42113
+    legs:
+    - routes:
+      - T047
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 38"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.99036825
+    shirt: 0.05726935
+    helmet: 0.6607931
+    roll: 0.3097398
+    lat: 0.5748994
+    depart: 42483
+    legs:
+    - routes:
+      - T030
+      - T029
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 39"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 1
+    paint: 0.80183005
+    shirt: 0.1901636
+    helmet: 0.8700573
+    roll: 0.032943886
+    lat: 0
+    depart: 42596
+    legs:
+    - routes:
+      - T024
+      - T025
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 40"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.94520116
+    shirt: 0.5650422
+    helmet: 0.114843644
+    roll: 0.11119992
+    lat: -0.048954364
+    depart: 43344
+    legs:
+    - routes:
+      - T026
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 41"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.21536511
+    shirt: 0.59053737
+    helmet: 0.05888455
+    roll: 0.14776234
+    lat: 0.5894746
+    depart: 42931
+    legs:
+    - routes:
+      - T046
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 42"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.6899057
+    shirt: 0.17167011
+    helmet: 0.50940716
+    roll: 0.11362719
+    lat: -0.6837828
+    depart: 43130
+    legs:
+    - routes:
+      - T044
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 43"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.30508468
+    shirt: 0.20346807
+    helmet: 0.23089674
+    roll: 0.73965174
+    lat: 0.75104916
+    depart: 43315
+    legs:
+    - routes:
+      - T043
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 44"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.49241725
+    shirt: 0.43712252
+    helmet: 0.8422064
+    roll: 0.52398086
+    lat: 0.48589107
+    depart: 43107
+    legs:
+    - routes:
+      - T024
+      - T025
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 45"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.69859964
+    shirt: 0.22389284
+    helmet: 0.734694
+    roll: 0.8848102
+    lat: -0.6972206
+    depart: 41836
+    legs:
+    - routes:
+      - T048
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 46"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.29231688
+    shirt: 0.029464822
+    helmet: 0.5602161
+    roll: 0.18000348
+    lat: -0.0800935
+    depart: 42266
+    legs:
+    - routes:
+      - T027
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 47"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 1
+    paint: 0.88913685
+    shirt: 0.78259164
+    helmet: 0.7387884
+    roll: 0.17418464
+    lat: 0
+    depart: 43462
+    legs:
+    - routes:
+      - T038
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 48"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.37068164
+    shirt: 0.115707345
+    helmet: 0.77084804
+    roll: 0.21693271
+    lat: 0.8554242
+    depart: 42895
+    legs:
+    - routes:
+      - T049
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 49"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.86451524
+    shirt: 0.93235105
+    helmet: 0.34427664
+    roll: 0.8233747
+    lat: 0.5722375
+    depart: 42533
+    legs:
+    - routes:
+      - T024
+      - T025
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 50"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.23852812
+    shirt: 0.8875291
+    helmet: 0.12553567
+    roll: 0.020234393
+    lat: 0.8102758
+    depart: 43017
+    legs:
+    - routes:
+      - T032
+      - T034
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 51"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.71664196
+    shirt: 0.8499955
+    helmet: 0.6223533
+    roll: 0.6137098
+    lat: 0.23273298
+    depart: 43349
+    legs:
+    - routes:
+      - T037
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 52"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.18221188
+    shirt: 0.9284342
+    helmet: 0.7150621
+    roll: 0.5367586
+    lat: 0.67471707
+    depart: 42778
+    legs:
+    - routes:
+      - T039
+      - T040
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 53"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.8175368
+    shirt: 0.09476902
+    helmet: 0.36919302
+    roll: 0.9956641
+    lat: 0.89442104
+    depart: 42412
+    legs:
+    - routes:
+      - T048
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 54"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.85766065
+    shirt: 0.08178358
+    helmet: 0.04641466
+    roll: 0.009881267
+    lat: 0.20403178
+    depart: 43278
+    legs:
+    - routes:
+      - T030
+      - T029
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 55"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.71906984
+    shirt: 0.83517903
+    helmet: 0.2608671
+    roll: 0.29969716
+    lat: -0.85018563
+    depart: 42797
+    legs:
+    - routes:
+      - T045
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 56"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.21134825
+    shirt: 0.5251912
+    helmet: 0.9567911
+    roll: 0.5324347
+    lat: 0.48594528
+    depart: 42662
+    legs:
+    - routes:
+      - T045
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 57"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.50806135
+    shirt: 0.07687721
+    helmet: 0.77085525
+    roll: 0.5007373
+    lat: 0.5496867
+    depart: 42636
+    legs:
+    - routes:
+      - T046
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 58"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.607847
+    shirt: 0.9484085
+    helmet: 0.37514842
+    roll: 0.8169501
+    lat: -0.7458875
+    depart: 43288
+    legs:
+    - routes:
+      - T048
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 59"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.49339157
+    shirt: 0.22343212
+    helmet: 0.13238217
+    roll: 0.70199454
+    lat: 0.8418992
+    depart: 43372
+    legs:
+    - routes:
+      - T047
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 60"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.26690862
+    shirt: 0.98014295
+    helmet: 0.7487091
+    roll: 0.6154727
+    lat: 0.30428386
+    depart: 42298
+    legs:
+    - routes:
+      - T036
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 61"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.5248538
+    shirt: 0.9744789
+    helmet: 0.5717994
+    roll: 0.8182853
+    lat: -0.16794463
+    depart: 42717
+    legs:
+    - routes:
+      - T043
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 62"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.29883483
+    shirt: 0.76061493
+    helmet: 0.787971
+    roll: 0.4113066
+    lat: 0.4118646
+    depart: 43251
+    legs:
+    - routes:
+      - T045
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 63"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.40029073
+    shirt: 0.4423738
+    helmet: 0.9754358
+    roll: 0.36803958
+    lat: -0.123455666
+    depart: 42562
+    legs:
+    - routes:
+      - T045
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 64"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.80295694
+    shirt: 0.5914072
+    helmet: 0.9180339
+    roll: 0.07377212
+    lat: 0.089284085
+    depart: 42575
+    legs:
+    - routes:
+      - T048
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 65"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.03969409
+    shirt: 0.26424673
+    helmet: 0.6242284
+    roll: 0.29525763
+    lat: -0.5697097
+    depart: 42284
+    legs:
+    - routes:
+      - T022
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 66"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.21240565
+    shirt: 0.9484201
+    helmet: 0.26731002
+    roll: 0.21441819
+    lat: -0.28032187
+    depart: 42787
+    legs:
+    - routes:
+      - T035
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 67"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.4614279
+    shirt: 0.8211922
+    helmet: 0.5483197
+    roll: 0.11319334
+    lat: 0.4994656
+    depart: 43498
+    legs:
+    - routes:
+      - T032
+      - T034
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 68"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.8666645
+    shirt: 0.7596543
+    helmet: 0.25151554
+    roll: 0.24088934
+    lat: 0.31864944
+    depart: 42973
+    legs:
+    - routes:
+      - T041
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 69"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.15289444
+    shirt: 0.93197846
+    helmet: 0.76242787
+    roll: 0.5217354
+    lat: -0.15320903
+    depart: 43295
+    legs:
+    - routes:
+      - T041
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 70"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.71393305
+    shirt: 0.46216202
+    helmet: 0.947235
+    roll: 0.7178323
+    lat: -0.94973254
+    depart: 43234
+    legs:
+    - routes:
+      - T041
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 71"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.26847968
+    shirt: 0.5077175
+    helmet: 0.6637127
+    roll: 0.477973
+    lat: -0.058524173
+    depart: 42680
+    legs:
+    - routes:
+      - T046
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 72"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.9140918
+    shirt: 0.40420666
+    helmet: 0.22379506
+    roll: 0.26433462
+    lat: -0.36227027
+    depart: 42110
+    legs:
+    - routes:
+      - T030
+      - T029
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 73"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.124924205
+    shirt: 0.8692211
+    helmet: 0.003630185
+    roll: 0.17224117
+    lat: -0.23333898
+    depart: 42506
+    legs:
+    - routes:
+      - T030
+      - T029
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 74"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.5336832
+    shirt: 0.21575561
+    helmet: 0.4043981
+    roll: 0.15274595
+    lat: -0.36232576
+    depart: 41700
+    legs:
+    - routes:
+      - T044
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 75"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.28445488
+    shirt: 0.05099754
+    helmet: 0.2735094
+    roll: 0.0164536
+    lat: 0.5491726
+    depart: 42227
+    legs:
+    - routes:
+      - T029
+      - T030
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 76"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.6283701
+    shirt: 0.666967
+    helmet: 0.5770991
+    roll: 0.5559266
+    lat: 0.80203104
+    depart: 42796
+    legs:
+    - routes:
+      - T027
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 77"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.52474743
+    shirt: 0.47770715
+    helmet: 0.066235386
+    roll: 0.3374668
+    lat: 0.38767096
+    depart: 43085
+    legs:
+    - routes:
+      - T025
+      - T024
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 78"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.32068485
+    shirt: 0.90716636
+    helmet: 0.4056884
+    roll: 0.17976888
+    lat: -0.17090976
+    depart: 42949
+    legs:
+    - routes:
+      - T028
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 79"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.9733252
+    shirt: 0.8395562
+    helmet: 0.51012784
+    roll: 0.20667511
+    lat: -0.6319017
+    depart: 43288
+    legs:
+    - routes:
+      - T038
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 80"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.7031583
+    shirt: 0.07278433
+    helmet: 0.31546
+    roll: 0.52079004
+    lat: 0.48703668
+    depart: 43173
+    legs:
+    - routes:
+      - T048
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 81"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.21403953
+    shirt: 0.25133353
+    helmet: 0.87714255
+    roll: 0.72120374
+    lat: -0.4774429
+    depart: 43189
+    legs:
+    - routes:
+      - T040
+      - T039
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 82"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.64182156
+    shirt: 0.48943874
+    helmet: 0.15106177
+    roll: 0.6851912
+    lat: 0.93515855
+    depart: 42795
+    legs:
+    - routes:
+      - T034
+      - T032
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 83"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.5096155
+    shirt: 0.13298261
+    helmet: 0.53564614
+    roll: 0.24790053
+    lat: 0.18341275
+    depart: 42989
+    legs:
+    - routes:
+      - T023
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 84"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.53014934
+    shirt: 0.21021828
+    helmet: 0.9260557
+    roll: 0.32466573
+    lat: 0.2510333
+    depart: 42625
+    legs:
+    - routes:
+      - T047
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 85"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.70709
+    shirt: 0.5991741
+    helmet: 0.43735155
+    roll: 0.27409342
+    lat: -0.13807447
+    depart: 42613
+    legs:
+    - routes:
+      - T028
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 86"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.7826249
+    shirt: 0.49549887
+    helmet: 0.9017214
+    roll: 0.6445183
+    lat: -0.721912
+    depart: 43196
+    legs:
+    - routes:
+      - T025
+      - T024
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 87"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.37638018
+    shirt: 0.9610797
+    helmet: 0.5335841
+    roll: 0.38885927
+    lat: 0.19932634
+    depart: 42988
+    legs:
+    - routes:
+      - T025
+      - T024
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 88"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.708785
+    shirt: 0.5300277
+    helmet: 0.69057226
+    roll: 0.2216816
+    lat: 0.7515558
+    depart: 42577
+    legs:
+    - routes:
+      - T023
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 89"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.76568514
+    shirt: 0.51517016
+    helmet: 0.37792343
+    roll: 0.76862895
+    lat: -0.7230097
+    depart: 42657
+    legs:
+    - routes:
+      - T044
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 90"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.18562172
+    shirt: 0.5444597
+    helmet: 0.5431069
+    roll: 0.7002905
+    lat: -0.33330396
+    depart: 41762
+    legs:
+    - routes:
+      - T029
+      - T030
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 91"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.37517792
+    shirt: 0.9993595
+    helmet: 0.26263824
+    roll: 0.5433322
+    lat: 0.99730504
+    depart: 43024
+    legs:
+    - routes:
+      - T045
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 92"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.025943505
+    shirt: 0.31538257
+    helmet: 0.22860263
+    roll: 0.38542587
+    lat: -0.09173067
+    depart: 42771
+    legs:
+    - routes:
+      - T029
+      - T030
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 93"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.25036412
+    shirt: 0.46691588
+    helmet: 0.864265
+    roll: 0.1231064
+    lat: -0.43630877
+    depart: 43102
+    legs:
+    - routes:
+      - T043
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 94"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.9926241
+    shirt: 0.5955313
+    helmet: 0.15562977
+    roll: 0.7001265
+    lat: 0.7158854
+    depart: 43101
+    legs:
+    - routes:
+      - T032
+      - T034
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 95"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.63824546
+    shirt: 0.54332095
+    helmet: 0.040694624
+    roll: 0.76083326
+    lat: -0.43489325
+    depart: 42291
+    legs:
+    - routes:
+      - T032
+      - T034
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 96"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.96953577
+    shirt: 0.36784744
+    helmet: 0.6970903
+    roll: 0.4085508
+    lat: 0.9199014
+    depart: 43348
+    legs:
+    - routes:
+      - T046
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 97"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.48343766
+    shirt: 0.9647054
+    helmet: 0.765437
+    roll: 0.7348284
+    lat: -0.4376137
+    depart: 43181
+    legs:
+    - routes:
+      - T047
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 98"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.994726
+    shirt: 0.8607654
+    helmet: 0.8893721
+    roll: 0.20388539
+    lat: -0.74658066
+    depart: 42708
+    legs:
+    - routes:
+      - T037
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 99"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.6837552
+    shirt: 0.35618103
+    helmet: 0.0767058
+    roll: 0.94175094
+    lat: -0.22462304
+    depart: 43177
+    legs:
+    - routes:
+      - T030
+      - T029
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 100"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.37546194
+    shirt: 0.9413252
+    helmet: 0.5222543
+    roll: 0.06928007
+    lat: 0.79166645
+    depart: 42887
+    legs:
+    - routes:
+      - T035
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 101"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.806402
+    shirt: 0.428543
+    helmet: 0.63155067
+    roll: 0.5212124
+    lat: 0.7865205
+    depart: 42703
+    legs:
+    - routes:
+      - T045
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 102"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.2529075
+    shirt: 0.9445512
+    helmet: 0.4074811
+    roll: 0.035700057
+    lat: 0.33020365
+    depart: 42561
+    legs:
+    - routes:
+      - T029
+      - T030
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 103"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.6564165
+    shirt: 0.5319712
+    helmet: 0.41267386
+    roll: 0.7883002
+    lat: -0.919374
+    depart: 43031
+    legs:
+    - routes:
+      - T031
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 104"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.45316958
+    shirt: 0.9291592
+    helmet: 0.12035506
+    roll: 0.6237917
+    lat: 0.97682375
+    depart: 42842
+    legs:
+    - routes:
+      - T030
+      - T029
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 105"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.2789181
+    shirt: 0.14630134
+    helmet: 0.40523604
+    roll: 0.4652378
+    lat: -0.025463259
+    depart: 42860
+    legs:
+    - routes:
+      - T023
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 106"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.9541979
+    shirt: 0.9587262
+    helmet: 0.8232236
+    roll: 0.32016996
+    lat: -0.21254368
+    depart: 43284
+    legs:
+    - routes:
+      - T043
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 107"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.6583833
+    shirt: 0.18515275
+    helmet: 0.8286716
+    roll: 0.3237483
+    lat: 0.6483924
+    depart: 42690
+    legs:
+    - routes:
+      - T043
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 108"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.3325062
+    shirt: 0.77519536
+    helmet: 0.06822185
+    roll: 0.51011515
+    lat: -0.74652964
+    depart: 42957
+    legs:
+    - routes:
+      - T033
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 109"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.48135865
+    shirt: 0.96961457
+    helmet: 0.5394756
+    roll: 0.6676291
+    lat: 0.9499226
+    depart: 42621
+    legs:
+    - routes:
+      - T026
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 110"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.13339269
+    shirt: 0.2265789
+    helmet: 0.20863129
+    roll: 0.5086588
+    lat: -0.024163894
+    depart: 42609
+    legs:
+    - routes:
+      - T039
+      - T040
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 111"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.8583369
+    shirt: 0.7013394
+    helmet: 0.886887
+    roll: 0.36595026
+    lat: -0.0939315
+    depart: 43143
+    legs:
+    - routes:
+      - T027
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 112"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.33921096
+    shirt: 0.09354363
+    helmet: 0.10459736
+    roll: 0.6920837
+    lat: -0.4221987
+    depart: 42632
+    legs:
+    - routes:
+      - T034
+      - T032
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 113"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.98312134
+    shirt: 0.3790463
+    helmet: 0.040252432
+    roll: 0.34862098
+    lat: -0.46153277
+    depart: 43152
+    legs:
+    - routes:
+      - T040
+      - T039
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 114"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.90665185
+    shirt: 0.3108698
+    helmet: 0.13751176
+    roll: 0.77927125
+    lat: -0.9199485
+    depart: 42720
+    legs:
+    - routes:
+      - T022
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 115"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.79595876
+    shirt: 0.27112442
+    helmet: 0.48745957
+    roll: 0.47480714
+    lat: 0.33853704
+    depart: 43398
+    legs:
+    - routes:
+      - T028
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 116"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.79914933
+    shirt: 0.57440615
+    helmet: 0.4755238
+    roll: 0.8147331
+    lat: -0.8882892
+    depart: 42968
+    legs:
+    - routes:
+      - T028
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 117"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.34710693
+    shirt: 0.6124385
+    helmet: 0.33094135
+    roll: 0.2909114
+    lat: -0.42643422
+    depart: 42700
+    legs:
+    - routes:
+      - T024
+      - T025
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 118"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.40264493
+    shirt: 0.5088814
+    helmet: 0.60604113
+    roll: 0.4721518
+    lat: 0.8928951
+    depart: 42063
+    legs:
+    - routes:
+      - T023
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 119"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.07286252
+    shirt: 0.22938456
+    helmet: 0.9839457
+    roll: 0.05001649
+    lat: -0.32039022
+    depart: 42571
+    legs:
+    - routes:
+      - T032
+      - T034
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 120"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.83885574
+    shirt: 0.8101481
+    helmet: 0.11893229
+    roll: 0.54446155
+    lat: -0.8463825
+    depart: 43052
+    legs:
+    - routes:
+      - T042
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 121"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.5338462
+    shirt: 0.074059285
+    helmet: 0.7255767
+    roll: 0.057409946
+    lat: -0.77219474
+    depart: 43095
+    legs:
+    - routes:
+      - T027
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 122"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.66441244
+    shirt: 0.70550823
+    helmet: 0.5750515
+    roll: 0.29010305
+    lat: -0.06919299
+    depart: 43073
+    legs:
+    - routes:
+      - T029
+      - T030
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 123"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.95453715
+    shirt: 0.3000763
+    helmet: 0.87892056
+    roll: 0.5908565
+    lat: -0.5485683
+    depart: 42610
+    legs:
+    - routes:
+      - T023
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 124"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.36930794
+    shirt: 0.4512599
+    helmet: 0.2991136
+    roll: 0.7162149
+    lat: 0.6742754
+    depart: 43204
+    legs:
+    - routes:
+      - T024
+      - T025
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 125"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.029939491
+    shirt: 0.22999138
+    helmet: 0.30626976
+    roll: 0.060873758
+    lat: -0.8819932
+    depart: 43250
+    legs:
+    - routes:
+      - T039
+      - T040
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 126"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.20947666
+    shirt: 0.50432676
+    helmet: 0.6210983
+    roll: 0.9490466
+    lat: -0.742631
+    depart: 42123
+    legs:
+    - routes:
+      - T024
+      - T025
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 127"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.5214058
+    shirt: 0.3209277
+    helmet: 0.13152866
+    roll: 0.7069113
+    lat: -0.09976676
+    depart: 42981
+    legs:
+    - routes:
+      - T045
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 128"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.46660027
+    shirt: 0.36352423
+    helmet: 0.43662536
+    roll: 0.62630814
+    lat: -0.27558327
+    depart: 42710
+    legs:
+    - routes:
+      - T034
+      - T032
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 129"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.5318531
+    shirt: 0.092368335
+    helmet: 0.3574002
+    roll: 0.56111985
+    lat: 0.96504307
+    depart: 43004
+    legs:
+    - routes:
+      - T044
+      dwellMin: 0
+  - name: "Test: \u0111i h\u1ECDc chi\u1EC1u 130"
+    group: "Test: \u0111i h\u1ECDc chi\u1EC1u"
+    car: 0
+    paint: 0.4827278
+    shirt: 0.60336775
+    helmet: 0.8036645
+    roll: 0.36908764
+    lat: -0.81031656
+    depart: 42895
+    legs:
+    - routes:
+      - T026
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 1"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.94723105
+    shirt: 0.34869987
+    helmet: 0.37995777
+    roll: 0.50209785
+    lat: 0.6189161
+    depart: 42636
+    legs:
+    - routes:
+      - T055
+      dwellMin: 5.7
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 2"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.47620645
+    shirt: 0.21551952
+    helmet: 0.58406186
+    roll: 0.4989172
+    lat: -0.8386743
+    depart: 42418
+    legs:
+    - routes:
+      - T050
+      dwellMin: 8.4
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 3"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.24354765
+    shirt: 0.5035438
+    helmet: 0.06375565
+    roll: 0.69023335
+    lat: 0.78595525
+    depart: 42063
+    legs:
+    - routes:
+      - T054
+      dwellMin: 7
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 4"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.6129435
+    shirt: 0.4888059
+    helmet: 0.4366854
+    roll: 0.35782436
+    lat: 0.008412945
+    depart: 42537
+    legs:
+    - routes:
+      - T056
+      dwellMin: 7.2
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 5"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.70945734
+    shirt: 0.19866401
+    helmet: 0.7843238
+    roll: 0.20453086
+    lat: -0.7906856
+    depart: 42380
+    legs:
+    - routes:
+      - T056
+      dwellMin: 5.4
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 6"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.6312566
+    shirt: 0.34004435
+    helmet: 0.18908921
+    roll: 0.38848746
+    lat: 0.3958928
+    depart: 41981
+    legs:
+    - routes:
+      - T050
+      dwellMin: 6
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 7"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.55727375
+    shirt: 0.098008834
+    helmet: 0.009107078
+    roll: 0.10653799
+    lat: 0.51526314
+    depart: 42300
+    legs:
+    - routes:
+      - T056
+      dwellMin: 8.5
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 8"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.7311184
+    shirt: 0.22097011
+    helmet: 0.75224036
+    roll: 0.9935997
+    lat: -0.7910719
+    depart: 42180
+    legs:
+    - routes:
+      - T052
+      dwellMin: 8.9
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 9"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.060664978
+    shirt: 0.07238071
+    helmet: 0.70257497
+    roll: 0.4311594
+    lat: -0.7409462
+    depart: 42493
+    legs:
+    - routes:
+      - T050
+      dwellMin: 6
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 10"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.8141451
+    shirt: 0.11293379
+    helmet: 0.86147034
+    roll: 0.81510544
+    lat: 0.8030386
+    depart: 42443
+    legs:
+    - routes:
+      - T050
+      dwellMin: 7.6
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 11"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.5635253
+    shirt: 0.68840814
+    helmet: 0.76477736
+    roll: 0.3583302
+    lat: -0.2767974
+    depart: 42105
+    legs:
+    - routes:
+      - T054
+      dwellMin: 6
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 12"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.7408698
+    shirt: 0.9732356
+    helmet: 0.13862629
+    roll: 0.019982722
+    lat: -0.2367533
+    depart: 42506
+    legs:
+    - routes:
+      - T055
+      dwellMin: 7.7
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 13"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.66617316
+    shirt: 0.41515023
+    helmet: 0.22925183
+    roll: 0.36346436
+    lat: 0.6097876
+    depart: 42350
+    legs:
+    - routes:
+      - T055
+      dwellMin: 5.7
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 14"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.19601592
+    shirt: 0.9543601
+    helmet: 0.83086556
+    roll: 0.22075455
+    lat: 0.27041456
+    depart: 42056
+    legs:
+    - routes:
+      - T055
+      dwellMin: 8.5
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 15"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.22447708
+    shirt: 0.3392856
+    helmet: 0.113152236
+    roll: 0.118717566
+    lat: 0.80652666
+    depart: 42261
+    legs:
+    - routes:
+      - T056
+      dwellMin: 5.3
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 16"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.19725075
+    shirt: 0.007976722
+    helmet: 0.040051155
+    roll: 0.099679664
+    lat: 0.91265976
+    depart: 42793
+    legs:
+    - routes:
+      - T058
+      dwellMin: 7.8
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 17"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.42726326
+    shirt: 0.7077859
+    helmet: 0.3529584
+    roll: 0.110384725
+    lat: 0.044459026
+    depart: 42110
+    legs:
+    - routes:
+      - T050
+      dwellMin: 7.8
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 18"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.46560818
+    shirt: 0.64288914
+    helmet: 0.45324874
+    roll: 0.68042535
+    lat: -0.34888306
+    depart: 41851
+    legs:
+    - routes:
+      - T054
+      dwellMin: 6.2
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 19"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.6272306
+    shirt: 0.7731615
+    helmet: 0.6418143
+    roll: 0.32951903
+    lat: -0.31840453
+    depart: 42786
+    legs:
+    - routes:
+      - T052
+      dwellMin: 8.5
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 20"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.55030495
+    shirt: 0.3902304
+    helmet: 0.2462565
+    roll: 0.2905212
+    lat: 0.29442498
+    depart: 42636
+    legs:
+    - routes:
+      - T055
+      dwellMin: 7.7
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 21"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.50308114
+    shirt: 0.41379836
+    helmet: 0.9997168
+    roll: 0.31206226
+    lat: -0.4115125
+    depart: 42013
+    legs:
+    - routes:
+      - T058
+      dwellMin: 7.3
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 22"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.12394078
+    shirt: 0.54815435
+    helmet: 0.09513375
+    roll: 0.5714056
+    lat: -0.18219595
+    depart: 42527
+    legs:
+    - routes:
+      - T052
+      dwellMin: 6.9
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 23"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.58390427
+    shirt: 0.5208366
+    helmet: 0.26902044
+    roll: 0.8442985
+    lat: 0.05239567
+    depart: 42714
+    legs:
+    - routes:
+      - T050
+      dwellMin: 5.5
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 24"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.3850293
+    shirt: 0.61995035
+    helmet: 0.52843845
+    roll: 0.745695
+    lat: 0.987087
+    depart: 42367
+    legs:
+    - routes:
+      - T052
+      dwellMin: 8.3
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 25"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.36275923
+    shirt: 0.16459966
+    helmet: 0.19663441
+    roll: 0.4179967
+    lat: -0.48605654
+    depart: 42425
+    legs:
+    - routes:
+      - T054
+      dwellMin: 5.7
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 26"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.5122541
+    shirt: 0.6774768
+    helmet: 0.6388623
+    roll: 0.5444933
+    lat: -0.5955331
+    depart: 42052
+    legs:
+    - routes:
+      - T050
+      dwellMin: 7.9
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 27"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.94984746
+    shirt: 0.8663227
+    helmet: 0.95674586
+    roll: 0.43617132
+    lat: -0.09048624
+    depart: 42677
+    legs:
+    - routes:
+      - T052
+      dwellMin: 5.7
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 28"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.08224367
+    shirt: 0.70922446
+    helmet: 0.5012694
+    roll: 0.5745649
+    lat: 0.37046686
+    depart: 42415
+    legs:
+    - routes:
+      - T052
+      dwellMin: 6.9
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 29"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.88196653
+    shirt: 0.043066908
+    helmet: 0.018616842
+    roll: 0.18216318
+    lat: 0.8936779
+    depart: 42194
+    legs:
+    - routes:
+      - T056
+      dwellMin: 5.9
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 30"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.66740775
+    shirt: 0.06361904
+    helmet: 0.006007159
+    roll: 0.37440783
+    lat: -0.9277262
+    depart: 42450
+    legs:
+    - routes:
+      - T054
+      dwellMin: 6.9
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 31"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.22364365
+    shirt: 0.97578466
+    helmet: 0.25368357
+    roll: 0.35604262
+    lat: 0.04962587
+    depart: 42206
+    legs:
+    - routes:
+      - T052
+      dwellMin: 6.8
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 32"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.89065325
+    shirt: 0.8460887
+    helmet: 0.13987683
+    roll: 0.1265927
+    lat: 0.58524126
+    depart: 42556
+    legs:
+    - routes:
+      - T055
+      dwellMin: 7.2
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 33"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.35966668
+    shirt: 0.26891363
+    helmet: 0.28450364
+    roll: 0.25035015
+    lat: -0.3282396
+    depart: 42239
+    legs:
+    - routes:
+      - T050
+      dwellMin: 8.6
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 34"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.9739799
+    shirt: 0.021299046
+    helmet: 0.6698119
+    roll: 0.11248757
+    lat: 0.021046763
+    depart: 42252
+    legs:
+    - routes:
+      - T055
+      dwellMin: 8.8
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 35"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.50156534
+    shirt: 0.29255834
+    helmet: 0.5496712
+    roll: 0.90902317
+    lat: 0.7877786
+    depart: 42808
+    legs:
+    - routes:
+      - T055
+      dwellMin: 6.9
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 36"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.58123213
+    shirt: 0.64680916
+    helmet: 0.858936
+    roll: 0.74173266
+    lat: 0.0411001
+    depart: 42516
+    legs:
+    - routes:
+      - T055
+      dwellMin: 9
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 37"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.6171025
+    shirt: 0.27088726
+    helmet: 0.16403757
+    roll: 0.9677422
+    lat: -0.2942938
+    depart: 42023
+    legs:
+    - routes:
+      - T052
+      dwellMin: 5.6
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 38"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.34147796
+    shirt: 0.21110599
+    helmet: 0.7108131
+    roll: 0.79312855
+    lat: -0.45265183
+    depart: 42373
+    legs:
+    - routes:
+      - T050
+      dwellMin: 8
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 39"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.414397
+    shirt: 0.016034571
+    helmet: 0.50617856
+    roll: 0.55991185
+    lat: 0.52688897
+    depart: 42042
+    legs:
+    - routes:
+      - T054
+      dwellMin: 7.1
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 40"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.62300205
+    shirt: 0.62365115
+    helmet: 0.28419152
+    roll: 0.76017016
+    lat: -0.62360203
+    depart: 42081
+    legs:
+    - routes:
+      - T050
+      dwellMin: 8.1
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 41"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.30944407
+    shirt: 0.23868933
+    helmet: 0.03774416
+    roll: 0.09137134
+    lat: -0.91585416
+    depart: 42168
+    legs:
+    - routes:
+      - T058
+      dwellMin: 8.3
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 42"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.33681855
+    shirt: 0.37425
+    helmet: 0.55228835
+    roll: 0.0019050273
+    lat: 0.3328999
+    depart: 42349
+    legs:
+    - routes:
+      - T056
+      dwellMin: 6.2
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 43"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.9894825
+    shirt: 0.08532605
+    helmet: 0.71422786
+    roll: 0.82204163
+    lat: 0.5877933
+    depart: 42590
+    legs:
+    - routes:
+      - T058
+      dwellMin: 5.4
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 44"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.7257003
+    shirt: 0.027337775
+    helmet: 0.2604061
+    roll: 0.066347174
+    lat: -0.34151328
+    depart: 42440
+    legs:
+    - routes:
+      - T055
+      dwellMin: 5.8
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 45"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.813949
+    shirt: 0.9675807
+    helmet: 0.22912142
+    roll: 0.8042903
+    lat: 0.38960063
+    depart: 41812
+    legs:
+    - routes:
+      - T052
+      dwellMin: 7.9
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 46"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.9567469
+    shirt: 0.55216783
+    helmet: 0.9886605
+    roll: 0.95250183
+    lat: -0.4799649
+    depart: 42670
+    legs:
+    - routes:
+      - T050
+      dwellMin: 8.5
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 47"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.6391122
+    shirt: 0.5315703
+    helmet: 0.34969476
+    roll: 0.574133
+    lat: 0.062354673
+    depart: 42594
+    legs:
+    - routes:
+      - T052
+      dwellMin: 5.9
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 48"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.5647752
+    shirt: 0.13888204
+    helmet: 0.3496784
+    roll: 0.4837073
+    lat: 0.37309003
+    depart: 42464
+    legs:
+    - routes:
+      - T055
+      dwellMin: 8.6
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 49"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.34058285
+    shirt: 0.07944922
+    helmet: 0.82871324
+    roll: 0.18821709
+    lat: 0.9773884
+    depart: 42595
+    legs:
+    - routes:
+      - T058
+      dwellMin: 6.2
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 50"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.13228773
+    shirt: 0.33810484
+    helmet: 0.30594897
+    roll: 0.55980414
+    lat: 0.8928749
+    depart: 42085
+    legs:
+    - routes:
+      - T058
+      dwellMin: 5.7
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 51"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.121135496
+    shirt: 0.34547472
+    helmet: 0.8509263
+    roll: 0.26801738
+    lat: 0.88477033
+    depart: 42762
+    legs:
+    - routes:
+      - T055
+      dwellMin: 5.5
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 52"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.4517281
+    shirt: 0.0017413474
+    helmet: 0.01622375
+    roll: 0.8574555
+    lat: -0.035295267
+    depart: 42277
+    legs:
+    - routes:
+      - T052
+      dwellMin: 8.3
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 53"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.34844017
+    shirt: 0.47270453
+    helmet: 0.24667157
+    roll: 0.22390674
+    lat: 0.67063296
+    depart: 42516
+    legs:
+    - routes:
+      - T058
+      dwellMin: 5.7
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 54"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.8427424
+    shirt: 0.13776793
+    helmet: 0.5082665
+    roll: 0.7599278
+    lat: -0.46921265
+    depart: 41711
+    legs:
+    - routes:
+      - T052
+      dwellMin: 7.8
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 55"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.5580628
+    shirt: 0.9302137
+    helmet: 0.16466162
+    roll: 0.36090016
+    lat: -0.329778
+    depart: 42042
+    legs:
+    - routes:
+      - T052
+      dwellMin: 5.4
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 56"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.46968064
+    shirt: 0.12436821
+    helmet: 0.83681494
+    roll: 0.58345467
+    lat: 0.2629335
+    depart: 42368
+    legs:
+    - routes:
+      - T050
+      dwellMin: 7
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 57"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.99845177
+    shirt: 0.44215292
+    helmet: 0.07771299
+    roll: 0.52218896
+    lat: -0.49774116
+    depart: 42235
+    legs:
+    - routes:
+      - T056
+      dwellMin: 8.9
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 58"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.72129625
+    shirt: 0.67377573
+    helmet: 0.47424683
+    roll: 0.19012983
+    lat: 0.8317091
+    depart: 42007
+    legs:
+    - routes:
+      - T056
+      dwellMin: 6.2
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 59"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.95069087
+    shirt: 0.8200482
+    helmet: 0.71629465
+    roll: 0.32354727
+    lat: -0.8452243
+    depart: 42095
+    legs:
+    - routes:
+      - T052
+      dwellMin: 5.6
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 60"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.3895918
+    shirt: 0.57410055
+    helmet: 0.6981551
+    roll: 0.6252426
+    lat: 0.8157938
+    depart: 42033
+    legs:
+    - routes:
+      - T054
+      dwellMin: 6.5
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 61"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.54524857
+    shirt: 0.49897823
+    helmet: 0.837037
+    roll: 0.84415096
+    lat: 0.46803492
+    depart: 42601
+    legs:
+    - routes:
+      - T055
+      dwellMin: 8.7
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 62"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.7021408
+    shirt: 0.5348348
+    helmet: 0.7311
+    roll: 0.16649765
+    lat: 0.04853661
+    depart: 42276
+    legs:
+    - routes:
+      - T058
+      dwellMin: 7.4
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 63"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.21769945
+    shirt: 0.93490356
+    helmet: 0.7758191
+    roll: 0.19340189
+    lat: 0.82599515
+    depart: 42411
+    legs:
+    - routes:
+      - T055
+      dwellMin: 5.3
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 64"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.24035083
+    shirt: 0.2500644
+    helmet: 0.5298817
+    roll: 0.266967
+    lat: -0.27290443
+    depart: 42240
+    legs:
+    - routes:
+      - T058
+      dwellMin: 5.7
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 65"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.37306213
+    shirt: 0.71375936
+    helmet: 0.5091941
+    roll: 0.32692865
+    lat: -0.9779002
+    depart: 41985
+    legs:
+    - routes:
+      - T058
+      dwellMin: 7.3
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 66"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.6264515
+    shirt: 0.7991139
+    helmet: 0.7139462
+    roll: 0.8880244
+    lat: -0.055202004
+    depart: 42566
+    legs:
+    - routes:
+      - T050
+      dwellMin: 6.7
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 67"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.9261468
+    shirt: 0.2742039
+    helmet: 0.89482784
+    roll: 0.26999372
+    lat: 0.72426605
+    depart: 42305
+    legs:
+    - routes:
+      - T056
+      dwellMin: 6.5
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 68"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.47964254
+    shirt: 0.4038035
+    helmet: 0.11212156
+    roll: 0.6942161
+    lat: -0.42060962
+    depart: 42139
+    legs:
+    - routes:
+      - T055
+      dwellMin: 5
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 69"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.5530208
+    shirt: 0.47552338
+    helmet: 0.52901876
+    roll: 0.75545454
+    lat: -0.2399895
+    depart: 42485
+    legs:
+    - routes:
+      - T050
+      dwellMin: 7.5
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 70"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.11622209
+    shirt: 0.7361675
+    helmet: 0.824986
+    roll: 0.24262427
+    lat: 0.38868523
+    depart: 42571
+    legs:
+    - routes:
+      - T056
+      dwellMin: 7.3
+    - routes:
+      - T057
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 71"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.35831475
+    shirt: 0.45794418
+    helmet: 0.017623086
+    roll: 0.738359
+    lat: -0.083852276
+    depart: 42711
+    legs:
+    - routes:
+      - T052
+      dwellMin: 6.6
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 72"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.8040455
+    shirt: 0.5570531
+    helmet: 0.17248425
+    roll: 0.9814958
+    lat: -0.67087084
+    depart: 42624
+    legs:
+    - routes:
+      - T050
+      dwellMin: 7.9
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 73"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.5257861
+    shirt: 0.09156494
+    helmet: 0.46985322
+    roll: 0.54841214
+    lat: -0.11312241
+    depart: 42234
+    legs:
+    - routes:
+      - T050
+      dwellMin: 7.3
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 74"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.64598453
+    shirt: 0.7436429
+    helmet: 0.67276484
+    roll: 0.80968046
+    lat: -0.3781134
+    depart: 42393
+    legs:
+    - routes:
+      - T054
+      dwellMin: 6.6
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 75"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.6893495
+    shirt: 0.5944085
+    helmet: 0.81532043
+    roll: 0.9063491
+    lat: 0.83541113
+    depart: 42622
+    legs:
+    - routes:
+      - T054
+      dwellMin: 6.8
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 76"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.72973967
+    shirt: 0.94787294
+    helmet: 0.46336493
+    roll: 0.0068631168
+    lat: -0.5587914
+    depart: 42298
+    legs:
+    - routes:
+      - T054
+      dwellMin: 5.9
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 77"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.20819816
+    shirt: 0.58380324
+    helmet: 0.36147082
+    roll: 0.14451273
+    lat: 0.31452614
+    depart: 42229
+    legs:
+    - routes:
+      - T052
+      dwellMin: 6.3
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 78"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.82840747
+    shirt: 0.037106566
+    helmet: 0.32412595
+    roll: 0.33117384
+    lat: -0.574832
+    depart: 42645
+    legs:
+    - routes:
+      - T052
+      dwellMin: 8.4
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 79"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.36307037
+    shirt: 0.2128786
+    helmet: 0.39527062
+    roll: 0.73155785
+    lat: 0.08810619
+    depart: 41753
+    legs:
+    - routes:
+      - T055
+      dwellMin: 6.2
+    - routes:
+      - T053
+      dwellMin: 0
+  - name: "Test: ra \u0103n tr\u01B0a 80"
+    group: "Test: ra \u0103n tr\u01B0a"
+    car: 0
+    paint: 0.698151
+    shirt: 0.33390236
+    helmet: 0.3744969
+    roll: 0.10332652
+    lat: 0.28330976
+    depart: 41820
+    legs:
+    - routes:
+      - T054
+      dwellMin: 6
+    - routes:
+      - T051
+      dwellMin: 0
+  - name: "V\xED d\u1EE5: \u0111\u1EBFn Ng\xF5 30, c\xF3 2 \u0111\u01B0\u1EDDng"
+    group: "V\xED d\u1EE5"
+    car: 0
+    paint: 0.3
+    shirt: 0.3
+    helmet: 0.3
+    roll: 0.5
+    lat: 0
+    depart: 41760
+    legs:
+    - routes:
+      - T059
+      - T060
+      dwellMin: 0
+  - name: "\u0110I l\xE0m 1"
+    group: 
+    car: 0
+    paint: 0.5
+    shirt: 0.5
+    helmet: 0.5
+    roll: 0.413
+    lat: 0.16
+    depart: 41700
+    legs:
+    - routes:
+      - T023
+      dwellMin: 0

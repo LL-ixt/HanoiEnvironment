@@ -32,6 +32,7 @@ This file only runs the steps in order; the steps live in Map/pipeline/:
   flyover    road flyovers (plan from OSM, profile + piers from design rules)
   buildings  big buildings, tube-house lots, layout checks
   trees / motos / props   street trees, parked bikes, street props
+  signals    traffic lights: junctions, stop lines, phases, poles
   chunks     per-chunk export for Unity
   report     GeoJSON layers + report pictures
 """
@@ -48,26 +49,28 @@ from pipeline.config import (CHUNK, HERE, KERB_ANGLE, KERB_H, KERB_LIP, KERB_PRO
 from pipeline.osm import Tiled, area_features, load_overrides, parse_osm, polygons_of, tag_match
 from pipeline.roads import build_roads, fillet_corners, kerb_lines, sidewalk_overrides
 from pipeline.metro import build_rails, metro_corridor
-from pipeline.flyover import build_flyovers, report_flyover
+from pipeline.flyover import build_flyovers, pier_islands, report_flyover
 from pipeline.traffic import build_lanes, report_traffic
 from pipeline.buildings import build_big, checks, infill_lots
 from pipeline.trees import TREE_SPECIES, place_trees
 from pipeline.motos import place_motos
 from pipeline.props import PROP_KINDS, place_props
+from pipeline.signals import build_signals, report_signals, signal_nodes
 from pipeline.chunks import chunk_meshes, chunk_motos, chunk_props, chunk_trees
 from pipeline.report import report_png, save_geojson
 
 
-def main(osm_path, out=os.path.join(HERE, 'out'), skip=()):
+def main(osm_path, out=os.path.join(HERE, 'out'), skip=(), scenario=None):
     os.makedirs(out, exist_ok=True)
     proj, area, nodes, ways, rels = parse_osm(osm_path)
     print(f"[osm] {len(nodes)} nodes, {len(ways)} ways, {len(rels)} relations, area {area.area / 1e6:.2f} km2")
     overrides = load_overrides(proj)
     flags = []
 
-    roads, surface, sidewalk = build_roads(ways, nodes, area, overrides, flags)
+    roads, surface, sidewalk = build_roads(ways, nodes, area, overrides, flags, scenario)
     flyovers = build_flyovers(ways, nodes, roads, area, flags)
-    traffic = build_lanes(roads, nodes, flyovers, area, flags)
+    traffic = build_lanes(roads, nodes, flyovers, area, flags, (scenario or {}).get('portals', ()),
+                          (scenario or {}).get('fan_out_turns', False), (scenario or {}).get('node_names'))
     fly_foot = unary_union([f['_centre'].buffer(max(f['width']) / 2, cap_style='flat') for f in flyovers]
                            or [Polygon()]).intersection(area)
     rails, platforms = build_rails(ways, nodes, area)
@@ -98,12 +101,17 @@ def main(osm_path, out=os.path.join(HERE, 'out'), skip=()):
 
     big, big_union = build_big(ways, rels, nodes, area, blocked_t, overrides, flags)
     blocks_geom = area.difference(blocked).difference(open_).difference(big_union.buffer(1.0))
+    if scenario and scenario.get('no_lots_in'):       # no tube houses inside these areas (a university campus)
+        blocks_geom = blocks_geom.difference(unary_union([p for i, p, _ in area_features(ways, rels, nodes, lambda t: True)
+                                                          if i in scenario['no_lots_in']]))
     blocks = [p for p in polygons_of(blocks_geom) if p.area >= 30]
     print(f"[blocks] {len(blocks)} blocks")
     lots = infill_lots(blocks, street_t, flags)
     res = checks(lots, big, street_t, flags)
-    # nothing generated under a flyover (its median is sidewalk); hand-placed trees (kind 2) stay
-    fly_p = shapely.prepared.prep(fly_foot.buffer(1.0)) if not fly_foot.is_empty else None
+    # islands under the piers: only now, so that they change nothing away from the flyover (lots, trees... above use
+    # the plain street); nothing generated under a flyover or on what was sidewalk; hand-placed trees (kind 2) stay
+    surface_f, sidewalk_f = pier_islands(flyovers, surface, sidewalk, area)
+    fly_p = shapely.prepared.prep(fly_foot.buffer(1.0).union(sidewalk.difference(sidewalk_f))) if not fly_foot.is_empty else None
     def clear_of_flyover(items, keep=lambda it: False):
         n = len(items)
         items = [it for it in items if fly_p is None or keep(it) or not fly_p.contains(Point(it['x'], it['y']))]
@@ -117,6 +125,9 @@ def main(osm_path, out=os.path.join(HERE, 'out'), skip=()):
     if 'props' in skip: props = []
     if fly_p is not None:
         print(f"[flyover] removed under the deck: {n_t} trees, {n_m} bikes, {n_p} props")
+    surface, sidewalk = surface_f, sidewalk_f
+    kerbs, skirts, walk_top = kerb_lines(surface, sidewalk)
+    signals = build_signals(osm_path, nodes, roads, traffic, walk_top, fly_foot, trees, motos, props, area, flags)
 
     # "sidewalk" = the flat top only (kerb band cut off); kerbs / skirts are swept in Unity
     chunks, (gx, gy, nx, ny) = chunk_meshes(area, {k: Tiled(g, origin, CHUNK) for k, g in
@@ -154,9 +165,13 @@ def main(osm_path, out=os.path.join(HERE, 'out'), skip=()):
         # traffic lanes (pipeline/traffic.py): lanes[] (pts flat [x, y, z above the road], next[], src / sink),
         # junction links are lanes of kind 'link'; conflicts = flat pairs of links that cross / merge
         traffic={k: v for k, v in traffic.items() if not k.startswith('_')},
+        # traffic lights (pipeline/signals.py): junctions[], approaches[] = phase, lanes + stop lines, pole x, y, yaw
+        signals=signals,
         chunks=chunks,
         checks=res,
     )
+    if scenario and scenario.get('poly_buildings'):   # CityPlacer extrudes the real outlines instead of stretched towers
+        city['poly_buildings'] = True
     with open(os.path.join(out, 'city.json'), 'w', encoding='utf-8') as f:
         json.dump(city, f, separators=(',', ':'))
     with open(os.path.join(out, 'report.json'), 'w', encoding='utf-8') as f:
@@ -201,11 +216,17 @@ def main(osm_path, out=os.path.join(HERE, 'out'), skip=()):
     for f in flyovers:
         report_flyover(os.path.join(out, f"report_flyover_{f['id']}.png"), f, surface, sidewalk)
     report_traffic(os.path.join(out, 'report_traffic.png'), traffic, surface)
+    if scenario and scenario.get('view'):
+        report_traffic(os.path.join(out, 'report_traffic_gate.png'), traffic, surface, zoom=tuple(scenario['view']))
     if flyovers:                           # the junction under the first flyover
         f = flyovers[0]
         m = f['_centre'].interpolate((f['clear_from'] + f['clear_to']) / 2)
         report_traffic(os.path.join(out, 'report_traffic_junction.png'), traffic, surface,
                        zoom=(m.x - 80, m.y - 55, m.x + 80, m.y + 55))
+    report_signals(os.path.join(out, 'report_signals.png'), signals, traffic, surface, sidewalk,
+                   [xy for _, xy in signal_nodes(osm_path, nodes, area)])
+    save_geojson(out, 'signals.geojson', [(dict(junction=a['junction'], phase=a['phase'], name=a['name'], yaw=a['yaw'], pole=a['pole']),
+                                           Point(a['x'], a['y'])) for a in signals['approaches']], proj)
     save_geojson(out, 'flyover.geojson', [(dict(id=f['id'], name=f['name'], kind='centre'), f['_centre']) for f in flyovers]
                  + [(dict(id=f['id'], kind='pier', s=p['s'], top=p['top']), Point(p['x'], p['y']))
                     for f in flyovers for p in f['piers']], proj)
@@ -229,6 +250,12 @@ if __name__ == '__main__':
         i = args.index('--out')
         out = os.path.abspath(args[i + 1])
         del args[i:i + 2]
+    scenario = None
+    if '--scenario' in args:               # Map/scenarios/*.json: gate roads, portals, areas without tube houses
+        i = args.index('--scenario')
+        with open(args[i + 1], encoding='utf-8') as f:
+            scenario = json.load(f)
+        del args[i:i + 2]
     skip = tuple(a[5:] for a in args if a in ('--no-trees', '--no-motos', '--no-props'))   # CityGenerator window
     args = [a for a in args if not a.startswith('--no-')]
-    main(args[0] if args else os.path.join(HERE, 'raw', 'paris.osm'), out, skip)
+    main(args[0] if args else os.path.join(HERE, 'raw', 'paris.osm'), out, skip, scenario)

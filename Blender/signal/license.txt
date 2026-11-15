@@ -1,0 +1,11 @@
+Model Information:
+* title:	City Traffic Light
+* source:	https://sketchfab.com/3d-models/city-traffic-light-d64c2de815a5417d8a473a7d247af495
+* author:	ghhhpoka (https://sketchfab.com/ghhhpoka)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "City Traffic Light" (https://sketchfab.com/3d-models/city-traffic-light-d64c2de815a5417d8a473a7d247af495) by ghhhpoka (https://sketchfab.com/ghhhpoka) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

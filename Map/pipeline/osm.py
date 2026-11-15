@@ -132,6 +132,20 @@ def area_features(ways, rels, nodes, pred):
     return out
 
 
+def relation_holes(ways, rels, nodes, pred):
+    """Inner rings of multipolygon relations whose tags satisfy pred -> {"r<id>": polygon(s)}."""
+    out = {}
+    for rid, members, tags in rels:
+        if tags.get('type') != 'multipolygon' or not pred(tags):
+            continue
+        lines = [LineString(way_coords(ways[ref][0], nodes)) for t, ref, role in members
+                 if t == 'way' and role == 'inner' and ref in ways and len(ways[ref][0]) > 1]
+        rings = list(polygonize(linemerge(lines))) if lines else []
+        if rings:
+            out[f"r{rid}"] = shapely.make_valid(unary_union(rings))
+    return out
+
+
 def to_float(v):
     try:
         return float(str(v).split(';')[0].replace(',', '.').replace('m', '').strip())

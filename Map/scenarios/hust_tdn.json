@@ -1,0 +1,16 @@
+{
+  "name": "hust_tdn",
+  "comment": "Cổng Trần Đại Nghĩa, ĐH Bách Khoa (nguồn hust.osm). OSM không đặt tên cổng, chọn theo vị trí: hai cổng đối diện nhau ở nút 283127795. drive_service: 4 đường đầu là đường cổng, còn lại là ngõ nối khu dân cư phía bắc trường và khu phía đông vào mạng đường.",
+  "drive_service": [
+    "856290137", "856290140", "37731470", "596802417",
+    "1267842584", "708550657", "1267842579", "1267842576",
+    "36730573", "617320298", "617320297", "1001812378", "1312196160"
+  ],
+  "road_width": { "856290137": 5.0, "856290140": 5.0, "37731470": 7.0, "596802417": 7.0 },
+  "portals": ["426927875", "5684329915"],
+  "no_lots_in": ["r16092230"],
+  "fan_out_turns": true,
+  "poly_buildings": true,
+  "view": [-225, -235, 55, -105],
+  "node_names": { "426927875": "Cổng phía tây", "5684329915": "Cổng phía đông" }
+}

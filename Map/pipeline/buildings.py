@@ -7,7 +7,8 @@ from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
-from .osm import area_features, polygons_of, to_float
+from .chunks import triangles
+from .osm import area_features, polygons_of, relation_holes, to_float
 
 
 BIG_AREA = 250.0         # m2: footprints at least this big are kept as "big buildings"
@@ -29,8 +30,33 @@ def min_rect(poly):
     return (r.centroid.x, r.centroid.y), (axis[0] / n, axis[1] / n), L, Wd, r
 
 
+def footprint_of(part, rect, holes):
+    """Real outline to extrude: stays inside the rectangle the layout checks used, keeps courtyards, drops
+    slivers left by the road cuts. Exterior CCW, holes CW -> (x, y) on the right of each edge is outside."""
+    g = part.intersection(rect)
+    if holes is not None:
+        g = g.difference(holes)
+    g = g.buffer(-0.25, join_style='mitre').buffer(0.25, join_style='mitre')
+    pieces = polygons_of(g)
+    if not pieces:
+        return None
+    return orient(max(pieces, key=lambda p: p.area).simplify(0.3), sign=1.0)
+
+
+def footprint_fields(fp, rect):
+    """city.json fields (flat, JsonUtility-friendly): rings as [x, y, ...] with point counts, roof triangles."""
+    if fp is None:
+        return dict(footprint=[], footprint_n=[], roof=[], fill=0.0)
+    rings = [list(fp.exterior.coords)[:-1]] + [list(r.coords)[:-1] for r in fp.interiors]
+    return dict(footprint=[round(v, 2) for ring in rings for xy in ring for v in xy],
+                footprint_n=[len(ring) for ring in rings],
+                roof=triangles(fp), fill=round(fp.area / rect.area, 3))
+
+
 def build_big(ways, rels, nodes, area, blocked_t, overrides, flags):
-    raw = area_features(ways, rels, nodes, lambda t: 'building' in t and t.get('building') != 'no')
+    is_building = lambda t: 'building' in t and t.get('building') != 'no'
+    raw = area_features(ways, rels, nodes, is_building)
+    holes = relation_holes(ways, rels, nodes, is_building)
     deletes = [g for p, g in overrides if p.get('op') == 'delete']
     cands = []
     for bid, poly, tags in raw:
@@ -43,7 +69,7 @@ def build_big(ways, rels, nodes, area, blocked_t, overrides, flags):
         if not poly.intersects(area) or any(poly.intersects(d) for d in deletes):
             continue
         cands.append(dict(id=bid, poly=poly.simplify(0.5), levels=levels, area=poly.area, src='osm',
-                          name=tags.get('name', '')))
+                          name=tags.get('name', ''), holes=holes.get(bid)))
     for props, g in overrides:
         if props.get('op') == 'building':
             for p in polygons_of(g):
@@ -95,7 +121,8 @@ def build_big(ways, rels, nodes, area, blocked_t, overrides, flags):
         placed.append(dict(id=c['id'], src=c['src'], name=c['name'], levels=c['levels'],
                            area=round(c['area'], 1), cx=round(cx, 2), cy=round(cy, 2),
                            axis=[round(axis[0], 4), round(axis[1], 4)], length=round(L, 2), width=round(Wd, 2),
-                           rect=rect, poly=part))
+                           rect=rect, poly=part,
+                           **footprint_fields(footprint_of(part, rect, c.get('holes')), rect)))
     print(f"[buildings] {len(raw)} OSM footprints -> {len(cands)} big candidates -> {len(placed)} placed")
     return placed, (unary_union(taken) if taken else Polygon())
 

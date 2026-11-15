@@ -1,0 +1,28 @@
+{
+ "signals": [
+  {
+   "name": "SM_TrafficLight",
+   "credit": "This work is based on \"City Traffic Light\" (https://sketchfab.com/3d-models/city-traffic-light-d64c2de815a5417d8a473a7d247af495) by ghhhpoka (https://sketchfab.com/ghhhpoka) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "tris": {
+    "LOD0": 6094,
+    "LOD1": 2210,
+    "LOD2": 816
+   },
+   "slots": [
+    "SIG_Body",
+    "SIG_Grey",
+    "SIG_VR",
+    "SIG_VY",
+    "SIG_VG",
+    "SIG_PR",
+    "SIG_PG"
+   ],
+   "size": [
+    1.035,
+    5.816,
+    1.025
+   ],
+   "units": "metres, Unity axes; origin = ground at the pole axis; the vehicle head faces +Z (Blender -Y), the pedestrian head faces the side (towards the crossing); red lamps on top"
+  }
+ ]
+}

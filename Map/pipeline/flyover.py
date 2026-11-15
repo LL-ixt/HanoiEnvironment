@@ -3,7 +3,7 @@ import math
 import numpy as np
 
 import shapely
-from shapely.geometry import LineString, Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import linemerge, substring, unary_union
 
 from .osm import area_features, polygons_of, tangent, way_coords
@@ -28,6 +28,8 @@ FLY_PIER_R = 0.85         # m: round column radius
 FLY_PIER_KERB = 0.5       # m: free ground kept between the column and the carriageway edge
 FLY_STEP = 2.0            # m: sampling step of the exported line
 FLY_PARAPET = 0.5         # m: parapet + edge strip each side, for the fallback width (lanes x 3.25 + 2 x this)
+FLY_ISLAND = 2.0          # m: half width of the sidewalk island under the piers (footing 1.2 + kerb band + a ledge)
+FLY_MEDIAN = 12.0         # m: farthest the strip between the ground carriageways reaches from the deck centre
 
 
 def _smooth(vals, k):
@@ -222,6 +224,31 @@ def build_flyovers(ways, nodes, roads, area, flags):
               f"girder {depth:.2f} m, ramps 0-{d0:.0f} / {d1:.0f}-{centre.length:.0f} m, {len(piers)} piers "
               f"(longest span {span:.0f} m, {stuck} spans over {FLY_SPAN:.0f} m), width {min(widths):.1f}-{max(widths):.1f} m")
     return out
+
+
+def deck_axis(f):
+    """Centreline of the part of a flyover that stands on piers."""
+    deck = next(sg for sg in f['segments'] if sg['kind'] == 'deck')
+    return substring(f['_centre'], deck['s0'], deck['s1'])
+
+
+def pier_islands(flyovers, surface, sidewalk, area):
+    """Strip between the ground carriageways under a deck: a sidewalk island under the piers, the rest road.
+    (The sidewalk band of each carriageway would hug its edge there and leave the piers on asphalt in the middle.)"""
+    for f in flyovers:
+        axis = deck_axis(f)
+        zone = axis.buffer(FLY_MEDIAN, cap_style='flat').difference(f['_carriage']).intersection(area)
+        median = unary_union([p for p in polygons_of(zone) if p.intersects(axis)] or [Polygon()])
+        island = axis.buffer(FLY_ISLAND, cap_style='flat').intersection(median)
+        island = island.buffer(-FLY_ISLAND / 4).buffer(FLY_ISLAND / 4)             # no spikes where a carriageway cuts it
+        piers = [Point(pr['x'], pr['y']) for pr in f['piers']]
+        island = unary_union([p for p in polygons_of(island) if any(p.contains(q) for q in piers)] or [Polygon()])
+        foot = axis.buffer(max(f['width']) / 2, cap_style='flat')
+        road = median.intersection(sidewalk.union(foot)).difference(island)
+        print(f"[flyover] {f['name'] or f['id']}: islands under the piers {island.area:.0f} m2, "
+              f"{sidewalk.intersection(road).area:.0f} m2 of sidewalk -> road")
+        surface, sidewalk = surface.union(road).difference(island), sidewalk.difference(road).union(island)
+    return surface, sidewalk
 
 
 def report_flyover(path, fly, surface, sidewalk):

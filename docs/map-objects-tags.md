@@ -14,7 +14,7 @@ Mỗi loại object của khu vực do City Generator tạo ra đều có một 
 | `Water` | Mặt nước | `Ground` (`*_Water`) |
 | `BlockGround` | Tấm nền lớn dưới cả khu | root `BlockGround` (scene `*_Main`) |
 | `Tree` | Cây | `Trees`, `TreesManual` |
-| `StreetProp` | Cột điện, biển NGÕ, xe rác | `Props`, `PropsManual` |
+| `StreetProp` | Cột điện, biển NGÕ, xe rác, cột đèn giao thông | `Props`, `PropsManual`, `Traffic/Signals` |
 | `ParkedMoto` | Xe máy đỗ | `Motos`, `MotosManual` |
 | `Flyover` | Cầu vượt (mọi phần: mặt cầu, lan can, trụ) | root `Flyovers` (scene `Flyovers.unity`) |
 | `HLOD` | Mesh gộp để nhìn xa của từng chunk | `HLOD` (scene `*_Main`) |

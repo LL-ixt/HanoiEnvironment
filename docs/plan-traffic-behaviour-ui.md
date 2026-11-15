@@ -88,3 +88,49 @@ Giới hạn còn lại:
 - Thao tác kéo slider bằng chuột và các nút chưa được bấm thật; bài kiểm tra ghi giá trị qua `SerializedObject`, cùng đường với slider.
 
 Cách dùng: menu `Hanoi/Flyover Test/Traffic/Open City + Flyover + Traffic`, rồi `Hanoi/Flyover Test/Traffic/Behaviour`, rồi bấm Play.
+
+### TB2 — code xong (2026-11-03), CHƯA chạy thử
+Đã làm:
+- `TrafficSystem`: `Lead()` không còn static, nhớ ràng buộc chặt nhất của xe (xe phía trước / khúc cua, làn chậm / vạch dừng ngã tư) cùng khoảng cách và vận tốc; công thức IDM không đổi nên số liệu `RunSeeds` phải trùng như cũ. Thêm `VehicleInfo`, `GetInfo(int, out VehicleInfo)`, `PickVehicle(Ray, radius)`, `generation`.
+- Cửa sổ Behaviour (khi Play): khối "Xem trạng thái từng xe" — nút Chọn xe (bấm vào xe trong Scene view, Esc huỷ), Bỏ chọn, tuỳ chọn camera Scene bám theo; hiện loại xe, trạng thái (chạy tự do / bám xe / chờ ngã tư / chen / đang qua ngã tư), tốc độ so với tốc độ muốn, vật cản phía trước + khoảng cách, làn / lệch ngang / cầu vượt, thời gian chờ.
+- Scene view: vòng vàng + cột + nhãn km/h quanh xe chọn; đường nối tới vật cản (đỏ = xe, cam = vạch dừng, xanh = cua/làn chậm).
+
+Khác plan: chưa chọn xe bằng click trong Game view (chỉ Scene view); xe chỉ được tô bằng gizmo, không đổi material.
+Chưa kiểm: Editor đang mở nên không chạy batch được, UnityMCP chưa kết nối — chưa biên dịch, chưa chạy `RunSeeds` đối chiếu, chưa bấm thử trong Play.
+
+### TB2 — đã chạy thử qua MCP (2026-11-03)
+Compile sạch; trong Play `GetInfo` / `PickVehicle` / `Pick` hoạt động, người dùng đã click chọn xe được. Camera Scene bám xe nay lướt theo (lerp ~0,25 s) thay vì dính cứng vì nhịp Editor lệch nhịp xe. Chưa chạy `RunSeeds` đối chiếu (Editor đang mở).
+
+### TB3a — đèn giao thông (model + LOD + component), 2026-11-04, chờ review
+Model: "City Traffic Light" (ghhhpoka, CC-BY 4.0; credit trong Export/Signals/CREDIT.txt và Assets/Hanoi/Signals/CREDIT.txt) — 1 cột 5,8 m, đầu 3 đèn cho xe + đầu 2 đèn cho người đi bộ.
+- `Blender/scripts/build_signal.py` (`blender -b --python ... -- --build`): scale 0,25, đặt gốc ở chân cột, đầu xe hướng +Z Unity; **model gốc xanh ở trên, đã hoán vị đĩa đèn để ĐỎ Ở TRÊN theo chuẩn VN**; gộp mỗi LOD thành 1 mesh 7 slot (SIG_Body, Grey, VR, VY, VG, PR, PG, theo đúng thứ tự — FBX xếp slot theo lần dùng đầu); LOD0/1/2 = 6094 / 2210 / 816 tris (gốc 12.1k). → `Export/Signals/FBX/SM_TrafficLight.fbx`, `signals.json`; file `Blender/HanoiSignal.blend`; preview `Blender/previews/signal_s1_*.png`.
+- `Runtime/TrafficSignal.cs`: bật đèn bằng cách đổi material của slot (bật = emissive, tắt = tối), chung cho cả 3 LOD; `SetState(Light, walk)` cho bộ điều khiển ngã tư sau này, hoặc `auto` chạy chu kỳ xanh 20 s – vàng 3 s – đỏ 23 s (đi bộ sau 2 s đỏ), có `offset`. Kiểm: chuỗi G→Y→R→RW→G đúng.
+- `Editor/HanoiSignals.cs`: menu `Hanoi/Signals/Import Signal` (material URP/Lit, prefab `Assets/Hanoi/Signals/Prefabs/SM_TrafficLight.prefab` + LODGroup 0.08/0.025/0.008/0.004), `Gallery Shots` (scene tạm cộng thêm, xa thành phố) → `Unity_logs/shots/sig_s2_*.png`.
+Chưa làm: đặt cột ở ngã tư (cần chọn ngã tư nào, hướng, vị trí vỉa hè), xe dừng đèn đỏ + tỷ lệ vượt đèn đỏ, bộ điều khiển pha cho cả ngã tư.
+
+### TB3b — đèn ngoài đường + xe dừng đèn đỏ, 2026-11-04, chờ review
+OSM chỉ cho biết chỗ nào có đèn (`highway=traffic_signals`, `crossing=traffic_signals`), không có cột, pha hay chu kỳ; phần còn lại theo quy tắc chung trong `Map/pipeline/signals.py`:
+- Điểm đèn cách nhau < 45 m = 1 ngã tư; các nút giao trong 30 m quanh tâm là ngã tư đó (ngã tư đường đôi gồm nhiều nút OSM). Điểm đèn không có ngã tư gần: gắn flag `signal_no_junction`, không dựng.
+- Mỗi nhánh đi vào có 1 cột và 1 vạch dừng; vạch dừng cách điểm băng đường OSM 3 m nếu điểm đó nằm trên làn, không thì ở cuối làn. Làn bên trong ngã tư không có đèn.
+- Chia 2 pha theo hướng: các nhánh cùng trục với nhánh rộng nhất = pha 1, còn lại = pha 2.
+- Cột đặt trên vỉa hè bên phải xe, tránh cây, xe đỗ, biển, gầm cầu vượt; không có chỗ thì flag `signal_no_pole` (xe vẫn dừng, không có cột).
+- Kết quả Chùa Bộc: 6 điểm đèn trong map → 1 ngã tư, 4 nhánh (Chùa Bộc, Phạm Ngọc Thạch: vạch từ OSM; Tôn Thất Tùng, Đông Tác: cuối làn), 4 cột. Hình `Map/out_flyover/report_signals_0.png`, `signals.geojson`.
+- Thử trên Thanh Xuân để chắc pipeline không vỡ: 12 ngã tư, 34 nhánh, 30 cột, 5 + 4 flag. Chưa dựng trong Unity và chưa ai xem hình.
+
+Unity: `TrafficSystem` giữ đồng hồ đèn (`LightOf`), xe tuân theo đồng hồ này, các cột chỉ hiển thị. Đèn vàng / đỏ: xe đủ xa thì dừng trước vạch, quá gần thì đi tiếp; xe đang chờ đèn đỏ trả lại phần ngã tư đã giữ chỗ; "chen ngã tư" không bao giờ vượt đèn đỏ, và ở ngã tư có đèn thời gian chờ trước khi chen được cộng thêm một chu kỳ. Cửa sổ Behaviour có thêm khối "Đèn giao thông" (bật/tắt, xanh, vàng, đỏ cả hai pha, tỷ lệ vượt đèn đỏ), lưu trong preset; xem xe từng chiếc có trạng thái "Dừng đèn đỏ". Menu `Hanoi/Flyover Test/Traffic/Update Lanes + Signals` nạp lại làn + cột vào scene đang mở, giữ nguyên pool và giá trị hành vi.
+
+Sửa thêm: `traffic.py` duyệt nút theo thứ tự cố định (trước đó mã nhánh đổi giữa các lần chạy, `city.json` không tái lập được). Vì vậy và vì có đèn, số liệu `RunSeeds` không còn so được với trước.
+
+Kết quả đo (40 xe, 12 seed, mỗi seed 120 s, chạy trong Play qua MCP):
+
+| | Khung hình chạm | Seed có chạm | Qua vạch lúc đỏ | Tốc độ TB | Kẹt |
+|---|---|---|---|---|---|
+| Đèn bật | 14 | 2/12 | 4 | 23,0 km/h | 0 |
+| Đèn tắt | 0 | 0/12 | 0 | 25,7 km/h | 0 |
+| Vượt đỏ 30 % | 14 | 2/12 | 75 | 23,9 km/h | 0 |
+
+- 4 lần qua vạch lúc đỏ khi đèn bật đều ở giây đầu (t < 1 s): xe được đặt sẵn sát vạch lúc khởi tạo. Sau đó không xe nào vượt.
+- Xe dừng cách vạch 1,00–1,15 m (đúng khoảng cách khi dừng của profile).
+- **Chưa đạt 0 va chạm khi bật đèn.** Seed 3: 2 xe máy sượt nhau ở ~0,55 m khi một xe đang chờ trong lòng ngã tư. Seed 5: 2 xe chạm ở chỗ nhập làn cách xa ngã tư có đèn (link 205/203); xe không kịp dừng ở đó cũng xảy ra khi tắt đèn, nhưng lúc tắt đèn không chạm. Chưa sửa.
+
+Giới hạn: chưa có đèn riêng cho rẽ trái nên xe rẽ trái chờ dòng đối diện hết; pha do hình học suy ra, không phải pha thật của ngã tư; preset chưa có giá trị đèn riêng (dùng mặc định); `RunPresets` / `RunSeeds` chưa chạy lại; chưa bấm thử slider đèn bằng chuột.
