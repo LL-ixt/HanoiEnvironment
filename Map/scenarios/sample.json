@@ -1,0 +1,44 @@
+{
+  "name": "sample",
+  "comment": "Bản đồ mẫu. Ví dụ file scenario: tuỳ chỉnh thêm cho một khu khi chạy pipeline (Map/scenarios/<tên khu>.json được dùng tự động). drive_service: id các đường service cho xe chạy; road_width: bề rộng ép theo id đường (m); portals: id node là cổng ra vào; no_lots_in: vùng không chia lô nhà ống; fan_out_turns: rẽ toả ra mọi làn; poly_buildings: nhà lớn theo đúng hình OSM; view: khung ảnh report_traffic_gate.png; node_names: tên hiển thị của node.",
+  "drive_service": [
+    "856290137",
+    "856290140",
+    "37731470",
+    "596802417",
+    "1267842584",
+    "708550657",
+    "1267842579",
+    "1267842576",
+    "36730573",
+    "617320298",
+    "617320297",
+    "1001812378",
+    "1312196160"
+  ],
+  "road_width": {
+    "856290137": 5.0,
+    "856290140": 5.0,
+    "37731470": 7.0,
+    "596802417": 7.0
+  },
+  "portals": [
+    "426927875",
+    "5684329915"
+  ],
+  "no_lots_in": [
+    "r16092230"
+  ],
+  "fan_out_turns": true,
+  "poly_buildings": true,
+  "view": [
+    -225,
+    -235,
+    55,
+    -105
+  ],
+  "node_names": {
+    "426927875": "Cổng phía tây",
+    "5684329915": "Cổng phía đông"
+  }
+}

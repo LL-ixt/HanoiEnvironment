@@ -138,7 +138,7 @@ public static class TrafficBuilder
     }
 
     /// The poles of city.json "signals" under the system (replaces the old ones): they show the junction clock, see TrafficSystem.
-    static int PlacePoles(TrafficSystem sys)
+    internal static int PlacePoles(TrafficSystem sys)
     {
         var c = JsonUtility.FromJson<CityJ>(File.ReadAllText(CityTarget.CityJson));
         var old = sys.transform.Find("Signals");
