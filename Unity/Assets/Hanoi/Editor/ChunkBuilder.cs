@@ -13,7 +13,7 @@ using UnityEngine.SceneManagement;
 ///    baked to world space. UV2 = (house world position, 2) so the shader derives the same paint /
 ///    dirt seed as for the separate house (HanoiSeeds in HanoiCommon.hlsl).
 ///  - The chunk's ground meshes (road, sidewalk, green, water) are merged as extra submeshes.
-/// Run after CityPlacer (which rebuilds the main scene). Menu "Hanoi/City/Build HLOD" or batch:
+/// Run after CityPlacer (which rebuilds the main scene). Menu "Hanoi/Dev/Map chính/Build HLOD" or batch:
 /// -executeMethod ChunkBuilder.RunBatch
 /// </summary>
 public static class ChunkBuilder
@@ -136,7 +136,7 @@ public static class ChunkBuilder
         return -1;
     }
 
-    [MenuItem("Hanoi/City/Build HLOD")]
+    [MenuItem("Hanoi/Dev/Map chính/Build HLOD")]
     public static void Run()
     {
         var t0 = System.DateTime.Now;
@@ -260,7 +260,7 @@ public static class ChunkBuilder
 
     /// Whole-map pictures of the main scene alone (HLOD of every chunk, i.e. what the far view will be):
     /// a top-down orthographic map and a few oblique views. Batch: -executeMethod ChunkBuilder.MapShots
-    [MenuItem("Hanoi/City/Capture Map Overview")]
+    [MenuItem("Hanoi/Dev/Map chính/Capture Map Overview")]
     public static void MapShots()
     {
         EditorSettings.asyncShaderCompilation = false;

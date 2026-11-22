@@ -5,7 +5,7 @@ using UnityEngine;
 
 /// <summary>
 /// Plan GATE R3: the panels "Người" and "Sinh test" of the route editor: the list of people (only the rows on screen are drawn,
-/// so thousands stay fast), one person's legs, main route and alternatives, the random test generator and the pool check.
+/// so thousands stay fast), one person's legs and routes, the random test generator and the pool check.
 /// </summary>
 public partial class TrafficPlannerWindow
 {
@@ -155,11 +155,11 @@ public partial class TrafficPlannerWindow
 
     void RerouteGUI()
     {
-        rerouteFold = EditorGUILayout.Foldout(rerouteFold, "Đổi tuyến khi kẹt", true);
+        rerouteFold = EditorGUILayout.Foldout(rerouteFold, "Tìm đường vòng khi tắc", true);
         if (!rerouteFold) return;
         EditorGUI.BeginChangeCheck();
-        bool on = EditorGUILayout.ToggleLeft("Cho phép đổi sang tuyến thay thế giữa đường", Roster.rerouteOn);
-        float sec = EditorGUILayout.FloatField(new GUIContent("Nhanh hơn ít nhất (giây)", "Tính trên thời gian còn lại. Mỗi người lệch tới 30% quanh ngưỡng này để cả đoàn không đổi cùng lúc."), Roster.rerouteMinSec);
+        bool on = EditorGUILayout.ToggleLeft(new GUIContent("Cho phép bỏ tuyến, tìm đường vòng khi tắc", "Gần mỗi ngã tư, nếu phía trước tắc, người đó bỏ phần còn lại của tuyến và đi đường nhanh hơn tới cùng điểm cuối. Người liều đổi sớm, người lì ít đổi."), Roster.rerouteOn);
+        float sec = EditorGUILayout.FloatField(new GUIContent("Nhanh hơn ít nhất (giây)", "Tính trên thời gian còn lại. Ngưỡng của từng người nhân với độ lì (người liều x0.6, người lì tới x1.8) và lệch thêm tới 30%, để cả đoàn không đổi cùng lúc."), Roster.rerouteMinSec);
         float pct = EditorGUILayout.FloatField(new GUIContent("Và nhanh hơn ít nhất (%)", "Phải đạt cả ngưỡng giây lẫn ngưỡng phần trăm."), Roster.rerouteMinPct);
         float wait = EditorGUILayout.FloatField("Nghỉ giữa hai lần đổi (giây)", Roster.rerouteCooldown);
         int max = EditorGUILayout.IntField("Đổi tối đa mỗi chặng", Roster.rerouteMaxPerLeg);
@@ -308,6 +308,17 @@ public partial class TrafficPlannerWindow
         float lat = p.car ? 0f : EditorGUILayout.Slider(new GUIContent("Vị trí trong làn", "-1 sát trái, 0 giữa, 1 sát phải."), p.lat, -1f, 1f);
         if (EditorGUI.EndChangeCheck()) EditRoster("Sửa người", () => { p.roll = roll; p.lat = lat; });
 
+        var traits = new List<string>();
+        if (Roster.ProfileOf(p) != null) traits.Add("thông số lái riêng");
+        if (p.boldSet) traits.Add($"độ liều {p.bold:F2}");
+        if (p.noReroute) traits.Add("không đi đường vòng");
+        if (traits.Count > 0)
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                EditorGUILayout.LabelField("Hành vi riêng: " + string.Join(", ", traits) + " (sửa trên thẻ xe trong Scene lúc Play)", EditorStyles.wordWrappedMiniLabel);
+                if (GUILayout.Button("Bỏ", EditorStyles.miniButton, GUILayout.Width(36f)))
+                    EditRoster("Bỏ hành vi riêng", () => { p.profile = 0; p.boldSet = false; p.noReroute = false; });
+            }
         EditorGUILayout.Space(4);
         EditorGUILayout.LabelField("Lịch trình", EditorStyles.boldLabel);
         if (Application.isPlaying && sys.SwitchesOf(p) >= 0) EditorGUILayout.LabelField($"Đã đổi tuyến {sys.SwitchesOf(p)} lần trong lần chạy này", EditorStyles.miniLabel);
@@ -333,36 +344,31 @@ public partial class TrafficPlannerWindow
                 using (new EditorGUI.DisabledScope(p.legs.Count < 2))
                     if (GUILayout.Button("×", GUILayout.Width(22f))) { EditRoster("Xoá chặng", () => p.legs.RemoveAt(k)); GUIUtility.ExitGUI(); }
             }
-            for (int a = 0; a < leg.routes.Count; a++)
+            if (leg.routes.Count > 0)
             {
-                int slot = a;
                 using (new EditorGUILayout.HorizontalScope())
                 {
-                    GUILayout.Label(a == 0 ? "Chính" : $"Thay {a}", GUILayout.Width(44f));
-                    int cur = routeIndex.TryGetValue(leg.routes[a], out int ri) ? ri : -1;
+                    GUILayout.Label("Tuyến", GUILayout.Width(44f));
+                    int cur = routeIndex.TryGetValue(leg.routes[0], out int ri) ? ri : -1;
                     EditorGUI.BeginChangeCheck();
                     int pick = EditorGUILayout.Popup(cur, routeLabels);
-                    if (EditorGUI.EndChangeCheck() && pick >= 0) EditRoster("Đổi tuyến", () => leg.routes[slot] = Roster.routes[pick].id);
-                    if (GUILayout.Button(new GUIContent("Xem", "Hiện tuyến này trên bản đồ"), GUILayout.Width(40f))) SelectRoute(leg.routes[a]);
-                    using (new EditorGUI.DisabledScope(leg.routes.Count < 2))
-                        if (GUILayout.Button("×", GUILayout.Width(22f))) { EditRoster("Bỏ tuyến", () => leg.routes.RemoveAt(slot)); GUIUtility.ExitGUI(); }
+                    if (EditorGUI.EndChangeCheck() && pick >= 0) EditRoster("Đổi tuyến", () => leg.routes[0] = Roster.routes[pick].id);
+                    if (GUILayout.Button(new GUIContent("Xem", "Hiện tuyến này trên bản đồ"), GUILayout.Width(40f))) SelectRoute(leg.routes[0]);
                 }
-                var r = RouteById(leg.routes[a]);
+                var r = RouteById(leg.routes[0]);
                 if (r == null) EditorGUILayout.HelpBox("Tuyến này không còn trong thư viện.", MessageType.Error);
                 else
                 {
-                    EditorGUILayout.LabelField(r.name, EditorStyles.wordWrappedMiniLabel);   // the popup cuts long names, and alternatives differ at the end
+                    EditorGUILayout.LabelField(r.name, EditorStyles.wordWrappedMiniLabel);   // the popup cuts long names
                     if (r.lanes == null) EditorGUILayout.HelpBox($"Tuyến \"{r.name}\" chưa nối được.", MessageType.Error);
                     else if (p.car && !TrafficRosterTools.CarFits(r, sys.net)) EditorGUILayout.HelpBox("Tuyến này có làn quá hẹp cho ô tô.", MessageType.Error);
-                    var main = RouteById(leg.routes[0]);
-                    if (a > 0 && main != null && !TrafficRosterTools.SameEnds(main, r)) EditorGUILayout.HelpBox("Tuyến thay thế phải cùng điểm đầu và điểm cuối với tuyến chính.", MessageType.Error);
-                    else if (a > 0 && main != null && main.lanes != null && r.lanes != null && main.lanes.Length > 0 && r.lanes.Length > 0) SplitInfo(main, r);
                 }
-            }
-            if (GUILayout.Button("+ Thêm tuyến thay thế", EditorStyles.miniButton))
-            {
-                EditRoster("Thêm tuyến thay thế", () => { if (Roster.routes.Count > 0) leg.routes.Add(leg.routes.Count > 0 ? leg.routes[0] : Roster.routes[0].id); });
-                GUIUtility.ExitGUI();
+                if (leg.routes.Count > 1)
+                    using (new EditorGUILayout.HorizontalScope())
+                    {
+                        EditorGUILayout.LabelField($"{leg.routes.Count - 1} tuyến thay thế cũ không còn dùng (xe tự tìm đường vòng khi tắc).", EditorStyles.miniLabel);
+                        if (GUILayout.Button("Xoá", EditorStyles.miniButton, GUILayout.Width(40f))) { EditRoster("Xoá tuyến thay thế cũ", () => leg.routes.RemoveRange(1, leg.routes.Count - 1)); GUIUtility.ExitGUI(); }
+                    }
             }
             if (k < p.legs.Count - 1)
             {
@@ -375,15 +381,6 @@ public partial class TrafficPlannerWindow
                     EditorGUILayout.HelpBox("Chặng sau không bắt đầu ở nơi chặng này kết thúc: xe sẽ hiện ra ở chỗ khác.", MessageType.Warning);
             }
         }
-    }
-
-    static void SplitInfo(RosterRoute main, RosterRoute alt)
-    {
-        int n = TrafficRouter.Splits(main.lanes, alt.lanes).Count;
-        bool atStart = main.lanes[0] != alt.lanes[0];
-        if (n > 0) EditorGUILayout.LabelField($"Đổi được ở {n} chỗ giữa đường{(atStart ? ", và lúc xuất phát" : "")}.", EditorStyles.miniLabel);
-        else if (atStart) EditorGUILayout.LabelField("Chỉ chọn được lúc xuất phát.", EditorStyles.miniLabel);
-        else EditorGUILayout.HelpBox("Xe chưa đổi sang được tuyến này: hai tuyến không dùng chung một làn ngay trước chỗ tách, mà xe chưa biết chuyển làn.", MessageType.Warning);
     }
 
     // ------------------------------------------------------------------ pool
@@ -421,7 +418,6 @@ public partial class TrafficPlannerWindow
             gen.flatShare = EditorGUILayout.Slider("Phần rải đều", gen.flatShare, 0f, 1f);
         }
         gen.carShare = EditorGUILayout.Slider("Tỷ lệ ô tô", gen.carShare, 0f, 1f);
-        gen.addAlternatives = EditorGUILayout.ToggleLeft("Thêm các tuyến cùng đầu cuối làm tuyến thay thế", gen.addAlternatives);
         for (int k = 0; k < gen.legs.Count && k < genScroll.Length; k++) GenLegGUI(k);
         using (new EditorGUILayout.HorizontalScope())
         {

@@ -19,12 +19,12 @@ MonoBehaviour:
     factorMax: 1
     accel: 2
     brake: 3
-    headway: 0.6
-    minGap: 0.6
+    headway: 0.5
+    minGap: 0.3
     sideGap: 1
     patience: 3
     straightBias: 4
-    lateralSpeed: 1
+    lateralSpeed: 1.5
   car:
     maxKmh: 40
     limitFactor: 1

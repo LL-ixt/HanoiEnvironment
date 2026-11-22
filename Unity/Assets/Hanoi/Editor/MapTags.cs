@@ -15,7 +15,7 @@ using UnityEngine.SceneManagement;
 /// TagScene tags by the structure of the scene (the root an object hangs under) and is called at the end of
 /// CityPlacer.Run (chunk scenes + main scene), ChunkBuilder.Run (HLOD), FlyoverBuilder.Build and TrafficBuilder, so every
 /// area of the City Generator comes out tagged. Only objects still "Untagged" are touched: a tag set by hand stays.
-/// Menus Hanoi/Tags/... tag scenes that already exist; batch: -executeMethod MapTags.RunBatch -area &lt;slug&gt; | -main | -flyovertest.
+/// Menus Hanoi/Dev/Tags/... tag scenes that already exist; batch: -executeMethod MapTags.RunBatch -area &lt;slug&gt; | -main | -flyovertest.
 /// </summary>
 public static class MapTags
 {
@@ -131,7 +131,7 @@ public static class MapTags
         return counts;
     }
 
-    [MenuItem("Hanoi/Tags/Tag all areas (Assets/Hanoi/Areas)")]
+    [MenuItem("Hanoi/Dev/Tags/Tag all areas (Assets/Hanoi/Areas)")]
     public static void TagAreas()
     {
         string root = Path.Combine(HanoiSetup.ProjectDir, "Assets/Hanoi/Areas");
@@ -139,13 +139,13 @@ public static class MapTags
         foreach (var d in Directory.GetDirectories(root)) TagTarget(CityTarget.Area(Path.GetFileName(d)));
     }
 
-    [MenuItem("Hanoi/Tags/Tag main map")]
+    [MenuItem("Hanoi/Dev/Tags/Tag main map")]
     public static void TagMain() => TagTarget(CityTarget.Main);
 
-    [MenuItem("Hanoi/Tags/Tag Flyover Test area")]
+    [MenuItem("Hanoi/Dev/Tags/Tag Flyover Test area")]
     public static void TagFlyoverTest() => TagTarget(CityTarget.FlyoverTest);
 
-    [MenuItem("Hanoi/Tags/Declare tags only")]
+    [MenuItem("Hanoi/Dev/Tags/Declare tags only")]
     public static void DeclareTags() => EnsureTags();
 
     public static void RunBatch()

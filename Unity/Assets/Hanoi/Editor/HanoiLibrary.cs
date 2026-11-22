@@ -8,7 +8,7 @@ using UnityEngine;
 /// <summary>
 /// M1: import the Blender variant library (Export/Library/library.json + FBX) as prefabs with
 /// LODGroups, and build a gallery scene to review it.
-/// Menu "Hanoi/Library/..." or batch: -executeMethod HanoiLibrary.RunBatch
+/// Menu "Hanoi/Dev/Library/..." (import: Hanoi/Dev/Import/Library) or batch: -executeMethod HanoiLibrary.RunBatch
 /// </summary>
 public static class HanoiLibrary
 {
@@ -36,7 +36,7 @@ public static class HanoiLibrary
     static Manifest LoadManifest() =>
         JsonUtility.FromJson<Manifest>(File.ReadAllText(Path.Combine(ExportLibDir, "library.json")));
 
-    [MenuItem("Hanoi/Library/Import Library")]
+    [MenuItem("Hanoi/Dev/Import/Library (nhà)")]
     public static void ImportLibrary()
     {
         var manifest = LoadManifest();
@@ -97,7 +97,7 @@ public static class HanoiLibrary
     public static GameObject LoadPrefab(string id) => AssetDatabase.LoadAssetAtPath<GameObject>($"{PrefabDir}/{id}.prefab");
 
     // ------------------------------------------------------------------ gallery
-    [MenuItem("Hanoi/Library/Build Gallery Scene")]
+    [MenuItem("Hanoi/Dev/Library/Build Gallery Scene")]
     public static void BuildGallery()
     {
         var manifest = LoadManifest();
@@ -140,86 +140,9 @@ public static class HanoiLibrary
         Debug.Log($"[Hanoi] gallery: {tubes.Length} tube houses, {towers.Length} towers -> {GalleryScene}");
     }
 
-    // ------------------------------------------------------------------ B4: tube street test
-    const string TubeStreetScene = LibRoot + "/TubeStreetTest.unity";
-
-    /// Two facing rows of terraces along a street (X axis), cut into blocks by side streets so the
-    /// block ends are corners. Lots get random depths; TubeHousePicker chooses variant + depth scale
-    /// and opens side windows on corners and where a house is taller than its neighbour.
-    [MenuItem("Hanoi/Library/Build Tube Street Test")]
-    public static void BuildTubeStreet()
-    {
-        var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
-        HanoiLighting.Apply();
-        var cam = Camera.main;
-        cam.farClipPlane = 4000f; cam.nearClipPlane = 0.1f; cam.fieldOfView = 60f;
-
-        var library = AssetDatabase.FindAssets("t:Prefab", new[] { PrefabDir })
-            .Select(g => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(g)))
-            .Select(go => go.GetComponent<BuildingVariant>())
-            .Where(v => v != null && v.type == "tube").ToList();
-
-        const float lotW = 4f, road = 4f, walk = 2.5f, sideStreet = 8f;
-        int[] blocks = { 9, 12, 7 };                 // houses per block, west to east
-        float rowLen = blocks.Sum() * lotW + (blocks.Length - 1) * sideStreet;
-        var asphalt = HanoiSetup.LitMaterial("M_Asphalt", new Color(0.18f, 0.18f, 0.19f), 0.2f);
-        var paving = HanoiSetup.LitMaterial("M_Sidewalk", new Color(0.50f, 0.48f, 0.45f), 0.15f);
-        HanoiSetup.Box("Ground", new Vector3(0, -0.05f, 0), new Vector3(2000, 0.1f, 2000), asphalt);
-
-        var root = new GameObject("TubeStreet").transform;
-        var rng = new System.Random(4);
-        int placed = 0, exposedCount = 0;
-        for (int row = 0; row < 2; row++)
-        {
-            // south row faces +Z (north), north row faces -Z; viewer's right = house local -X
-            float zEdge = (road + walk) * (row == 0 ? -1 : 1);
-            var rot = Quaternion.Euler(0, row == 0 ? 0f : 180f, 0);
-            Vector3 right = rot * Vector3.left;
-            float x0 = -rowLen / 2f;
-            float cursor = 0f;                       // distance along `right` from the row start
-            Vector3 start = new Vector3(row == 0 ? -x0 : x0, 0.15f, zEdge);   // viewer's left end
-            for (int b = 0; b < blocks.Length; b++)
-            {
-                var lots = Enumerable.Range(0, blocks[b])
-                    .Select(_ => new TubeHousePicker.Lot { depth = 8f + (float)rng.NextDouble() * 10f }).ToList();
-                var picks = TubeHousePicker.PickRow(library, lots, true, true, 100 * row + b);
-                for (int i = 0; i < picks.Length; i++)
-                {
-                    var c = picks[i];
-                    if (c.variant == null) continue;
-                    var go = (GameObject)PrefabUtility.InstantiatePrefab(c.variant.gameObject, root);
-                    go.name = $"{c.variant.variantId}_r{row}b{b}_{i:00}";
-                    Vector3 pos = start + right * (cursor + (i + 0.5f) * lotW);
-                    go.transform.SetPositionAndRotation(pos, rot);
-                    go.transform.localScale = new Vector3(1f, 1f, c.depthScale);
-                    placed++;
-                    if (c.exposedLeft || c.exposedRight) exposedCount++;
-                }
-                cursor += blocks[b] * lotW + sideStreet;
-            }
-            // sidewalk strip along the row
-            HanoiSetup.Box($"Sidewalk_{row}", new Vector3(0, 0.07f, zEdge - (row == 0 ? -walk / 2 : walk / 2)),
-                new Vector3(rowLen + 20, 0.15f, walk), paving);
-        }
-        EditorSceneManager.SaveScene(scene, TubeStreetScene);
-
-        EditorSettings.asyncShaderCompilation = false;
-        float cx = blocks[0] * lotW + sideStreet / 2f - rowLen / 2f;   // north row: first side street (x)
-        HanoiSetup.Shot(cam, "b4_1_street", new Vector3(-rowLen / 2f + 6f, 1.7f, 1.5f), new Vector3(0f, 6f, -4f));
-        HanoiSetup.Shot(cam, "b4_2_corner", new Vector3(cx + 9f, 1.8f, 1.0f), new Vector3(cx - 3f, 8f, 13f));
-        HanoiSetup.Shot(cam, "b4_2b_corner_other", new Vector3(cx - 9f, 1.8f, 1.0f), new Vector3(cx + 3f, 8f, 13f));
-        HanoiSetup.Shot(cam, "b4_3_drone", new Vector3(-rowLen / 2f - 15f, 32f, -4f), new Vector3(-10f, 2f, 0f));
-        HanoiSetup.Shot(cam, "b4_4_shop_close", new Vector3(-rowLen / 2f + 20f, 1.6f, 0.5f), new Vector3(-rowLen / 2f + 24f, 2.0f, -7f));
-        HanoiSetup.Shot(cam, "b4_5_far_lod", new Vector3(-250f, 180f, 260f), new Vector3(0f, 0f, 0f));
-        Debug.Log($"[Hanoi] tube street: {placed} houses ({exposedCount} with exposed side walls) -> {TubeStreetScene}");
-    }
-
     public static void RunBatch()
     {
         ImportLibrary();
         BuildGallery();
-        BuildTubeStreet();
     }
-
-    public static void RunTubeStreet() => BuildTubeStreet();
 }

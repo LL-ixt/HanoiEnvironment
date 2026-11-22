@@ -14,8 +14,20 @@ struct HanoiDepthAttributes
     float4 positionOS : POSITION;
     float3 normalOS   : NORMAL;
     float2 texcoord   : TEXCOORD0;
+#if defined(HANOI_VEHICLE) && defined(_VAT)
+    float2 vatId      : TEXCOORD1;   // rider: vertex id of the VAT
+#endif
     UNITY_VERTEX_INPUT_INSTANCE_ID
 };
+
+// rider following the handlebar (HanoiCommon.hlsl): moves the vertex before every depth / shadow transform
+void HanoiDepthVat(inout HanoiDepthAttributes input)
+{
+#if defined(HANOI_VEHICLE) && defined(_VAT)
+    float3 t = float3(1, 0, 0);
+    HanoiVat(input.vatId, input.positionOS.xyz, input.normalOS, t);
+#endif
+}
 
 struct HanoiDepthVaryings
 {
@@ -37,6 +49,7 @@ HanoiDepthVaryings HanoiShadowVertex(HanoiDepthAttributes input)
     HanoiDepthVaryings output = (HanoiDepthVaryings)0;
     UNITY_SETUP_INSTANCE_ID(input);
     UNITY_TRANSFER_INSTANCE_ID(input, output);
+    HanoiDepthVat(input);
 
     float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
     float3 normalWS = TransformObjectToWorldNormal(input.normalOS);
@@ -69,6 +82,7 @@ HanoiDepthVaryings HanoiDepthVertex(HanoiDepthAttributes input)
     UNITY_SETUP_INSTANCE_ID(input);
     UNITY_TRANSFER_INSTANCE_ID(input, output);
     UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
+    HanoiDepthVat(input);
     output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
     output.normalWS = TransformObjectToWorldNormal(input.normalOS);
     output.uv = input.texcoord;

@@ -20,7 +20,7 @@ using UnityEngine.SceneManagement;
 ///  - Manual edits survive re-runs: locked PlacedBuildings and hand-added objects are kept, lots
 ///    whose building was deleted by hand are tombstoned (CityPlacement.asset).
 /// Map metres: x = east, y = north  ->  Unity x = east, z = north.
-/// Menu "Hanoi/City/..." or batch: -executeMethod CityPlacer.RunBatch
+/// Menu "Hanoi/Dev/Map chính/..." or batch: -executeMethod CityPlacer.RunBatch
 /// </summary>
 public static class CityPlacer
 {
@@ -270,7 +270,7 @@ public static class CityPlacer
     }
 
     // ------------------------------------------------------------------ run
-    [MenuItem("Hanoi/City/Place City (all chunks)")]
+    [MenuItem("Hanoi/Dev/Map chính/Place City (all chunks)")]
     public static void Run()
     {
         var t0 = DateTime.Now;
@@ -462,7 +462,7 @@ public static class CityPlacer
             UnityEngine.Object.DestroyImmediate(ch.gameObject);
         if (m == null || m.Length == 0) return 0;
         var prefabs = Enumerable.Range(0, HanoiMotos.Paints.Length).Select(HanoiMotos.LoadParked).ToArray();
-        if (prefabs.Any(p => p == null)) { Debug.LogWarning("[City] moto prefabs missing: run Hanoi/Motos/Import Motos"); return 0; }
+        if (prefabs.Any(p => p == null)) { Debug.LogWarning("[City] moto prefabs missing: run Hanoi/Dev/Import/Motos"); return 0; }
         var rng = new System.Random(seed);
         int n = 0;
         for (int i = 0; i + 2 < m.Length; i += 3)
@@ -532,7 +532,7 @@ public static class CityPlacer
     }
 
     // ------------------------------------------------------------------ viewing
-    [MenuItem("Hanoi/City/Open Main + All Chunks")]
+    [MenuItem("Hanoi/Dev/Map chính/Open Main + All Chunks")]
     public static void OpenAll()
     {
         EditorSceneManager.OpenScene(MainScene, OpenSceneMode.Single);

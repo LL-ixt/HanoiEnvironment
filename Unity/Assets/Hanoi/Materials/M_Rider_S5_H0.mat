@@ -11,7 +11,8 @@ Material:
   m_Shader: {fileID: 4800000, guid: de93df139c487fb47a547aabb931808b, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - _VAT
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -35,12 +36,24 @@ Material:
         m_Texture: {fileID: 2800000, guid: 99fc494ec4e9b9943818143e8a6f1d24, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _VatPos:
+        m_Texture: {fileID: 2800000, guid: 8894c328ea4330b428ca849754fb8c6e, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _VatRot:
+        m_Texture: {fileID: 2800000, guid: 8d6c40d5b16d2284c9573f999a456572, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _BumpScale: 1
     - _Cutoff: 0
     - _EmissionGain: 1
     - _PaintMaskMode: 2
+    - _Vat: 1
+    - _VatFrames: 15
+    - _VatLock: 35
+    - _VatSets: 3
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _PaintColor: {r: 0.42, g: 0.1, b: 0.12, a: 1}

@@ -69,7 +69,7 @@ public static class HanoiProps
         return (props, cart);
     }
 
-    [MenuItem("Hanoi/Props/Import Props")]
+    [MenuItem("Hanoi/Dev/Import/Props")]
     public static void ImportProps()
     {
         foreach (var d in new[] { ModelsDir, PrefabDir, TexDir })
@@ -117,7 +117,7 @@ public static class HanoiProps
 
     /// Street views with signs, a pole, parked bikes, trees and a cart: spots and cameras picked by
     /// Map/find_props_shot.py (camera on the street centreline at eye height, + a higher view).
-    [MenuItem("Hanoi/Props/City Props Shots")]
+    [MenuItem("Hanoi/Dev/Props/City Props Shots")]
     public static void CityShots()
     {
         EditorSettings.asyncShaderCompilation = false;

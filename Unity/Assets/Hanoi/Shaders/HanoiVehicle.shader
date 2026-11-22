@@ -6,7 +6,9 @@
 //  - Cars (_PaintMaskMode 1): the paint is wherever _DataMap.a says (baked mask, paint baked neutral grey,
 //    so its shading survives: albedo x _PaintColor / grey); _BumpMap = baked tangent-space normals.
 //  - Riders (_PaintMaskMode 2): as 1 (shirt) + a second paint _PaintColor2 where _DataMap.b says (helmet shell);
-//    B is then a mask, not emission.
+//    B is then a mask, not emission. _VAT: the arms / upper body follow the handlebar and the left foot goes down
+//    when slow (vertex animation texture of bake_rider_vat.py, steering angle + foot weight per renderer from
+//    MotoRig, see HanoiCommon.hlsl HanoiVat).
 Shader "Hanoi/Vehicle"
 {
     Properties
@@ -22,6 +24,12 @@ Shader "Hanoi/Vehicle"
         _PaintColor2 ("Paint Color 2 (data B, riders)", Color) = (0.62, 0.08, 0.09, 1)
         [Normal][NoScaleOffset] _BumpMap ("Normal Map", 2D) = "bump" {}
         _BumpScale ("Normal Scale", Range(0, 2)) = 1
+        [Toggle(_VAT)] _Vat ("Rider VAT (arms follow the handlebar)", Float) = 0
+        [NoScaleOffset] _VatPos ("VAT position deltas", 2D) = "black" {}
+        [NoScaleOffset] _VatRot ("VAT rotations", 2D) = "black" {}
+        _VatFrames ("VAT frames", Float) = 15
+        _VatLock ("VAT steering lock (deg)", Float) = 35
+        _VatSets ("VAT foot-down sets (1 = steering only)", Float) = 1
     }
 
     SubShader
@@ -66,6 +74,7 @@ Shader "Hanoi/Vehicle"
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ProbeVolumeVariants.hlsl"
 
             #pragma multi_compile_instancing
+            #pragma shader_feature_local_vertex _VAT
             #pragma instancing_options renderinglayer
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
 
@@ -111,6 +120,7 @@ Shader "Hanoi/Vehicle"
             #pragma vertex HanoiShadowVertex
             #pragma fragment HanoiShadowFragment
             #pragma multi_compile_instancing
+            #pragma shader_feature_local_vertex _VAT
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
             #pragma multi_compile _ LOD_FADE_CROSSFADE
             #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
@@ -133,6 +143,7 @@ Shader "Hanoi/Vehicle"
             #pragma fragment HanoiDepthOnlyFragment
             #pragma multi_compile _ LOD_FADE_CROSSFADE
             #pragma multi_compile_instancing
+            #pragma shader_feature_local_vertex _VAT
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
             #include "HanoiPasses.hlsl"
             ENDHLSL
@@ -152,6 +163,7 @@ Shader "Hanoi/Vehicle"
             #pragma multi_compile _ LOD_FADE_CROSSFADE
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
             #pragma multi_compile_instancing
+            #pragma shader_feature_local_vertex _VAT
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
             #include "HanoiPasses.hlsl"
             ENDHLSL

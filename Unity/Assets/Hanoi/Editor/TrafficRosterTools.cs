@@ -26,7 +26,6 @@ public static class TrafficRosterTools
         public bool peak = true;
         public float peakClock = 42420f, sigmaMin = 5f;
         [Range(0f, 1f)] public float flatShare = 0.15f, carShare = 0.06f;
-        public bool addAlternatives;                         // the other routes with the same two ends become alternatives
         public List<GenLeg> legs = new List<GenLeg> { new GenLeg() };
     }
 
@@ -150,9 +149,6 @@ public static class TrafficRosterTools
             var pick = PickFrom(rng, options);
             var leg = new RosterLeg();
             leg.routes.Add(pick.id);
-            if (g.addAlternatives)
-                foreach (var r in roster.routes)
-                    if (r != pick && r.lanes != null && SameEnds(r, pick) && (!car || CarFits(r, net))) leg.routes.Add(r.id);
             if (k < sets.Count - 1) leg.dwellMin = Mathf.Round(Mathf.Lerp(g.legs[k].dwellMin, g.legs[k].dwellMax, (float)rng.NextDouble()) * 10f) / 10f;
             legs.Add(leg);
             first = first ?? pick;

@@ -20,11 +20,11 @@ MonoBehaviour:
     accel: 1.2
     brake: 2
     headway: 1.4
-    minGap: 1.6
+    minGap: 0.8
     sideGap: 1.3
     patience: 10
     straightBias: 4
-    lateralSpeed: 0.4
+    lateralSpeed: 0.8
   car:
     maxKmh: 35
     limitFactor: 1

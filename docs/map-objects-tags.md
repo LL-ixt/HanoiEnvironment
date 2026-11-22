@@ -26,7 +26,7 @@ Chỉ object gốc (root của prefab, ví dụ cả ngôi nhà) mang tag, objec
 ## Cách tag được gắn
 - Gắn tự động ở cuối các bước build: `CityPlacer.Run` (chunk + scene chính), `ChunkBuilder.Run` (HLOD), `FlyoverBuilder.Build`, `TrafficBuilder`. Khu vực tạo bằng `Hanoi/City Generator` vì vậy tự có tag.
 - Chỉ gắn cho object đang `Untagged`: tag do người dùng tự đặt được giữ nguyên.
-- Khu vực đã tạo từ trước: menu `Hanoi/Tags/Tag all areas`, `Tag main map`, `Tag Flyover Test area`. Batch: `-executeMethod MapTags.RunBatch -area <slug>` (hoặc `-main`, `-flyovertest`).
+- Khu vực đã tạo từ trước: menu `Hanoi/Dev/Tags/Tag all areas`, `Tag main map`, `Tag Flyover Test area`. Batch: `-executeMethod MapTags.RunBatch -area <slug>` (hoặc `-main`, `-flyovertest`).
 - Code: `Unity/Assets/Hanoi/Editor/MapTags.cs`. Danh sách tag và quy tắc gắn nằm trong file này.
 
 ## Khi sinh thêm object

@@ -6,7 +6,7 @@ using System.IO;
 /// Assets/Hanoi/City). A test area (FlyoverTest: Map/out_flyover from `osm_pipeline.py --out`) gets its
 /// own folder, chunk-scene prefix and block-ground material, and leaves the Build Settings and the metro
 /// scene alone. Not persisted: test-area entries switch with CityTarget.With(...), so a plain
-/// "Hanoi/City/..." menu always means the main map.
+/// "Hanoi/Dev/Map chính/..." menu always means the main map.
 /// </summary>
 public static class CityTarget
 {

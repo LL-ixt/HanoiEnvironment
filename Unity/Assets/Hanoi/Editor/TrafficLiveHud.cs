@@ -6,6 +6,9 @@ using UnityEngine;
 /// Plan GATE G4: what a roster is doing while it plays, drawn in the Scene view (the Game camera of an area does not move):
 /// the clock with the speed-up, the flow through a node the user picks (vehicles per minute, 30 s bins) and the card of the
 /// person riding the vehicle that was clicked (timetable, delay, changes of route and lane). Only in play mode.
+/// "Chỉnh hành vi" opens a second card: the person's own behaviour (speed draw, boldness, detours, and an own TrafficProfile
+/// stored in the roster: RosterPerson.profile -> TrafficRoster.profiles), live on the running vehicle and kept for next time
+/// (the roster asset is saved when play mode ends or with the button).
 /// </summary>
 [InitializeOnLoad]
 public static class TrafficLiveHud
@@ -20,14 +23,21 @@ public static class TrafficLiveHud
     static TrafficNode node;
     static int[] nodeEntered = new int[0], nodeLeft = new int[0];
     static int veh = -1, vehGen = -1;
-    static bool pickNode, follow;
-    static Rect panelRect;
+    static bool pickNode, follow, editOpen, rosterEdited;
+    static Rect panelRect, editRect;
+    const float EW = 330f, RowH = 22f;
     static GUIStyle big, text, muted, bold;
 
     static TrafficLiveHud()
     {
         SceneView.duringSceneGui += OnScene;
         EditorApplication.update += Tick;
+        EditorApplication.playModeStateChanged += st =>
+        {
+            if (st != PlayModeStateChange.ExitingPlayMode || !rosterEdited) return;
+            rosterEdited = false;
+            if (sys != null && sys.roster != null) AssetDatabase.SaveAssetIfDirty(sys.roster);   // the edits are kept for next time
+        };
     }
 
     static bool Live => Application.isPlaying && sys != null && sys.roster != null && sys.TripCount > 0;
@@ -108,9 +118,11 @@ public static class TrafficLiveHud
 
         Handles.BeginGUI();
         Panel_(e);
+        editRect = Rect.zero;
+        if (editOpen && sys.GetTrip(Vehicle, out var trip)) EditPanel(e, sv, trip.person);
         Handles.EndGUI();
 
-        if (e.type != EventType.MouseDown || e.button != 0 || e.alt || panelRect.Contains(e.mousePosition)) return;
+        if (e.type != EventType.MouseDown || e.button != 0 || e.alt || panelRect.Contains(e.mousePosition) || editRect.Contains(e.mousePosition)) return;
         if (pickNode)
         {
             TrafficNode best = null;
@@ -186,7 +198,8 @@ public static class TrafficLiveHud
             using (new GUILayout.HorizontalScope())
             {
                 follow = GUILayout.Toggle(follow, "Camera bám theo", "Button", GUILayout.Width(120f));
-                if (GUILayout.Button("Bỏ chọn", GUILayout.Width(74f))) { veh = -1; follow = false; }
+                editOpen = GUILayout.Toggle(editOpen, "Chỉnh hành vi", "Button", GUILayout.Width(96f));
+                if (GUILayout.Button("Bỏ chọn", GUILayout.Width(62f))) { veh = -1; follow = false; }
             }
         }
         GUILayout.EndArea();
@@ -236,4 +249,114 @@ public static class TrafficLiveHud
         else if (done == 0) GUILayout.Label("Chưa đủ 30 giây đầu tiên. " + total, muted);
         else GUILayout.Label($"Từ {TrafficRosterTools.Clock(t0)} đến {TrafficRosterTools.Clock(sys.ClockStart + done * TrafficSystem.FlowBin)}. {total}", muted);
     }
+
+    // ------------------------------------------------------------------ own behaviour of the person (second card)
+    static void EditPanel(Event e, SceneView sv, RosterPerson p)
+    {
+        var roster = sys.roster;
+        var own = roster.ProfileOf(p);
+        float h = 64f + RowH * 4f + (own != null ? RowH * 10f + 34f : 22f) + 30f;
+        editRect = new Rect(Mathf.Max(W + 20f, sv.position.width - EW - 10f), 10f, EW, h);
+        EditorGUI.DrawRect(editRect, Panel);
+        GUILayout.BeginArea(new Rect(editRect.x + 10f, editRect.y + 8f, EW - 20f, h - 16f));
+        GUILayout.Label("Hành vi riêng · " + p.name, bold);
+        GUILayout.Label("Áp dụng ngay cho xe đang chạy và lưu vào lộ trình (lần sau người này vẫn vậy).", muted);
+
+        float roll = p.roll;
+        if (Slider("Độ nhanh riêng", ref roll, 0f, 1f, "F2")) Edit(p, "Sửa độ nhanh", () => p.roll = roll);
+        using (new GUILayout.HorizontalScope(GUILayout.Height(RowH)))
+        {
+            bool set = GUILayout.Toggle(p.boldSet, p.boldSet ? "Độ liều (đặt tay)" : "Độ liều (tự nhiên)", GUILayout.Width(150f));
+            if (set != p.boldSet) { float now = Mathf.Max(0f, sys.BoldnessOf(Vehicle)); Edit(p, "Sửa độ liều", () => { p.boldSet = set; p.bold = now; }); }
+            using (new EditorGUI.DisabledScope(!p.boldSet))
+            {
+                float b = p.boldSet ? p.bold : Mathf.Max(0f, sys.BoldnessOf(Vehicle));
+                float nb = SliderOnly(b, 0f, 1f);
+                GUILayout.Label(nb.ToString("F2"), muted, GUILayout.Width(36f));
+                if (p.boldSet && !Mathf.Approximately(nb, b)) Edit(p, "Sửa độ liều", () => p.bold = nb);
+            }
+        }
+        bool detour = GUILayout.Toggle(!p.noReroute, "Tìm đường vòng khi tắc", GUILayout.Height(RowH));
+        if (detour == p.noReroute) Edit(p, "Đường vòng", () => p.noReroute = !detour);
+        bool useOwn = GUILayout.Toggle(own != null, $"Thông số lái riêng (khác những {(p.car ? "ô tô" : "xe máy")} khác)", GUILayout.Height(RowH));
+        if (useOwn != (own != null)) Edit(p, "Thông số lái riêng", () => SetOwn(roster, p, useOwn));
+        own = roster.ProfileOf(p);
+        if (own != null)
+        {
+            var c = own.Clone();
+            bool ch = false;
+            ch |= Slider("Tốc độ tối đa (km/h)", ref c.maxKmh, 10f, 80f, "F0");
+            ch |= Slider("Vượt tốc độ đường (x)", ref c.limitFactor, 0.6f, 1.6f, "F2");
+            ch |= Slider("Tăng tốc (m/s²)", ref c.accel, 0.4f, 4f, "F1");
+            ch |= Slider("Phanh êm (m/s²)", ref c.brake, 1f, 6f, "F1");
+            ch |= Slider("Bám đuôi (giây)", ref c.headway, 0.2f, 2.5f, "F1");
+            ch |= Slider("Hở khi dừng (m)", ref c.minGap, 0.1f, 3f, "F1");
+            ch |= Slider("Hở hai bên (m)", ref c.sideGap, 0.5f, 2.5f, "F1");
+            ch |= Slider("Kiên nhẫn ngã tư (giây)", ref c.patience, 1f, 30f, "F0");
+            ch |= Slider("Lạng ngang (m/s)", ref c.lateralSpeed, 0.2f, 2.5f, "F1");
+            ch |= Slider("Góc lạng tối đa (°)", ref c.maxYaw, 0f, 35f, "F0");
+            if (ch) Edit(p, "Sửa thông số lái", () => Copy(c, own));
+            if (GUILayout.Button("Về mặc định của loại xe")) Edit(p, "Về mặc định", () => Copy(sys.KindProfile(p.car), own));
+        }
+        using (new GUILayout.HorizontalScope())
+        {
+            GUILayout.Label(rosterEdited ? "Có thay đổi, tự lưu khi dừng Play." : "Đã lưu.", muted);
+            using (new EditorGUI.DisabledScope(!rosterEdited))
+                if (GUILayout.Button("Lưu ngay", GUILayout.Width(80f))) { AssetDatabase.SaveAssetIfDirty(roster); rosterEdited = false; }
+        }
+        GUILayout.EndArea();
+        if (e.type == EventType.MouseDown && editRect.Contains(e.mousePosition)) e.Use();
+    }
+
+    static bool Slider(string label, ref float v, float min, float max, string fmt)
+    {
+        float nv;
+        using (new GUILayout.HorizontalScope(GUILayout.Height(RowH)))
+        {
+            GUILayout.Label(label, text, GUILayout.Width(150f));
+            nv = SliderOnly(v, min, max);
+            GUILayout.Label(nv.ToString(fmt), muted, GUILayout.Width(36f));
+        }
+        if (Mathf.Approximately(nv, v)) return false;
+        v = nv;
+        return true;
+    }
+
+    static float SliderOnly(float v, float min, float max)
+    {
+        using (new GUILayout.VerticalScope(GUILayout.Width(110f)))
+        {
+            GUILayout.Space(5f);
+            return GUILayout.HorizontalSlider(v, min, max, GUILayout.Width(110f));
+        }
+    }
+
+    /// Every edit: undoable, marks the roster for saving and goes onto the running vehicle at once.
+    static void Edit(RosterPerson p, string what, System.Action change)
+    {
+        Undo.RecordObject(sys.roster, what);
+        change();
+        EditorUtility.SetDirty(sys.roster);
+        rosterEdited = true;
+        sys.RefreshPerson(Vehicle);
+    }
+
+    /// On: a copy of the kind's current behaviour becomes the person's own. Off: back to the kind's; the profile is dropped
+    /// when nobody else uses it (the indices of the people after it move down).
+    static void SetOwn(TrafficRoster roster, RosterPerson p, bool on)
+    {
+        if (on)
+        {
+            roster.profiles.Add(sys.KindProfile(p.car).Clone());
+            p.profile = roster.profiles.Count;
+            return;
+        }
+        int idx = p.profile;
+        p.profile = 0;
+        if (idx <= 0 || idx > roster.profiles.Count || roster.people.Exists(x => x.profile == idx)) return;
+        roster.profiles.RemoveAt(idx - 1);
+        foreach (var x in roster.people) if (x.profile > idx) x.profile--;
+    }
+
+    static void Copy(TrafficProfile from, TrafficProfile to) => JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(from), to);
 }

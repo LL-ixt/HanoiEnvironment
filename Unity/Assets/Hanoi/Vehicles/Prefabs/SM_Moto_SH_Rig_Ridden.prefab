@@ -52,6 +52,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5019875493131208480, guid: 73ba88492857ccb469beb72f0d08de05, type: 3}
+      propertyPath: riderRenderers.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019875493131208480, guid: 73ba88492857ccb469beb72f0d08de05, type: 3}
+      propertyPath: 'riderRenderers.Array.data[0]'
+      value: 
+      objectReference: {fileID: 6159169797627369233}
+    - target: {fileID: 5019875493131208480, guid: 73ba88492857ccb469beb72f0d08de05, type: 3}
+      propertyPath: 'riderRenderers.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8182148240696903437}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -133,5 +145,15 @@ PrefabInstance:
 --- !u!4 &910794115699146605 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8295868941868703660, guid: 0fcfee459ec740c4a8cdc055a0d1e2ca, type: 3}
+  m_PrefabInstance: {fileID: 9188208234815873217}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6159169797627369233 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3097024058913470416, guid: 0fcfee459ec740c4a8cdc055a0d1e2ca, type: 3}
+  m_PrefabInstance: {fileID: 9188208234815873217}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8182148240696903437 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1013247020872722380, guid: 0fcfee459ec740c4a8cdc055a0d1e2ca, type: 3}
   m_PrefabInstance: {fileID: 9188208234815873217}
   m_PrefabAsset: {fileID: 0}

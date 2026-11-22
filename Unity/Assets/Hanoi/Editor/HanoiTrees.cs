@@ -64,7 +64,7 @@ public static class HanoiTrees
         HanoiSetup.LitMaterial("M_Bark", Color.white, 0.05f, "Trees/T_Bark.png", Vector2.one);
 
     // ------------------------------------------------------------------ import
-    [MenuItem("Hanoi/Trees/Import Trees")]
+    [MenuItem("Hanoi/Dev/Import/Trees")]
     public static void ImportTrees()
     {
         var manifest = LoadManifest();
@@ -181,7 +181,7 @@ public static class HanoiTrees
     internal static readonly string[] SpeciesIds = { "TR_Sau_0", "TR_XaCu_0", "TR_Bang_0", "TR_HoaSua_0" };
 
     // ------------------------------------------------------------------ gallery
-    [MenuItem("Hanoi/Trees/Build Tree Gallery")]
+    [MenuItem("Hanoi/Dev/Trees/Build Tree Gallery")]
     public static void BuildGallery()
     {
         var manifest = LoadManifest();
@@ -239,7 +239,7 @@ public static class HanoiTrees
         CaptureShots();
     }
 
-    [MenuItem("Hanoi/Trees/Capture Tree Shots")]
+    [MenuItem("Hanoi/Dev/Trees/Capture Tree Shots")]
     public static void CaptureShots()
     {
         if (EditorSceneManager.GetActiveScene().path != GalleryScene)
@@ -299,7 +299,7 @@ public static class HanoiTrees
         reg.SyncHlod();
     }
 
-    [MenuItem("Hanoi/Trees/City Tree Shots")]
+    [MenuItem("Hanoi/Dev/Trees/City Tree Shots")]
     public static void CityTreeShots()
     {
         EditorSettings.asyncShaderCompilation = false;

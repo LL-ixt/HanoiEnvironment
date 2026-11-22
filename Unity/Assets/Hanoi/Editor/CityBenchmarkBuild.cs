@@ -20,11 +20,7 @@ public static class CityBenchmarkBuild
     /// GPU Resident Drawer mode on every URP asset used by a quality level (PC + Mobile), BRG variants kept
     /// in builds. Default OFF: with it on, every URP/Lit ground material renders as a dark mirror in the
     /// player (fine in the Editor; not static batching) - see PROJECT_NOTES (M6). The Hanoi shaders work with it.
-    [MenuItem("Hanoi/Bench/Configure Rendering (GPU Resident Drawer OFF)")]
     public static void ConfigureRendering() => ConfigureRendering(GPUResidentDrawerMode.Disabled);
-
-    [MenuItem("Hanoi/Bench/Configure Rendering (GPU Resident Drawer ON, ground broken in builds)")]
-    public static void ConfigureRenderingGrd() => ConfigureRendering(GPUResidentDrawerMode.InstancedDrawing);
 
     public static void ConfigureRendering(GPUResidentDrawerMode mode)
     {
@@ -78,7 +74,7 @@ public static class CityBenchmarkBuild
         AssetDatabase.SaveAssets();
     }
 
-    [MenuItem("Hanoi/Bench/Build Benchmark Player")]
+    [MenuItem("Hanoi/Dev/Bench/Build Benchmark Player")]
     public static void BuildPlayer()
     {
         ConfigureRendering();

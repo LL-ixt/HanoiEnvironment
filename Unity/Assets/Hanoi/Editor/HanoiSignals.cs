@@ -52,7 +52,7 @@ public static class HanoiSignals
         return m;
     }
 
-    [MenuItem("Hanoi/Signals/Import Signal")]
+    [MenuItem("Hanoi/Dev/Import/Signal")]
     public static void ImportSignal()
     {
         foreach (var d in new[] { "Models", "Materials", "Prefabs" })
@@ -108,7 +108,7 @@ public static class HanoiSignals
 
     /// Shots in a throw-away scene added next to whatever is open (far away from the city, own camera and sun): the three
     /// vehicle states with the pedestrian head, and the three LODs side by side. Nothing of the open scenes is touched.
-    [MenuItem("Hanoi/Signals/Gallery Shots")]
+    [MenuItem("Hanoi/Dev/Signals/Gallery Shots")]
     public static void GalleryShots()
     {
         EditorSettings.asyncShaderCompilation = false;

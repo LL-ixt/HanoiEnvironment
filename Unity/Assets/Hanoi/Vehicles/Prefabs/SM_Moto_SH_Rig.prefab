@@ -487,7 +487,7 @@ MonoBehaviour:
   wheelRadiusR: 0.2742
   steerAxis: {x: -0, y: 0.9543, z: -0.299}
   wheelbase: 1.3530767
-  maxSteer: 12
+  maxSteer: 35
   maxLean: 30
   paintRenderers:
   - {fileID: 7614161850610563608}
@@ -502,6 +502,7 @@ MonoBehaviour:
   - {fileID: 4295722086946988225}
   - {fileID: 584888085855628323}
   - {fileID: 6394570282420880875}
+  riderRenderers: []
 --- !u!1 &1368585410184450809
 GameObject:
   m_ObjectHideFlags: 0

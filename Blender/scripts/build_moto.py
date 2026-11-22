@@ -657,6 +657,7 @@ def export_lods():
         'rig': {
             'steer_pivot': to_unity(pivots['Steer']),
             'steer_axis': to_unity(axis),
+            'steer_lock': steer_lock(),
             'wheel_front': {'pivot': to_unity(pivots['WheelF']), 'radius': wf['radius'],
                             'spin_axis': [1, 0, 0]},
             'wheel_rear': {'pivot': to_unity(pivots['WheelR']), 'radius': wr['radius'],
@@ -669,6 +670,12 @@ def export_lods():
     })
     hanoi_common.write_vehicle(EXPORT_DIR, report)        # keeps the other vehicles (car)
     return report
+
+
+def steer_lock():
+    """Steering lock (deg) measured by moto_steer_check.py (Blender/moto/steer_lock.json); 12 = the old static-rider clamp."""
+    p = os.path.join(MOTO_DIR, 'steer_lock.json')
+    return json.load(open(p, encoding='utf-8'))['steer_lock_deg'] if os.path.exists(p) else 12.0
 
 
 def verify_fbx():

@@ -581,7 +581,7 @@ public partial class TrafficPlannerWindow : EditorWindow
     {
         if (!FindSystem())
         {
-            EditorGUILayout.HelpBox("Chưa mở scene traffic của khu nào. Hãy mở scene (ví dụ menu Hanoi/Cong Bach Khoa/Open City + Traffic).", MessageType.Info);
+            EditorGUILayout.HelpBox("Chưa mở scene traffic của khu nào. Hãy mở scene (ví dụ menu Hanoi/Cổng Bách Khoa/Mở map + traffic).", MessageType.Info);
             return false;
         }
         if (sys.net.nodes.Count == 0)

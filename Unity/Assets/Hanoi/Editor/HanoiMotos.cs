@@ -9,7 +9,7 @@ using UnityEngine.Rendering;
 /// MOTO X4: motorbikes from Blender (Blender/scripts/build_moto.py -> Export/Vehicles: FBX, atlas,
 /// vehicles.json) as prefabs with LODGroups, a gallery street, and the parked bikes of the city
 /// (Map/osm_pipeline.place_motos -> city.json chunk.moto, placed by CityPlacer.PlaceMotos).
-/// Menu "Hanoi/Motos/..." or batch: -executeMethod HanoiMotos.RunBatch / RunCityBatch
+/// Menu "Hanoi/Dev/Motos/..." (import: Hanoi/Dev/Import/Motos) or batch: -executeMethod HanoiMotos.RunBatch / RunCityBatch
 /// Prefabs:
 ///   SM_Moto_SH_C0..C5  parked bike, one prefab per paint colour (merged mesh per LOD); the city
 ///                      picks one at random per bike (seeded, so re-placing gives the same colours).
@@ -99,7 +99,7 @@ public static class HanoiMotos
         return mats;
     }
 
-    [MenuItem("Hanoi/Motos/Import Motos")]
+    [MenuItem("Hanoi/Dev/Import/Motos")]
     public static void ImportMotos()
     {
         foreach (var d in new[] { ModelsDir, PrefabDir, TexDir })
@@ -178,13 +178,14 @@ public static class HanoiMotos
             rig.wheelRadiusR = vj.wheel_rear.radius;
             if (vj.steer_axis != null && vj.steer_axis.Length == 3)
                 rig.steerAxis = new Vector3(vj.steer_axis[0], vj.steer_axis[1], vj.steer_axis[2]);
+            if (vj.steer_lock > 0f) rig.maxSteer = vj.steer_lock;     // moto_steer_check.py: turned before it hits the body
         }
         rig.wheelbase = Vector3.Distance(wheelF.position, wheelR.position);
         rig.paintRenderers = go.GetComponentsInChildren<Renderer>();
         HanoiSetup.SetupLods(go, MotoLodHeights);
         Report(go);
         Debug.Log($"[Motos] MotoRig: wheel radius F {rig.wheelRadiusF:F3} / R {rig.wheelRadiusR:F3}, wheelbase {rig.wheelbase:F3}, " +
-                  $"steer axis {rig.steerAxis:F3}");
+                  $"steer axis {rig.steerAxis:F3}, lock {rig.maxSteer:F0} deg");
         PrefabUtility.SaveAsPrefabAsset(go, $"{PrefabDir}/{RigId}.prefab");
         Object.DestroyImmediate(go);
         AssetDatabase.SaveAssets();
@@ -192,7 +193,7 @@ public static class HanoiMotos
 
     [System.Serializable] class VehiclesJ { public VehicleJ[] vehicles; }
     [System.Serializable] class VehicleJ { public string name; public RigJ rig; }
-    [System.Serializable] internal class RigJ { public float[] steer_axis; public WheelJ wheel_front, wheel_rear; }
+    [System.Serializable] internal class RigJ { public float[] steer_axis; public float steer_lock; public WheelJ wheel_front, wheel_rear; }
     [System.Serializable] internal class WheelJ { public float radius; }
 
     /// vehicles.json rig block of the SH (Unity axes).
@@ -223,7 +224,7 @@ public static class HanoiMotos
     public static GameObject LoadParked(int k) => LoadPrefab(ColourId(k));
 
     // ------------------------------------------------------------------ gallery
-    [MenuItem("Hanoi/Motos/Build Moto Gallery")]
+    [MenuItem("Hanoi/Dev/Motos/Build Moto Gallery")]
     public static void BuildGallery()
     {
         var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
@@ -284,7 +285,7 @@ public static class HanoiMotos
         CaptureShots();
     }
 
-    [MenuItem("Hanoi/Motos/Capture Moto Shots")]
+    [MenuItem("Hanoi/Dev/Motos/Capture Moto Shots")]
     public static void CaptureShots()
     {
         if (EditorSceneManager.GetActiveScene().path != GalleryScene)
@@ -310,7 +311,7 @@ public static class HanoiMotos
     }
 
     // ------------------------------------------------------------------ city
-    [MenuItem("Hanoi/Motos/City Moto Shots")]
+    [MenuItem("Hanoi/Dev/Motos/City Moto Shots")]
     public static void CityShots()
     {
         EditorSettings.asyncShaderCompilation = false;

@@ -31,7 +31,7 @@ do `Editor/TrafficBuilder.cs` dựng; test batch `TrafficBuilder.RunBatch / RunS
 - `Runtime/TrafficPreset.cs` (ScriptableObject): moto + car profile + mật độ (targetCount, carShare, spawnInterval).
   3 preset do `TrafficBuilder` tạo ở `Assets/Hanoi/Traffic/Presets/`: **Bình thường** (= hiện tại), **Thong thả**
   (chậm, giãn cách rộng, ít xe), **Giờ cao điểm** (đông, bám sát, chen ngã tư nhanh).
-- `Editor/TrafficBehaviourWindow.cs` — menu `Hanoi/Flyover Test/Traffic/Behaviour`: tự tìm `TrafficSystem` trong
+- `Editor/TrafficBehaviourWindow.cs` — menu `Hanoi/Traffic/Hành vi xe`: tự tìm `TrafficSystem` trong
   scene; 2 tab Xe máy / Ô tô với slider có nhãn tiếng Việt + tooltip; khối Mật độ; chọn preset / Lưu thành preset /
   Reset mặc định; dùng được cả Edit lẫn Play (Play = chỉnh trực tiếp); dòng thống kê sống từ `TrafficSystem.Summary()`
   (tốc độ TB, số xe, chờ lâu nhất, va chạm).
@@ -87,7 +87,7 @@ Giới hạn còn lại:
 - Ở mức trên, sửa triệt để cần đổi mô hình (đèn tín hiệu, mô hình đi ngang cho xe máy), ngoài phạm vi TB1.
 - Thao tác kéo slider bằng chuột và các nút chưa được bấm thật; bài kiểm tra ghi giá trị qua `SerializedObject`, cùng đường với slider.
 
-Cách dùng: menu `Hanoi/Flyover Test/Traffic/Open City + Flyover + Traffic`, rồi `Hanoi/Flyover Test/Traffic/Behaviour`, rồi bấm Play.
+Cách dùng: menu `Hanoi/Chùa Bộc/Mở map + traffic`, rồi `Hanoi/Traffic/Hành vi xe`, rồi bấm Play.
 
 ### TB2 — code xong (2026-11-03), CHƯA chạy thử
 Đã làm:
@@ -117,7 +117,7 @@ OSM chỉ cho biết chỗ nào có đèn (`highway=traffic_signals`, `crossing=
 - Kết quả Chùa Bộc: 6 điểm đèn trong map → 1 ngã tư, 4 nhánh (Chùa Bộc, Phạm Ngọc Thạch: vạch từ OSM; Tôn Thất Tùng, Đông Tác: cuối làn), 4 cột. Hình `Map/out_flyover/report_signals_0.png`, `signals.geojson`.
 - Thử trên Thanh Xuân để chắc pipeline không vỡ: 12 ngã tư, 34 nhánh, 30 cột, 5 + 4 flag. Chưa dựng trong Unity và chưa ai xem hình.
 
-Unity: `TrafficSystem` giữ đồng hồ đèn (`LightOf`), xe tuân theo đồng hồ này, các cột chỉ hiển thị. Đèn vàng / đỏ: xe đủ xa thì dừng trước vạch, quá gần thì đi tiếp; xe đang chờ đèn đỏ trả lại phần ngã tư đã giữ chỗ; "chen ngã tư" không bao giờ vượt đèn đỏ, và ở ngã tư có đèn thời gian chờ trước khi chen được cộng thêm một chu kỳ. Cửa sổ Behaviour có thêm khối "Đèn giao thông" (bật/tắt, xanh, vàng, đỏ cả hai pha, tỷ lệ vượt đèn đỏ), lưu trong preset; xem xe từng chiếc có trạng thái "Dừng đèn đỏ". Menu `Hanoi/Flyover Test/Traffic/Update Lanes + Signals` nạp lại làn + cột vào scene đang mở, giữ nguyên pool và giá trị hành vi.
+Unity: `TrafficSystem` giữ đồng hồ đèn (`LightOf`), xe tuân theo đồng hồ này, các cột chỉ hiển thị. Đèn vàng / đỏ: xe đủ xa thì dừng trước vạch, quá gần thì đi tiếp; xe đang chờ đèn đỏ trả lại phần ngã tư đã giữ chỗ; "chen ngã tư" không bao giờ vượt đèn đỏ, và ở ngã tư có đèn thời gian chờ trước khi chen được cộng thêm một chu kỳ. Cửa sổ Behaviour có thêm khối "Đèn giao thông" (bật/tắt, xanh, vàng, đỏ cả hai pha, tỷ lệ vượt đèn đỏ), lưu trong preset; xem xe từng chiếc có trạng thái "Dừng đèn đỏ". Menu `Hanoi/Dev/Chùa Bộc/Update Lanes + Signals` nạp lại làn + cột vào scene đang mở, giữ nguyên pool và giá trị hành vi.
 
 Sửa thêm: `traffic.py` duyệt nút theo thứ tự cố định (trước đó mã nhánh đổi giữa các lần chạy, `city.json` không tái lập được). Vì vậy và vì có đèn, số liệu `RunSeeds` không còn so được với trước.
 

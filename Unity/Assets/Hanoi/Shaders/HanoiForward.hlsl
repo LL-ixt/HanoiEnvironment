@@ -50,6 +50,9 @@ HanoiVaryings HanoiVertex(HanoiAttributes input)
     UNITY_SETUP_INSTANCE_ID(input);
     UNITY_TRANSFER_INSTANCE_ID(input, output);
     UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
+#if defined(HANOI_VEHICLE) && defined(_VAT)
+    HanoiVat(input.staticLightmapUV, input.positionOS.xyz, input.normalOS, input.tangentOS.xyz);   // rider: 2nd UV = vertex id
+#endif
 
     VertexPositionInputs vertexInput = GetVertexPositionInputs(input.positionOS.xyz);
     VertexNormalInputs normalInput = GetVertexNormalInputs(input.normalOS, input.tangentOS);

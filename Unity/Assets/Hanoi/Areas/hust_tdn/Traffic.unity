@@ -48588,12 +48588,16 @@ MonoBehaviour:
     factorMax: 1
     accel: 1.6
     brake: 2.5
-    headway: 0.9
-    minGap: 1
+    headway: 0.6
+    minGap: 0.4
     sideGap: 1
     patience: 6
     straightBias: 4
-    lateralSpeed: 0.6
+    lateralSpeed: 1.2
+    lateralAccel: 1.5
+    maxYaw: 20
+    boldMin: 0
+    boldMax: 1
   carProfile:
     maxKmh: 45
     limitFactor: 1
@@ -48607,6 +48611,10 @@ MonoBehaviour:
     patience: 6
     straightBias: 4
     lateralSpeed: 0.6
+    lateralAccel: 1
+    maxYaw: 8
+    boldMin: 0
+    boldMax: 1
   poles:
   - sig: {fileID: 1165493585}
     junction: 0
@@ -48634,6 +48642,8 @@ MonoBehaviour:
   signalYellow: 3
   signalAllRed: 1
   runRedChance: 0
+  openRoad: 1
+  weaveAll: 1
   measure: 1
   generation: 0
   stats:
@@ -48663,6 +48673,17 @@ MonoBehaviour:
     departChoices: 0
     laneChanges: 0
     savedSum: 0
+    bikeTime: 0
+    sideMetres: 0
+    yawedTime: 0
+    steeredTime: 0
+    leanedTime: 0
+    outsideTime: 0
+    maxYaw: 0
+    maxSteer: 0
+    maxLean: 0
+    contactsOutside: 0
+    contactsLink: 0
     switchLog: []
     rosterErrors: []
 --- !u!4 &1115228847

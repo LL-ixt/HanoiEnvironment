@@ -35,11 +35,74 @@ CBUFFER_START(UnityPerMaterial)
     half   _PaintMaskMode, _BumpScale;
     // Hanoi/Vehicle (riders, _PaintMaskMode 2): second paint where _DataMap.b says so (helmet), no emission
     half4  _PaintColor2;
+    // Hanoi/Vehicle (riders, _VAT): steering frames of the vertex animation texture, the steering angle they span
+    // (+-deg) and how many foot-down sets of them it holds (1 = steering only)
+    float  _VatFrames, _VatLock, _VatSets;
 CBUFFER_END
 
 TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
 TEXTURE2D(_DataMap); SAMPLER(sampler_DataMap);      // Hanoi/Vehicle: R roughness, G metallic, B emission, A paint mask (cars)
 TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);      // Hanoi/Vehicle: tangent-space normal map (cars; flat for the bikes)
+
+// ------------------------------------------------------------------ rider following the handlebar (CHAOS B2/B3)
+// Blender/scripts/bake_rider_vat.py: per vertex id (2nd UV = id % 1024, id / 1024) and row a position delta
+// (_VatPos.xyz, object space) and a rotation quaternion (_VatRot.xyzw) for its normal / tangent. Row = set * _VatFrames
+// + steering frame; frames span -_VatLock..+_VatLock deg, set s = left foot down s / (_VatSets - 1) (CHAOS foot down:
+// 0 = feet on the floorboard, 1 = foot on the ground). Per renderer from MotoRig (MeshRenderer.SetShaderUserValue, so
+// the SRP Batcher keeps working): low 16 bits = steering angle (signed, 1/100 deg), high 16 bits = foot weight
+// (0..65535). 0 = straight, feet up = the static mesh: parked riders need nothing. Bilinear between the 2 steering
+// frames x 2 foot sets around the values (the second set is only read while the foot is moving).
+#if defined(HANOI_VEHICLE) && defined(_VAT)
+TEXTURE2D(_VatPos);
+TEXTURE2D(_VatRot);
+
+float HanoiVatSteer()
+{
+    int s = asint(unity_RendererUserValue << 16) >> 16;      // sign-extend the low 16 bits
+    return s * 0.01;
+}
+
+float HanoiVatFoot() { return (unity_RendererUserValue >> 16) * (1.0 / 65535.0); }
+
+float3 HanoiRotate(float4 q, float3 v) { return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
+
+void HanoiVat(float2 idUV, inout float3 positionOS, inout float3 normalOS, inout float3 tangentOS)
+{
+    uint id = (uint)(idUV.x + 0.5) + 1024u * (uint)(idUV.y + 0.5);
+    float last = max(_VatFrames - 1.0, 1.0);
+    float f = saturate(HanoiVatSteer() / max(_VatLock, 1.0) * 0.5 + 0.5) * last;
+    uint f0 = (uint)floor(f);
+    uint f1 = min(f0 + 1u, (uint)last);
+    float w = f - f0;
+    // foot-down set: rows of set s start at s * frames
+    uint frames = (uint)(_VatFrames + 0.5);
+    float sLast = max(_VatSets - 1.0, 0.0);
+    float s = saturate(HanoiVatFoot()) * sLast;
+    uint s0 = min((uint)floor(s), (uint)sLast);
+    float ws = s - s0;
+    uint r0 = s0 * frames;
+    float3 d = lerp(LOAD_TEXTURE2D_LOD(_VatPos, uint2(id, r0 + f0), 0).xyz, LOAD_TEXTURE2D_LOD(_VatPos, uint2(id, r0 + f1), 0).xyz, w);
+    float4 q0 = LOAD_TEXTURE2D_LOD(_VatRot, uint2(id, r0 + f0), 0);
+    float4 q1 = LOAD_TEXTURE2D_LOD(_VatRot, uint2(id, r0 + f1), 0);
+    q1 = dot(q0, q1) < 0.0 ? -q1 : q1;
+    float4 q = lerp(q0, q1, w);
+    [branch] if (ws > 0.0)                                  // the foot on its way: blend with the next set
+    {
+        uint r1 = r0 + frames;
+        float3 d1 = lerp(LOAD_TEXTURE2D_LOD(_VatPos, uint2(id, r1 + f0), 0).xyz, LOAD_TEXTURE2D_LOD(_VatPos, uint2(id, r1 + f1), 0).xyz, w);
+        float4 p0 = LOAD_TEXTURE2D_LOD(_VatRot, uint2(id, r1 + f0), 0);
+        float4 p1 = LOAD_TEXTURE2D_LOD(_VatRot, uint2(id, r1 + f1), 0);
+        p0 = dot(q0, p0) < 0.0 ? -p0 : p0;
+        p1 = dot(q0, p1) < 0.0 ? -p1 : p1;
+        d = lerp(d, d1, ws);
+        q = lerp(q, lerp(p0, p1, w), ws);
+    }
+    q = normalize(q + float4(0, 0, 0, 1e-6));
+    positionOS += d;
+    normalOS = HanoiRotate(q, normalOS);
+    tangentOS = HanoiRotate(q, tangentOS);
+}
+#endif
 
 // ------------------------------------------------------------------ hashing / noise
 float HanoiHash11(float p) { p = frac(p * 0.1031); p *= p + 33.33; p *= p + p; return frac(p); }

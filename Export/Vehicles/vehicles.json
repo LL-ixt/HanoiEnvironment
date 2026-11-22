@@ -98,7 +98,8 @@
       0
      ]
     },
-    "hierarchy": "FBX is flat: SM_Moto_SH_Rig > Body_LODn, Steer_LODn, WheelF_LODn, WheelR_LODn (origins on their pivots), anchors. In Unity: Steer pivot holds Steer_LODn + WheelF pivot (WheelF_LODn); rotate Steer about steer_axis, wheels about local X."
+    "hierarchy": "FBX is flat: SM_Moto_SH_Rig > Body_LODn, Steer_LODn, WheelF_LODn, WheelR_LODn (origins on their pivots), anchors. In Unity: Steer pivot holds Steer_LODn + WheelF pivot (WheelF_LODn); rotate Steer about steer_axis, wheels about local X.",
+    "steer_lock": 35.0
    },
    "anchors": {
     "SEAT_ANCHOR": [
@@ -372,6 +373,42 @@
     "helmet": "This work is based on \"Mu bao hiem samsung\" (https://sketchfab.com/3d-models/mu-bao-hiem-samsung-89f64ad1071b48939603b8c0fd790b4e) by 3dpro.com.vn (https://sketchfab.com/hai3dpro) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
     "body": "MakeHuman / MPFB base mesh (CC0 output)",
     "shoes": "ELVS Zombie Killer Sneakers, MakeHuman community (makehumancommunity.org/clothes/elvs_zombie_killer_sneakers.html), CC-BY"
+   },
+   "vat": {
+    "file": "VAT/SM_Rider_M_vat.bin",
+    "frames": 15,
+    "sets": 3,
+    "lock": 35.0,
+    "n": 2326,
+    "lod_offsets": [
+     0,
+     1206
+    ],
+    "id_uv": "uv channel 1 (2nd UV, 'VatId'): id = u + 1024 * v",
+    "layout": "float32 base positions [n][3] (Unity axes, check), then float16 [sets][frames][n][8] = position delta xyz, 0, rotation quaternion xyzw; frame f = steering -lock + 2 * lock * f / (frames - 1), deg, + = right; set s = left foot down s / (sets - 1) (0 = feet on the floorboard, 1 = left foot on the ground, bike leaned foot.lean deg to the left)",
+    "twist": 0.25,
+    "head": 0.3,
+    "foot": {
+     "lean": 5.0,
+     "side": "left",
+     "pelvis_shift": [
+      0.03,
+      0.0,
+      -0.015
+     ],
+     "pitch": 30,
+     "reach": 0.9737,
+     "last_gap": 0.0,
+     "ankle": [
+      0.3,
+      -0.14,
+      0.1894
+     ],
+     "rest_left_leg_in_bike": {
+      "n": 12,
+      "max": 0.0372
+     }
+    }
    }
   }
  ]

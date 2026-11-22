@@ -8,7 +8,7 @@ using UnityEngine.Rendering;
 /// <summary>
 /// CAR C4: VinFast LUX A2.0 (Blender/scripts/build_car.py -> Export/Vehicles: FBX, baked textures, vehicles.json)
 /// as Unity prefabs, a gallery and a physics test. Source model CC-BY-4.0 (vehicles.json "credit").
-/// Menu "Hanoi/Cars/..." or batch: -executeMethod HanoiCars.RunBatch
+/// Menu "Hanoi/Dev/Cars/..." (import: Hanoi/Dev/Import/Cars) or batch: -executeMethod HanoiCars.RunBatch
 /// Prefabs (Assets/Hanoi/Vehicles/Prefabs):
 ///   SM_Car_LuxA2_C0..C5  parked car, one prefab per paint colour (merged mesh per LOD), static BoxCollider.
 ///   SM_Car_LuxA2_Rig     driving car: Body, SteerFL/FR > WheelFL/FR, WheelRL/RR pivots + CarRig (kinematic
@@ -126,7 +126,7 @@ public static class HanoiCars
         return (new Vector3(c.x, (bottom + top) / 2f, c.z), new Vector3(b.size.x * 0.95f, top - bottom, b.size.z * 0.98f));
     }
 
-    [MenuItem("Hanoi/Cars/Import Cars")]
+    [MenuItem("Hanoi/Dev/Import/Cars")]
     public static void ImportCars()
     {
         foreach (var d in new[] { ModelsDir, PrefabDir, TexDir })
@@ -210,7 +210,7 @@ public static class HanoiCars
     public static GameObject LoadParked(int k) => LoadPrefab(ColourId(k));
 
     // ------------------------------------------------------------------ gallery
-    [MenuItem("Hanoi/Cars/Build Car Gallery")]
+    [MenuItem("Hanoi/Dev/Cars/Build Car Gallery")]
     public static void BuildGallery()
     {
         var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
@@ -248,7 +248,7 @@ public static class HanoiCars
         CaptureShots();
     }
 
-    [MenuItem("Hanoi/Cars/Capture Car Shots")]
+    [MenuItem("Hanoi/Dev/Cars/Capture Car Shots")]
     public static void CaptureShots()
     {
         if (EditorSceneManager.GetActiveScene().path != GalleryScene)
@@ -270,7 +270,7 @@ public static class HanoiCars
     /// The rig with AddPhysics() dropped on a flat ground (scripted simulation): it must settle on its four
     /// wheels at the modelled ride height, then drive straight and turn. Saves CarPhysicsTest.unity (press Play,
     /// arrow keys = CarTestDrive).
-    [MenuItem("Hanoi/Cars/Physics Test")]
+    [MenuItem("Hanoi/Dev/Cars/Physics Test")]
     public static void PhysicsTest()
     {
         var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);

@@ -47,25 +47,6 @@ public class TrafficRouter
 
     public TrafficNode FindNode(string id) => nodes.TryGetValue(id, out var n) ? n : null;
 
-    /// Where a vehicle on route `from` can move over to route `to`: both use the lane and leave it by different lanes
-    /// (x = index in `from`, y = index in `to`). Vehicles do not change lane, so a route on a parallel lane is out of reach.
-    /// A lane a route uses twice is skipped: which of the two visits is meant cannot be told.
-    public static List<Vector2Int> Splits(int[] from, int[] to)
-    {
-        var res = new List<Vector2Int>();
-        if (from == null || to == null) return res;
-        var at = new Dictionary<int, int>();
-        for (int i = 0; i < to.Length; i++) at[to[i]] = at.ContainsKey(to[i]) ? -1 : i;
-        var uses = new Dictionary<int, int>();
-        foreach (int l in from) { uses.TryGetValue(l, out int n); uses[l] = n + 1; }
-        for (int p = 0; p + 1 < from.Length; p++)
-        {
-            if (uses[from[p]] > 1 || !at.TryGetValue(from[p], out int q) || q < 0 || q + 1 >= to.Length) continue;
-            if (from[p + 1] != to[q + 1]) res.Add(new Vector2Int(p, q));
-        }
-        return res;
-    }
-
     Stop Resolve(RoutePoint p, bool car, out string error)
     {
         error = "";

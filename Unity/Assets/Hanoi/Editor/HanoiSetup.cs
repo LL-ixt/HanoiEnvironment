@@ -14,14 +14,13 @@ public static class HanoiSetup
     const string Root = "Assets/Hanoi";
     const string ModelsDir = Root + "/Models";
     const string MatDir = Root + "/Materials";
-    const string ScenePath = Root + "/Scenes/StreetTest.unity";
 
     internal static string ProjectDir => Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
     static string ExportFbxDir => Path.GetFullPath(Path.Combine(ProjectDir, "../Export/FBX"));
     internal static string ShotsDir => Path.GetFullPath(Path.Combine(ProjectDir, "../Unity_logs/shots"));
 
     // ------------------------------------------------------------------ import
-    [MenuItem("Hanoi/1. Import Kit + Materials")]
+    [MenuItem("Hanoi/Dev/Import/Kit + Materials (nhà)")]
     public static void ImportAll()
     {
         foreach (var d in new[] { ModelsDir, MatDir, Root + "/Scenes" })
@@ -194,52 +193,6 @@ public static class HanoiSetup
         Debug.Log($"[Hanoi] trim texture on M_HanoiKit: {regions.Count} textured regions, rail mode {kit.GetFloat("_RailTexMode")}");
     }
 
-    // ------------------------------------------------------------------ scene
-    [MenuItem("Hanoi/2. Build Street Test Scene")]
-    public static void BuildScene()
-    {
-        var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
-
-        HanoiLighting.Apply();
-
-        var cam = Camera.main;
-        cam.farClipPlane = 3000f;
-        cam.nearClipPlane = 0.1f;
-        cam.fieldOfView = 60f;
-
-        // street: road along X, sidewalks, two facing rows of houses
-        const int perRow = 12;
-        const float width = 4f, road = 4f, walk = 2.5f;
-        float edge = road + walk;
-        var asphalt = LitMaterial("M_Asphalt", new Color(0.18f, 0.18f, 0.19f), 0.2f);
-        var paving = LitMaterial("M_Sidewalk", new Color(0.50f, 0.48f, 0.45f), 0.15f);
-        Box("Road", new Vector3(0, -0.05f, 0), new Vector3(400, 0.1f, 400), asphalt);
-        Box("Sidewalk_S", new Vector3(0, 0.07f, -(road + walk / 2)), new Vector3(perRow * width + 20, 0.15f, walk), paving);
-        Box("Sidewalk_N", new Vector3(0, 0.07f, road + walk / 2), new Vector3(perRow * width + 20, 0.15f, walk), paving);
-
-        var model = AssetDatabase.LoadAssetAtPath<GameObject>($"{ModelsDir}/SM_HouseA.fbx");
-        Vector3 facade = FacadeDirection(model);
-        Debug.Log($"[Hanoi] SM_HouseA facade direction (model space) = {facade}");
-
-        var street = new GameObject("Street").transform;
-        for (int row = 0; row < 2; row++)
-        {
-            float z = row == 0 ? -edge : edge;
-            Vector3 face = row == 0 ? Vector3.forward : Vector3.back;
-            var rot = Quaternion.Euler(0, Vector3.SignedAngle(facade, face, Vector3.up), 0);
-            for (int i = 0; i < perRow; i++)
-            {
-                var go = (GameObject)PrefabUtility.InstantiatePrefab(model, street);
-                go.name = $"HouseA_{row}_{i:00}";
-                go.transform.SetPositionAndRotation(new Vector3((i - perRow / 2f + 0.5f) * width, 0.15f, z), rot);
-                SetupLods(go);
-            }
-        }
-
-        EditorSceneManager.SaveScene(scene, ScenePath);
-        Debug.Log($"[Hanoi] scene saved: {ScenePath}");
-    }
-
     internal static void Box(string name, Vector3 pos, Vector3 size, Material mat)
     {
         var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -287,40 +240,6 @@ public static class HanoiSetup
         return lg;
     }
 
-    // ------------------------------------------------------------------ shots
-    [MenuItem("Hanoi/3. Capture Test Shots")]
-    public static void CaptureShots()
-    {
-        if (EditorSceneManager.GetActiveScene().path != ScenePath)
-            EditorSceneManager.OpenScene(ScenePath);
-        EditorSettings.asyncShaderCompilation = false;
-        Directory.CreateDirectory(ShotsDir);
-
-        var cam = Camera.main;
-        var sun = Object.FindFirstObjectByType<Light>();
-        var kit = AssetDatabase.LoadAssetAtPath<Material>($"{MatDir}/M_HanoiKit.mat");
-        var glass = AssetDatabase.LoadAssetAtPath<Material>($"{MatDir}/M_HanoiGlass.mat");
-
-        Shot(cam, "1_street", new Vector3(-20f, 1.7f, -1.5f), new Vector3(8f, 7f, 1.0f));
-        Shot(cam, "2_windows_close", new Vector3(-1.0f, 11.0f, 0.5f), new Vector3(3.0f, 10.5f, 6.5f));
-        Shot(cam, "2b_window_front", new Vector3(3.2f, 12.6f, 3.2f), new Vector3(1.6f, 12.0f, 6.5f));
-        Shot(cam, "3_drone_50m", new Vector3(-35f, 50f, -45f), new Vector3(0f, 5f, 0f));
-        Shot(cam, "4_far_300m", new Vector3(-260f, 300f, -320f), new Vector3(0f, 0f, 0f));
-
-        // night: dim sun / ambient, light up some rooms
-        float sunI = sun.intensity, ambI = RenderSettings.ambientIntensity;
-        sun.intensity = 0.03f;
-        RenderSettings.ambientIntensity = 0.1f;
-        kit.SetFloat("_NightLights", 0.45f); glass.SetFloat("_NightLights", 0.45f);
-        Shot(cam, "5_street_night", new Vector3(-20f, 1.7f, -1.5f), new Vector3(8f, 7f, 1.0f));
-        kit.SetFloat("_NightLights", 0f); glass.SetFloat("_NightLights", 0f);
-        sun.intensity = sunI;
-        RenderSettings.ambientIntensity = ambI;
-
-        Debug.Log($"[Hanoi] shots written to {ShotsDir}");
-    }
-
-    /// Saves what the camera already rendered into `rt` (after a Render) as a png.
     internal static void ShotWith(Camera cam, string name, RenderTexture rt)
     {
         cam.targetTexture = rt;
@@ -361,12 +280,5 @@ public static class HanoiSetup
     }
 
     // ------------------------------------------------------------------ batch entry
-    public static void RunBatch()
-    {
-        ImportAll();
-        BuildScene();
-        CaptureShots();
-    }
-
-    public static void RunShots() => CaptureShots();
+    public static void RunBatch() => ImportAll();
 }

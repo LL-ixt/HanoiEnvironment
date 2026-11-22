@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Plan TB: a named set of traffic behaviour (both profiles + density), Assets/Hanoi/Traffic/Presets. Copied into a
-/// TrafficSystem by the window Hanoi/Flyover Test/Traffic/Behaviour; nothing references it at run time.
+/// TrafficSystem by the window Hanoi/Traffic/Hành vi xe; nothing references it at run time.
 /// </summary>
 public class TrafficPreset : ScriptableObject
 {

@@ -99,7 +99,7 @@ public static class MetroBuilder
     }
 
     // ------------------------------------------------------------------ pier prefab
-    [MenuItem("Hanoi/Metro/Import Pier")]
+    [MenuItem("Hanoi/Dev/Import/Metro Pier")]
     public static void ImportPier()
     {
         Directory.CreateDirectory(Abs(ModelsDir));
@@ -208,7 +208,7 @@ public static class MetroBuilder
         EditorBuildSettings.scenes = list.ToArray();
     }
 
-    [MenuItem("Hanoi/Metro/Open Metro Scene (additive)")]
+    [MenuItem("Hanoi/Dev/Metro/Open Metro Scene (additive)")]
     public static void OpenAdditive()
     {
         if (!File.Exists(Abs(ScenePath))) { OpenLine(); return; }
@@ -216,7 +216,7 @@ public static class MetroBuilder
     }
 
     // ------------------------------------------------------------------ seed from city.json
-    [MenuItem("Hanoi/Metro/Seed Spline From City (overwrites the spline)")]
+    [MenuItem("Hanoi/Dev/Metro/Seed Spline From City (overwrites the spline)")]
     public static void SeedMenu()
     {
         var line = OpenLine();
@@ -754,7 +754,7 @@ public static class MetroBuilder
     }
 
     // ------------------------------------------------------------------ rebuild
-    [MenuItem("Hanoi/Metro/Rebuild Viaduct")]
+    [MenuItem("Hanoi/Dev/Metro/Rebuild Viaduct")]
     public static void RebuildMenu()
     {
         var line = UnityEngine.Object.FindFirstObjectByType<MetroLine>() ?? OpenLine();
@@ -856,7 +856,7 @@ public static class MetroBuilder
     }
 
     // ------------------------------------------------------------------ shots
-    [MenuItem("Hanoi/Metro/Metro Shots (city + metro)")]
+    [MenuItem("Hanoi/Dev/Metro/Metro Shots (city + metro)")]
     public static void Shots()
     {
         EditorSettings.asyncShaderCompilation = false;

@@ -45,7 +45,7 @@ public class RosterRoute
 [Serializable]
 public class RosterLeg
 {
-    public List<string> routes = new List<string>();   // route ids: the first one is the main route, the others are alternatives
+    public List<string> routes = new List<string>();   // route ids: only the first one is driven (Plan SPREAD); old alternatives are ignored
     public float dwellMin;                             // minutes parked at the end of this leg before the next one
 }
 
@@ -58,6 +58,11 @@ public class RosterPerson
     [Range(-1f, 1f)] public float lat;                 // where in the lane this person rides
     public float depart;                               // seconds after midnight
     public List<RosterLeg> legs = new List<RosterLeg>();
+    // own behaviour (edited on the Scene-view card of a running vehicle); 0 / false = like everyone of the kind
+    public int profile;                                // TrafficRoster.profiles index + 1, 0 = the kind's profile
+    public bool boldSet;                               // false = boldness drawn from the place in the list
+    [Range(0f, 1f)] public float bold;
+    public bool noReroute;                             // never leaves the route for a detour
 }
 
 public class TrafficRoster : ScriptableObject
@@ -65,9 +70,9 @@ public class TrafficRoster : ScriptableObject
     [Tooltip("Clock at the start of the scenario, seconds after midnight; < 0 = the earliest departure.")]
     public float clockStart = -1f;
     public int poolBikes, poolCars;
-    [Tooltip("Plan GATE R4: a person may leave the main route for one of their alternatives where the two split, when it is jammed.")]
+    [Tooltip("Plan SPREAD: near each junction a person may drop the rest of their route for a faster way to the same end when the road ahead is jammed. Only the first route of a leg is used.")]
     public bool rerouteOn = true;
-    [Tooltip("An alternative is taken only if it saves at least this many seconds of the time still to go...")]
+    [Tooltip("A new way is taken only if it saves at least this many seconds of the time still to go (bold riders ask less, calm ones up to 3x more)...")]
     public float rerouteMinSec = 20f;
     [Tooltip("...and at least this percentage of it.")]
     public float rerouteMinPct = 15f;
@@ -77,6 +82,11 @@ public class TrafficRoster : ScriptableObject
     public int rerouteMaxPerLeg = 2;
     public List<RosterRoute> routes = new List<RosterRoute>();
     public List<RosterPerson> people = new List<RosterPerson>();
+    [Tooltip("Own behaviours of single people (RosterPerson.profile = index + 1); edited on the Scene-view card while the traffic plays.")]
+    public List<TrafficProfile> profiles = new List<TrafficProfile>();
+
+    /// The own behaviour of a person, null = the one of their kind.
+    public TrafficProfile ProfileOf(RosterPerson p) => p.profile > 0 && p.profile <= profiles.Count ? profiles[p.profile - 1] : null;
 
     public float StartClock
     {

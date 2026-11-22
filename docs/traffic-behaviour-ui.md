@@ -6,8 +6,8 @@ Quá trình làm và số liệu đo chi tiết: [plan-traffic-behaviour-ui.md](
 
 ## Mở cửa sổ
 
-1. Menu `Hanoi/Flyover Test/Traffic/Open City + Flyover + Traffic`. Double-click riêng `Traffic.unity` sẽ chỉ thấy xe và cột đèn, không có map.
-2. Menu `Hanoi/Flyover Test/Traffic/Behaviour`.
+1. Menu `Hanoi/Chùa Bộc/Mở map + traffic`. Double-click riêng `Traffic.unity` sẽ chỉ thấy xe và cột đèn, không có map.
+2. Menu `Hanoi/Traffic/Hành vi xe`.
 3. Bấm Play, rồi kéo slider. Giá trị đổi có hiệu lực ngay với cả xe đang chạy.
 
 Giá trị chỉnh lúc Play sẽ mất khi thoát Play, trừ khi bấm **Giữ thay đổi sau khi thoát Play** rồi Ctrl+S, hoặc lưu thành preset.

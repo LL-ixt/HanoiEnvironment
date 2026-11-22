@@ -4,7 +4,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 
 /// <summary>
-/// Plan TB: window "Hanoi/Flyover Test/Traffic/Behaviour": sliders for how motorbikes and cars drive (TrafficProfile),
+/// Plan TB: window "Hanoi/Traffic/Hành vi xe": sliders for how motorbikes and cars drive (TrafficProfile),
 /// the density and the presets (Assets/Hanoi/Traffic/Presets). Edits the TrafficSystem of the open scene: in edit mode
 /// they are saved with the scene, in play mode they act at once and "Giữ thay đổi" carries them over the end of play.
 /// </summary>
@@ -26,7 +26,7 @@ public class TrafficBehaviourWindow : EditorWindow
     double lastFollow;
     const float ObstacleRange = 30f;    // m: something nearer than this counts as "obstacle ahead"
 
-    [MenuItem("Hanoi/Flyover Test/Traffic/Behaviour")]
+    [MenuItem("Hanoi/Traffic/Hành vi xe")]
     public static void OpenMenu() => Open();
 
     public static TrafficBehaviourWindow Open()
@@ -261,6 +261,7 @@ public class TrafficBehaviourWindow : EditorWindow
         EditorGUILayout.LabelField("Tốc độ", $"{i.speed * 3.6f:F1} km/h  (muốn {i.wanted * 3.6f:F0} km/h, gia tốc {i.accel:+0.0;-0.0;0.0} m/s²)");
         EditorGUILayout.LabelField("Vật cản phía trước", ObstacleText(i));
         EditorGUILayout.LabelField("Làn", $"#{i.lane}{(i.isLink ? " (trong ngã tư)" : "")}{(i.onFly ? ", trên cầu vượt" : "")}, lệch ngang {i.lat:+0.0;-0.0;0.0} m");
+        EditorGUILayout.LabelField("Lách", $"dạt {i.latSpeed:+0.00;-0.00;0.00} m/s, đầu xe {i.yaw:+0;-0;0}°, tay lái {i.steer:+0;-0;0}°, nghiêng {i.lean:+0;-0;0}°");
         EditorGUILayout.LabelField("Chờ ngã tư", i.blocked ? $"{i.wait:F1} / {i.patience:F0} s" : "không");
     }
 
@@ -340,7 +341,12 @@ public class TrafficBehaviourWindow : EditorWindow
         Group("Ở ngã tư");
         Row(p, "patience", "Kiên nhẫn (giây)", "Bị chặn lâu hơn thời gian này thì xe chen vào ngã tư. Thấp = dễ chen, có thể va chạm. Ở ngã tư có đèn xe chờ thêm một chu kỳ đèn.", 1f, 20f);
         Row(p, "straightBias", "Ưu tiên đi thẳng", "Trọng số đi thẳng so với rẽ (rẽ = 1). 0 = luôn rẽ nếu có đường rẽ.", 0f, 10f);
-        if (!isCar) Row(p, "lateralSpeed", "Tốc độ dạt ngang (m/s)", "Xe máy dạt về vị trí riêng trong làn nhanh đến đâu.", 0.1f, 2f);
+        Group("Dạt ngang");
+        Row(p, "lateralSpeed", "Tốc độ dạt ngang (m/s)", "Nhanh nhất xe dạt sang chỗ của nó trong làn.", 0.1f, 2f);
+        Row(p, "lateralAccel", "Độ gắt khi lách (m/s²)", "Tốc độ dạt ngang thay đổi nhanh đến đâu: cao = bẻ lái gắt rồi trả lái gắt.", 0.3f, 4f);
+        Row(p, "maxYaw", "Góc đầu xe tối đa (độ)", "Đầu xe lệch khỏi hướng làn nhiều nhất bao nhiêu khi lách. Xe đứng yên thì không dạt ngang được.", 3f, 35f);
+        MinMax(p.FindPropertyRelative("boldMin"), p.FindPropertyRelative("boldMax"), "Độ bạo dạn",
+               "Mỗi người lái một mức, lấy ngẫu nhiên trong khoảng này. Bạo dạn = tìm khe thường hơn, ngại dạt ngang ít hơn, đi sát hơn (khoảng cách ngang còn 80 %), lết chân chen vào khe khi tắc.", 0f, 1f);
     }
 
     void DensityGUI()

@@ -10,20 +10,20 @@ using UnityEngine;
 /// chunk scenes FT_Chunk_*), from `python Map/osm_pipeline.py "<cầu vượt.osm>" --out Map/out_flyover`.
 /// Same CityPlacer / ChunkBuilder chain as the main map through CityTarget.FlyoverTest; the main map,
 /// its Build Settings and the metro scene are not touched.
-/// Menu "Hanoi/Flyover Test/..." or batch: -executeMethod FlyoverTest.RunBatch
+/// Menu "Hanoi/Dev/Chùa Bộc/..." or batch: -executeMethod FlyoverTest.RunBatch
 /// </summary>
 public static class FlyoverTest
 {
     [Serializable] class CityJ { public FlyJ[] flyovers; }
     [Serializable] class FlyJ { public string name; public float length, clear_from, clear_to; public float[] line; }
 
-    [MenuItem("Hanoi/Flyover Test/Place City + HLOD")]
+    [MenuItem("Hanoi/Dev/Chùa Bộc/Place City + HLOD")]
     public static void Place() => CityTarget.With(CityTarget.FlyoverTest, () => { CityPlacer.Run(); ChunkBuilder.Run(); });
 
-    [MenuItem("Hanoi/Flyover Test/Build Flyovers")]
+    [MenuItem("Hanoi/Dev/Chùa Bộc/Build Flyovers")]
     public static void BuildFlyovers() => CityTarget.With(CityTarget.FlyoverTest, FlyoverBuilder.Build);
 
-    [MenuItem("Hanoi/Flyover Test/Open Main + All Chunks")]
+    [MenuItem("Hanoi/Dev/Chùa Bộc/Open Main + All Chunks")]
     public static void Open() => CityTarget.With(CityTarget.FlyoverTest, OpenInTarget);
 
     static void OpenInTarget()

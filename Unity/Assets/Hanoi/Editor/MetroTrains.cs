@@ -66,7 +66,7 @@ public static class MetroTrains
         return m;
     }
 
-    [MenuItem("Hanoi/Metro/Import Train")]
+    [MenuItem("Hanoi/Dev/Import/Metro Train")]
     public static void ImportTrain()
     {
         Directory.CreateDirectory(Path.Combine(HanoiSetup.ProjectDir, ModelsDir));
