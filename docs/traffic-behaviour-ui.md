@@ -1,12 +1,10 @@
 # Cửa sổ "Hành vi giao thông"
 
-Cửa sổ chỉnh cách xe máy và ô tô chạy trong khu test Chùa Bộc. Tài liệu này giải thích từng thuộc tính, vì sao xe bám theo nhau, số xe tối đa nghĩa là gì và những gì mô hình chưa làm được.
-
-Quá trình làm và số liệu đo chi tiết: [plan-traffic-behaviour-ui.md](plan-traffic-behaviour-ui.md).
+Cửa sổ chỉnh cách xe máy và ô tô chạy trong scene traffic của một khu vực (bản đồ mẫu hoặc khu tạo từ OSM). Tài liệu này giải thích từng thuộc tính, vì sao xe bám theo nhau, số xe tối đa nghĩa là gì và những gì mô hình chưa làm được.
 
 ## Mở cửa sổ
 
-1. Menu `Hanoi/Chùa Bộc/Mở map + traffic`. Double-click riêng `Traffic.unity` sẽ chỉ thấy xe và cột đèn, không có map.
+1. Menu `Hanoi/Mở bản đồ mẫu`, hoặc nút **Mở** của một khu trong cửa sổ `Hanoi/Tạo môi trường từ OSM…`. Double-click riêng `Traffic.unity` sẽ chỉ thấy xe và cột đèn, không có map.
 2. Menu `Hanoi/Traffic/Hành vi xe`.
 3. Bấm Play, rồi kéo slider. Giá trị đổi có hiệu lực ngay với cả xe đang chạy.
 
@@ -158,10 +156,7 @@ Từ khoảng 40 xe trở lên, xe bắt đầu chạm nhau ở chỗ nhập là
 | Đỏ cả hai pha (giây) | 0–5 | 1 | Khoảng trống giữa hai pha để xe trong ngã tư đi hết |
 | Tỷ lệ vượt đèn đỏ | 0–1 | 0 | Xác suất một xe không dừng trước đèn đó |
 
-Một chu kỳ dài `2 × (xanh + vàng + đỏ cả hai pha)`, mặc định 48 s. Ngã tư Chùa Bộc chia pha như sau:
-
-- **Pha 1:** Chùa Bộc, Đông Tác.
-- **Pha 2:** Phạm Ngọc Thạch, Tôn Thất Tùng.
+Một chu kỳ dài `2 × (xanh + vàng + đỏ cả hai pha)`, mặc định 48 s. Mỗi ngã tư có đèn chia các hướng vào thành 2 pha theo hướng đường: hai nhánh đối diện nhau đi cùng pha, hai nhánh cắt ngang đi pha còn lại.
 
 Khi đèn không xanh, xe trong tầm 60 m đủ khoảng cách phanh thì dừng, quá gần thì đi tiếp cho hết ngã tư. Mức phanh để tính: đèn vàng dùng 1,5 × Phanh êm, đèn đỏ dùng 6 m/s².
 
@@ -244,7 +239,7 @@ Giờ cao điểm dừng ở 40 xe vì lý do ở mục cảnh báo trên, khôn
 
 ### Phạm vi
 
-- Traffic chỉ có ở khu Chùa Bộc. Các khu do City Generator tạo chưa có.
+- Khu vừa tạo từ OSM chạy xe ngẫu nhiên (pool 48 xe máy + 14 ô tô). Muốn từng người có lộ trình riêng thì dùng cửa sổ `Hanoi/Traffic/Lộ trình người`.
 - Cửa sổ chỉ làm việc với một `TrafficSystem` trong scene đang mở.
 - Chỉ chọn xe được trong Scene view, không chọn được trong Game view. Xe chọn chỉ được đánh dấu bằng gizmo, không đổi màu.
 
