@@ -4,11 +4,15 @@ OSM is only a *hint*: building shapes come from the variant library, roads are r
 centrelines + a width table, tube houses are infilled along block frontages. Dirty OSM data can
 therefore only shift lots, never break geometry.
 
-    python Map/osm_pipeline.py [Map/raw/thanhxuan.osm] [--out Map/out_test] [--no-trees] [--no-motos] [--no-props]
+    python Map/osm_pipeline.py <file.osm> [--out Map/out_<name>] [--scenario Map/scenarios/<name>.json]
+                               [--poly-buildings] [--no-trees] [--no-motos] [--no-props]
+
+Normally run by the Unity window Hanoi/Tạo môi trường từ OSM (Editor/CityGenerator.cs).
 
 Outputs (Map/out/, or the --out folder):
   city.json           layout for Unity (metres, x = east, y = north, origin = centre of the bounds)
   report.png          map of the result; red = needs a human decision
+  report_traffic.png  lanes; report_signals.png traffic lights
   report.json         the same flags as a list
   *.geojson           cleaned layers in WGS84, to view/fix in QGIS
 
@@ -44,7 +48,7 @@ import shapely.prepared
 from shapely.geometry import Point, Polygon
 from shapely.ops import unary_union
 
-from pipeline.config import (CHUNK, HERE, KERB_ANGLE, KERB_H, KERB_LIP, KERB_PROFILE, KERB_STONE, KERB_VIEWS,
+from pipeline.config import (CHUNK, HERE, KERB_ANGLE, KERB_H, KERB_LIP, KERB_PROFILE, KERB_STONE,
     KERB_W, OPEN_TAGS, OVERRIDES, RAIL_CLEAR, ROAD_Y, WATER_TAGS)
 from pipeline.osm import Tiled, area_features, load_overrides, parse_osm, polygons_of, tag_match
 from pipeline.roads import build_roads, fillet_corners, kerb_lines, sidewalk_overrides
@@ -60,7 +64,7 @@ from pipeline.chunks import chunk_meshes, chunk_motos, chunk_props, chunk_trees
 from pipeline.report import report_png, save_geojson
 
 
-def main(osm_path, out=os.path.join(HERE, 'out'), skip=(), scenario=None):
+def main(osm_path, out=os.path.join(HERE, 'out'), skip=(), scenario=None, poly=False):
     os.makedirs(out, exist_ok=True)
     proj, area, nodes, ways, rels = parse_osm(osm_path)
     print(f"[osm] {len(nodes)} nodes, {len(ways)} ways, {len(rels)} relations, area {area.area / 1e6:.2f} km2")
@@ -170,7 +174,7 @@ def main(osm_path, out=os.path.join(HERE, 'out'), skip=(), scenario=None):
         chunks=chunks,
         checks=res,
     )
-    if scenario and scenario.get('poly_buildings'):   # CityPlacer extrudes the real outlines instead of stretched towers
+    if poly or (scenario and scenario.get('poly_buildings')):   # CityPlacer extrudes the real outlines instead of stretched towers
         city['poly_buildings'] = True
     with open(os.path.join(out, 'city.json'), 'w', encoding='utf-8') as f:
         json.dump(city, f, separators=(',', ':'))
@@ -183,24 +187,11 @@ def main(osm_path, out=os.path.join(HERE, 'out'), skip=(), scenario=None):
     cx, cy = area.centroid.x, area.centroid.y
     report_png(os.path.join(out, 'report_zoom.png'), area, raw_big_outlines, surface, sidewalk, water, open_, lots, big,
                flags, zoom=(cx - 300, cy - 200, cx + 300, cy + 200), median=median, rails=rails)
-    for i, (kx, ky) in enumerate(KERB_VIEWS):
-        report_png(os.path.join(out, f'report_kerb_{i}.png'), area, raw_big_outlines, surface, sidewalk, water, open_,
-                   lots, big, flags, zoom=(kx - 75, ky - 50, kx + 75, ky + 50), median=median, rails=rails,
-                   kerbs=kerbs, skirts=skirts)
-    report_png(os.path.join(out, 'report_metro.png'), area, raw_big_outlines, surface, sidewalk, water, open_, lots, big,
-               flags, zoom=(-1100, -700, -100, 100), median=median, rails=rails)
-    report_png(os.path.join(out, 'report_metro_n.png'), area, raw_big_outlines, surface, sidewalk, water, open_, lots, big,
-               flags, zoom=(-300, 0, 500, 884), median=median, rails=rails)
-    for name, zoom in (('report_trees.png', None), ('report_trees_0.png', (0, -250, 500, 100)),
-                       ('report_trees_1.png', (-700, 150, -200, 500))):
-        report_png(os.path.join(out, name), area, raw_big_outlines, surface, sidewalk, water, open_, lots, big, [],
-                   zoom=zoom, median=median, rails=rails, trees=trees)
+    report_png(os.path.join(out, 'report_trees.png'), area, raw_big_outlines, surface, sidewalk, water, open_, lots, big, [],
+               median=median, rails=rails, trees=trees, motos=motos)
     save_geojson(out, 'trees.geojson', [(dict(species=TREE_SPECIES[t['sp']], scale=t['scale'], kind=t['kind']),
                                     Point(t['x'], t['y'])) for t in trees], proj)
 
-    for name, zoom in (('report_motos_0.png', (100, -150, 250, -50)), ('report_motos_1.png', (-500, 250, -350, 350))):
-        report_png(os.path.join(out, name), area, raw_big_outlines, surface, sidewalk, water, open_, lots, big, [],
-                   zoom=zoom, median=median, rails=rails, trees=trees, motos=motos)
     save_geojson(out, 'props.geojson', [(dict(kind=PROP_KINDS[p['kind']], yaw=p['yaw']), Point(p['x'], p['y']))
                                    for p in props], proj)
     save_geojson(out, 'motos.geojson', [(dict(yaw=m['yaw']), Point(m['x'], m['y'])) for m in motos], proj)
@@ -245,8 +236,8 @@ def main(osm_path, out=os.path.join(HERE, 'out'), skip=(), scenario=None):
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')    # Vietnamese names on a cp1252 console
     args = sys.argv[1:]
-    out = os.path.join(HERE, 'out')
-    if '--out' in args:                    # separate output folder (test areas), Map/out stays untouched
+    out = None                             # default Map/out_<file name>
+    if '--out' in args:                    # output folder (the Unity window passes Map/out_<area name>)
         i = args.index('--out')
         out = os.path.abspath(args[i + 1])
         del args[i:i + 2]
@@ -257,5 +248,15 @@ if __name__ == '__main__':
             scenario = json.load(f)
         del args[i:i + 2]
     skip = tuple(a[5:] for a in args if a in ('--no-trees', '--no-motos', '--no-props'))   # CityGenerator window
-    args = [a for a in args if not a.startswith('--no-')]
-    main(args[0] if args else os.path.join(HERE, 'raw', 'paris.osm'), out, skip, scenario)
+    poly = '--poly-buildings' in args      # big buildings = real OSM outlines (same as "poly_buildings" in a scenario)
+    unknown = [a for a in args if a.startswith('--') and a not in ('--no-trees', '--no-motos', '--no-props', '--poly-buildings')]
+    args = [a for a in args if not a.startswith('--')]
+    if unknown or len(args) != 1 or not os.path.isfile(args[0]):
+        print(__doc__.split('Outputs')[0].strip())
+        print('\nerror: ' + (f'unknown option {unknown[0]}' if unknown else
+                             'give exactly one .osm file' if len(args) != 1 else f'file not found: {args[0]}'))
+        sys.exit(2)
+    if out is None:
+        stem = ''.join(c if c.isalnum() else '_' for c in os.path.splitext(os.path.basename(args[0]))[0].lower()).strip('_')
+        out = os.path.join(HERE, 'out_' + (stem or 'area'))
+    main(args[0], out, skip, scenario, poly)

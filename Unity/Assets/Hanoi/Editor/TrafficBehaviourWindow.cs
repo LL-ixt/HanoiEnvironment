@@ -270,13 +270,13 @@ public class TrafficBehaviourWindow : EditorWindow
     {
         if (FindSystem() == null)
         {
-            EditorGUILayout.HelpBox("Chưa mở scene traffic (Assets/Hanoi/FlyoverTest/Traffic.unity).", MessageType.Info);
+            EditorGUILayout.HelpBox("Chưa mở scene traffic của khu nào. Mở bản đồ mẫu, hoặc mở / tạo khu trong cửa sổ Tạo môi trường từ OSM.", MessageType.Info);
             using (new EditorGUI.DisabledScope(Application.isPlaying))
-                if (GUILayout.Button("Mở city + flyover + traffic"))
-                {
-                    if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) TrafficBuilder.Open();
-                    GUIUtility.ExitGUI();
-                }
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                if (GUILayout.Button("Mở bản đồ mẫu")) { TrafficBuilder.OpenSample(); GUIUtility.ExitGUI(); }
+                if (GUILayout.Button("Tạo môi trường từ OSM…")) { CityGenerator.Open(); GUIUtility.ExitGUI(); }
+            }
             return;
         }
         if (so == null || so.targetObject != sys) so = new SerializedObject(sys);

@@ -33,39 +33,59 @@ public static class TrafficBuilder
 
     // ------------------------------------------------------------------ build
     [MenuItem("Hanoi/Dev/Chùa Bộc/Build Traffic Scene")]
-    public static void Build() => CityTarget.With(CityTarget.FlyoverTest, BuildInTarget);
+    public static void Build() => CityTarget.With(CityTarget.FlyoverTest, () => BuildInTarget());
 
-    /// Plan GATE: the area of Map/scenarios/hust_tdn.json (Map/out_hust_tdn -> Assets/Hanoi/Areas/hust_tdn).
-    public const string GateArea = "hust_tdn";
-    [MenuItem("Hanoi/Dev/Cổng Bách Khoa/Build Traffic Scene")]
-    public static void BuildGate() => CityTarget.With(CityTarget.Area(GateArea), BuildInTarget);
-    [MenuItem("Hanoi/Cổng Bách Khoa/Mở map + traffic")]
-    public static void OpenGate() => CityTarget.With(CityTarget.Area(GateArea), OpenInTarget);
+    // ------------------------------------------------------------------ areas (CityTarget.Area)
+    [MenuItem("Hanoi/Mở bản đồ mẫu", priority = 1)]
+    public static void OpenSample() => OpenArea(CityTarget.SampleArea);
+    [MenuItem("Hanoi/Mở bản đồ mẫu", true)]
+    static bool CanOpenSample() => !EditorApplication.isPlaying;
 
-    /// Which people the traffic scene plays: the area's own roster, or the generated load of about 1000 vehicles at once.
-    public const string Roster1000 = "Roster_1000xe.asset";
-    [MenuItem("Hanoi/Cổng Bách Khoa/Lộ trình: 1000 xe (test)")]
-    public static void UseRoster1000() => UseRoster(Roster1000);
-    [MenuItem("Hanoi/Cổng Bách Khoa/Lộ trình: bình thường")]
-    public static void UseRosterNormal() => UseRoster("Roster.asset");
-    [MenuItem("Hanoi/Cổng Bách Khoa/Lộ trình: 1000 xe (test)", true)]
-    [MenuItem("Hanoi/Cổng Bách Khoa/Lộ trình: bình thường", true)]
-    static bool CanSwitchRoster() => !EditorApplication.isPlaying;
-
-    static void UseRoster(string file) => CityTarget.With(CityTarget.Area(GateArea), () =>
+    /// Map + flyovers + traffic of an area (asks to save the open scenes first).
+    public static void OpenArea(string slug)
     {
-        var roster = AssetDatabase.LoadAssetAtPath<TrafficRoster>(CityTarget.Dir + "/" + file);
-        if (roster == null) { Debug.LogWarning($"[Traffic] {CityTarget.Dir}/{file} does not exist"); return; }
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        var t = CityTarget.Area(slug);
+        if (!File.Exists(Path.Combine(HanoiSetup.ProjectDir, t.dir, t.name + "_Main.unity")))
+        {
+            EditorUtility.DisplayDialog("Không thấy khu vực", $"Chưa dựng khu \"{CityTarget.DisplayName(slug)}\" ({t.dir}).", "OK");
+            return;
+        }
+        CityTarget.With(t, OpenInTarget);
+    }
+
+    /// Traffic scene of the current CityTarget: lanes + lights are reloaded from city.json; when the scene already exists its
+    /// pool, behaviour values and roster stay (only a missing scene is built new). Returns false when the map has no lanes.
+    public static bool BuildOrUpdateInTarget()
+    {
+        if (!File.Exists(Path.Combine(HanoiSetup.ProjectDir, TargetScene))) return BuildInTarget();
+        var scene = EditorSceneManager.OpenScene(TargetScene, OpenSceneMode.Single);
         var sys = UnityEngine.Object.FindFirstObjectByType<TrafficSystem>();
-        if (sys == null || sys.gameObject.scene.path != TargetScene) { OpenInTarget(); sys = UnityEngine.Object.FindFirstObjectByType<TrafficSystem>(); }
-        sys.roster = roster;                    // saved at once, no undo step: one would mark the scene modified again after Play
+        if (sys == null) return BuildInTarget();
+        sys.net = LoadNet();
+        int n = PlacePoles(sys);
+        MapTags.TagScene(scene);
         EditorUtility.SetDirty(sys);
-        EditorSceneManager.SaveScene(sys.gameObject.scene);
-        Debug.Log($"[Traffic] roster {file}: {roster.people.Count} people, pool at play {roster.poolBikes} bikes / {roster.poolCars} cars");
-    });
+        EditorSceneManager.SaveScene(scene);
+        Debug.Log($"[Traffic] {TargetScene}: {sys.net.lanes.Count} lanes, {n} poles (pool and behaviour kept)");
+        return sys.net.lanes.Count > 0;
+    }
+
+    /// Short check that vehicles drive: 120 s of traffic from the current CityTarget's traffic scene (not saved).
+    public static string SmokeTestInTarget(out bool ok)
+    {
+        var scene = EditorSceneManager.OpenScene(TargetScene, OpenSceneMode.Single);
+        var sys = UnityEngine.Object.FindFirstObjectByType<TrafficSystem>();
+        sys.Init();
+        sys.Simulate(120f);
+        ok = sys.stats.spawned > 0;
+        string s = sys.Summary();
+        EditorSceneManager.OpenScene(TargetScene, OpenSceneMode.Single);   // drop the simulated state
+        return s;
+    }
 
     /// The traffic scene of the current CityTarget (FlyoverTest: same path as ScenePath).
-    static string TargetScene => CityTarget.Dir + "/Traffic.unity";
+    public static string TargetScene => CityTarget.Dir + "/Traffic.unity";
 
     /// The people and routes of the current CityTarget (Plan GATE R1).
     public static string RosterPath => CityTarget.Dir + "/Roster.asset";
@@ -75,7 +95,9 @@ public static class TrafficBuilder
         var c = JsonUtility.FromJson<CityJ>(File.ReadAllText(CityTarget.CityJson));
         float roadY = c.street != null ? c.street.road_y : 0.02f;
         var net = new TrafficNet();
-        var T = c.traffic;
+        var T = c.traffic ?? new TrafficJ();
+        T.lanes = T.lanes ?? new LaneJ[0];
+        T.conflicts = T.conflicts ?? new int[0];
         for (int i = 0; i < T.lanes.Length; i++)
         {
             var j = T.lanes[i];
@@ -168,7 +190,7 @@ public static class TrafficBuilder
     public static void UpdateSignals() => CityTarget.With(CityTarget.FlyoverTest, () =>
     {
         var sys = UnityEngine.Object.FindFirstObjectByType<TrafficSystem>();
-        if (sys == null) { Debug.LogWarning("[Traffic] no TrafficSystem open: open the map first (Hanoi/Chùa Bộc/Mở map + traffic or Hanoi/Cổng Bách Khoa/Mở map + traffic)"); return; }
+        if (sys == null) { Debug.LogWarning("[Traffic] no TrafficSystem open"); return; }
         Undo.RegisterFullObjectHierarchyUndo(sys.gameObject, "Update lanes + signals");
         sys.net = LoadNet();
         int n = PlacePoles(sys);
@@ -178,9 +200,12 @@ public static class TrafficBuilder
         Debug.Log($"[Traffic] {sys.net.lanes.Count} lanes, {sys.net.lanes.Count(l => l.signal > 0)} with a light, {n} poles (Ctrl+S saves the scene)");
     });
 
-    static void BuildInTarget()
+    /// New traffic scene for the current CityTarget (random traffic, or the area's Roster.asset when there is one).
+    /// Returns false (and builds nothing) when city.json has no drivable lanes.
+    public static bool BuildInTarget()
     {
         var net = LoadNet();
+        if (net.lanes.Count == 0) { Debug.LogWarning($"[Traffic] {CityTarget.CityJson} has no drivable lanes: no traffic scene"); return false; }
         var roster = AssetDatabase.LoadAssetAtPath<TrafficRoster>(RosterPath);   // who drives where, kept when the map is rebuilt; none = random traffic
         int bikes = roster != null && roster.poolBikes > 0 ? roster.poolBikes : PoolSize;
         int cars = roster != null && roster.poolCars > 0 ? roster.poolCars : PoolCars;
@@ -234,6 +259,35 @@ public static class TrafficBuilder
         int links = net.lanes.Count(l => l.link), fly = net.lanes.Count(l => l.fly && !l.link);
         Debug.Log($"[Traffic] scene {TargetScene}: {net.lanes.Count} lanes ({links} links, {fly} on the flyover), " +
                   $"{bikes} pooled bikes + {cars} cars, roster {(roster != null ? roster.people.Count : 0)} people");
+        return true;
+    }
+
+    /// Check pictures of the current CityTarget (batch -shots): map + traffic after 60 s, a drone view and a chase view of
+    /// a vehicle, files Unity_logs/shots/<prefix>*.png.
+    public static void ShotsInTarget(string prefix)
+    {
+        OpenInTarget();
+        EditorSettings.asyncShaderCompilation = false;
+        var cam = Camera.main;
+        var sys = UnityEngine.Object.FindFirstObjectByType<TrafficSystem>();
+        Vector3 centre = Vector3.zero;
+        if (sys != null && sys.net.lanes.Count > 0)
+        {
+            var b = new Bounds(sys.net.lanes[0].pts[0], Vector3.zero);
+            foreach (var l in sys.net.lanes) foreach (var q in l.pts) b.Encapsulate(q);
+            centre = b.center;
+            sys.Init();
+            sys.Simulate(60f);
+            sys.Pose();
+        }
+        HanoiSetup.Shot(cam, prefix + "1_drone", centre + new Vector3(-90f, 70f, -90f), centre);
+        if (sys != null && sys.FindVehicleNear(centre, out var p, out var fwd))
+        {
+            HanoiSetup.Shot(cam, prefix + "2_chase", p - fwd * 9f + Vector3.up * 3f, p + fwd * 6f + Vector3.up * 1f);
+            var side = new Vector3(fwd.z, 0f, -fwd.x);
+            HanoiSetup.Shot(cam, prefix + "3_street", p + fwd * 14f + side * 3f + Vector3.up * 1.7f, p + Vector3.up * 1f);
+        }
+        Debug.Log($"[Traffic] shots {prefix}* in {HanoiSetup.ShotsDir}");
     }
 
     // ------------------------------------------------------------------ open
@@ -245,7 +299,8 @@ public static class TrafficBuilder
         CityPlacer.OpenAll();
         if (File.Exists(Path.Combine(HanoiSetup.ProjectDir, FlyoverBuilder.ScenePath)))
             EditorSceneManager.OpenScene(FlyoverBuilder.ScenePath, OpenSceneMode.Additive);
-        EditorSceneManager.OpenScene(TargetScene, OpenSceneMode.Additive);
+        if (File.Exists(Path.Combine(HanoiSetup.ProjectDir, TargetScene)))
+            EditorSceneManager.OpenScene(TargetScene, OpenSceneMode.Additive);
     }
 
     // ------------------------------------------------------------------ test + shots

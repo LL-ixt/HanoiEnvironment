@@ -25,7 +25,7 @@ KERB_ANGLE = 30.0         # deg: sloped kerb face (Ref/sideway.png)
 KERB_W = round((KERB_H - KERB_LIP) / math.tan(math.radians(KERB_ANGLE)), 3)   # ~0.27 m
 KERB_STONE = 1.0          # m: kerb stone length (texture joints)
 KERB_BULGE = 0.01         # m: the sloped face is slightly convex
-KERB_VIEWS = [(-641, 294), (-381, -69)]   # report_kerb_<i>.png centres: a tertiary junction, Nguyen Trai x metro
+
 # (across, up) from the top of the sidewalk side to the road; across 0 = road edge, negative = sidewalk side
 KERB_PROFILE = [(round(-KERB_W * (1 - t), 4),
                  round(KERB_H - (KERB_H - KERB_LIP) * t + KERB_BULGE * math.sin(math.pi * t), 4))

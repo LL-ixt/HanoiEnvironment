@@ -25,8 +25,40 @@ public static class CityTarget
     /// An area made by the CityGenerator window: Map/out_<slug>/city.json -> Assets/Hanoi/Areas/<slug>.
     public static T Area(string slug) => new T
     {
-        name = slug, dir = "Assets/Hanoi/Areas/" + slug, json = "../Map/out_" + slug + "/city.json", prefix = slug + "_",
+        name = slug, dir = AreasDir + "/" + slug, json = "../Map/out_" + slug + "/city.json", prefix = slug + "_",
     };
+
+    public const string AreasDir = "Assets/Hanoi/Areas";
+
+    /// The area that ships with the project (menu Hanoi/Mở bản đồ mẫu).
+    public const string SampleArea = "sample";
+
+    /// Name shown in the UI for an area folder.
+    public static string DisplayName(string slug) => slug == SampleArea ? "Bản đồ mẫu" : slug;
+
+    /// Areas already built: folders of Assets/Hanoi/Areas holding <slug>_Main.unity (sample first).
+    public static string[] Areas()
+    {
+        string root = Path.Combine(HanoiSetup.ProjectDir, AreasDir);
+        if (!Directory.Exists(root)) return new string[0];
+        var list = new System.Collections.Generic.List<string>();
+        foreach (var d in Directory.GetDirectories(root))
+        {
+            string slug = Path.GetFileName(d);
+            if (File.Exists(Path.Combine(d, slug + "_Main.unity"))) list.Add(slug);
+        }
+        list.Sort((a, b) => a == SampleArea ? -1 : b == SampleArea ? 1 : string.CompareOrdinal(a, b));
+        return list.ToArray();
+    }
+
+    /// The area a scene belongs to (Assets/Hanoi/Areas/<slug>/...), or null.
+    public static string AreaOf(string scenePath)
+    {
+        if (string.IsNullOrEmpty(scenePath) || !scenePath.StartsWith(AreasDir + "/")) return null;
+        var rest = scenePath.Substring(AreasDir.Length + 1);
+        int i = rest.IndexOf('/');
+        return i > 0 ? rest.Substring(0, i) : null;
+    }
 
     public static T Current { get; private set; } = Main;
 

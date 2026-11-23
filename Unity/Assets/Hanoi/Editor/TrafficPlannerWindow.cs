@@ -581,7 +581,13 @@ public partial class TrafficPlannerWindow : EditorWindow
     {
         if (!FindSystem())
         {
-            EditorGUILayout.HelpBox("Chưa mở scene traffic của khu nào. Hãy mở scene (ví dụ menu Hanoi/Cổng Bách Khoa/Mở map + traffic).", MessageType.Info);
+            EditorGUILayout.HelpBox("Chưa mở scene traffic của khu nào. Mở bản đồ mẫu, hoặc mở / tạo khu trong cửa sổ Tạo môi trường từ OSM.", MessageType.Info);
+            using (new EditorGUI.DisabledScope(Application.isPlaying))
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                if (GUILayout.Button("Mở bản đồ mẫu")) { TrafficBuilder.OpenSample(); GUIUtility.ExitGUI(); }
+                if (GUILayout.Button("Tạo môi trường từ OSM…")) { CityGenerator.Open(); GUIUtility.ExitGUI(); }
+            }
             return false;
         }
         if (sys.net.nodes.Count == 0)
