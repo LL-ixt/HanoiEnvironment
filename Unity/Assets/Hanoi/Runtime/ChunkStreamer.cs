@@ -10,13 +10,11 @@ using UnityEngine.SceneManagement;
 /// the HLOD of a chunk by itself as the scene appears / disappears.
 ///
 /// Plays in the Editor (chunk scenes are loaded straight from their asset path) and in builds
-/// (scenes must be in Build Settings: CityPlacer adds them). Does nothing outside play mode.
+/// (the area's main + chunk scenes must then be in Build Settings). Does nothing outside play mode.
 /// </summary>
 [RequireComponent(typeof(CityChunks))]
 public class ChunkStreamer : MonoBehaviour
 {
-    const string MetroScene = "Assets/Hanoi/Metro/Metro.unity";     // = MetroBuilder.ScenePath
-
     public Transform target;                  // default: Camera.main
     public float loadRadius = 380f;
     public float unloadRadius = 460f;
@@ -39,21 +37,9 @@ public class ChunkStreamer : MonoBehaviour
         var r = FindAnyObjectByType<CityChunks>();
         if (r == null) return;
         if (r.GetComponent<ChunkStreamer>() == null) r.gameObject.AddComponent<ChunkStreamer>();
-        // the elevated metro has its own scene (MetroBuilder), always loaded next to the city
-        if (r.loadMetro && !SceneManager.GetSceneByPath(MetroScene).isLoaded)
-        {
-#if UNITY_EDITOR
-            if (File.Exists(MetroScene))
-                UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
-                    MetroScene, new LoadSceneParameters(LoadSceneMode.Additive));
-#else
-            if (Application.CanStreamedLevelBeLoaded(Path.GetFileNameWithoutExtension(MetroScene)))
-                SceneManager.LoadSceneAsync(Path.GetFileNameWithoutExtension(MetroScene), LoadSceneMode.Additive);
-#endif
-        }
         var cam = Camera.main;
-        // free-fly test camera, unless a camera path is driving the camera
-        if (cam != null && cam.GetComponent<FlyCamera>() == null && FindAnyObjectByType<CameraPathRun>() == null)
+        // free-fly camera
+        if (cam != null && cam.GetComponent<FlyCamera>() == null)
             cam.gameObject.AddComponent<FlyCamera>();
     }
 

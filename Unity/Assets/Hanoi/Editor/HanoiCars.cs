@@ -7,8 +7,8 @@ using UnityEngine.Rendering;
 
 /// <summary>
 /// CAR C4: VinFast LUX A2.0 (Blender/scripts/build_car.py -> Export/Vehicles: FBX, baked textures, vehicles.json)
-/// as Unity prefabs, a gallery and a physics test. Source model CC-BY-4.0 (vehicles.json "credit").
-/// Menu "Hanoi/Dev/Cars/..." (import: Hanoi/Dev/Import/Cars) or batch: -executeMethod HanoiCars.RunBatch
+/// as Unity prefabs. Source model CC-BY-4.0 (vehicles.json "credit").
+/// Menu Hanoi/Dev/Import/Cars or batch: -executeMethod HanoiCars.RunBatch
 /// Prefabs (Assets/Hanoi/Vehicles/Prefabs):
 ///   SM_Car_LuxA2_C0..C5  parked car, one prefab per paint colour (merged mesh per LOD), static BoxCollider.
 ///   SM_Car_LuxA2_Rig     driving car: Body, SteerFL/FR > WheelFL/FR, WheelRL/RR pivots + CarRig (kinematic
@@ -21,8 +21,6 @@ public static class HanoiCars
     const string ModelsDir = Root + "/Models";
     const string PrefabDir = Root + "/Prefabs";
     const string TexDir = Root + "/Textures";
-    const string GalleryScene = Root + "/CarGallery.unity";
-    const string PhysicsScene = Root + "/CarPhysicsTest.unity";
     public const string ParkedId = "SM_Car_LuxA2";
     const string RigId = "SM_Car_LuxA2_Rig";
 
@@ -209,129 +207,5 @@ public static class HanoiCars
     public static GameObject LoadPrefab(string id) => AssetDatabase.LoadAssetAtPath<GameObject>($"{PrefabDir}/{id}.prefab");
     public static GameObject LoadParked(int k) => LoadPrefab(ColourId(k));
 
-    // ------------------------------------------------------------------ gallery
-    [MenuItem("Hanoi/Dev/Cars/Build Car Gallery")]
-    public static void BuildGallery()
-    {
-        var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
-        HanoiLighting.Apply();
-        var cam = Camera.main;
-        cam.farClipPlane = 2000f; cam.nearClipPlane = 0.05f; cam.fieldOfView = 60f;
-        var asphalt = HanoiSetup.LitMaterial("M_Asphalt", new Color(0.18f, 0.18f, 0.19f), 0.2f);
-        HanoiSetup.Box("Ground", new Vector3(0, -0.05f, 0), new Vector3(1000, 0.1f, 1000), asphalt);
-        var root = new GameObject("CarGallery").transform;
-        // a row of parked cars along X, one per colour, + a bike for scale
-        for (int k = 0; k < Paints.Length; k++)
-        {
-            var c = (GameObject)PrefabUtility.InstantiatePrefab(LoadParked(k), root);
-            c.transform.SetPositionAndRotation(new Vector3((k - 2.5f) * 2.6f, 0f, 0f), Quaternion.identity);
-        }
-        var bike = HanoiMotos.LoadParked(0);
-        if (bike != null)
-        {
-            var b = (GameObject)PrefabUtility.InstantiatePrefab(bike, root);
-            b.transform.SetPositionAndRotation(new Vector3(9.5f, 0f, 0f), Quaternion.identity);
-        }
-        // LOD comparison and the rig (steered), away from the row
-        var lodRoot = new GameObject("LodCompare").transform;
-        for (int k = 0; k < 3; k++)
-        {
-            var c = (GameObject)PrefabUtility.InstantiatePrefab(LoadParked(3), lodRoot);
-            c.name = $"Car_forceLOD{k}";
-            c.transform.SetPositionAndRotation(new Vector3(200f + k * 2.6f, 0f, 200f), Quaternion.identity);
-        }
-        var rig = (GameObject)PrefabUtility.InstantiatePrefab(LoadPrefab(RigId), lodRoot);
-        rig.transform.SetPositionAndRotation(new Vector3(200f + 9f, 0f, 200f), Quaternion.identity);
-        rig.GetComponent<CarRig>().Drive(0.7f, 25f);                  // steered + rolled, to show the pivots
-        EditorSceneManager.SaveScene(scene, GalleryScene);
-        Debug.Log($"[Cars] gallery -> {GalleryScene}");
-        CaptureShots();
-    }
-
-    [MenuItem("Hanoi/Dev/Cars/Capture Car Shots")]
-    public static void CaptureShots()
-    {
-        if (EditorSceneManager.GetActiveScene().path != GalleryScene)
-            EditorSceneManager.OpenScene(GalleryScene);
-        EditorSettings.asyncShaderCompilation = false;
-        var cam = Camera.main;
-        HanoiSetup.Shot(cam, "car_c4_1_row", new Vector3(-9f, 2.4f, 9.5f), new Vector3(0f, 0.6f, 0f));
-        HanoiSetup.Shot(cam, "car_c4_2_front", new Vector3(-2.2f, 1.3f, 5.6f), new Vector3(-3.9f, 0.7f, 0f));   // nose = +z
-        HanoiSetup.Shot(cam, "car_c4_3_rear", new Vector3(5.5f, 1.5f, -6.5f), new Vector3(3.9f, 0.7f, 0f));
-        HanoiSetup.Shot(cam, "car_c4_4_wheel", new Vector3(-6.0f, 0.6f, -2.3f), new Vector3(-7.3f, 0.35f, -1.45f));
-        var groups = Object.FindObjectsByType<LODGroup>(FindObjectsSortMode.None).Where(g => g.name.Contains("_forceLOD")).ToArray();
-        foreach (var g in groups) g.ForceLOD(int.Parse(g.name.Substring(g.name.Length - 1)));
-        HanoiSetup.Shot(cam, "car_c4_5_lods_rig", new Vector3(206f, 2.6f, 191f), new Vector3(206f, 0.6f, 200f));
-        foreach (var g in groups) g.ForceLOD(-1);
-        Debug.Log($"[Cars] shots in {HanoiSetup.ShotsDir}");
-    }
-
-    // ------------------------------------------------------------------ physics test
-    /// The rig with AddPhysics() dropped on a flat ground (scripted simulation): it must settle on its four
-    /// wheels at the modelled ride height, then drive straight and turn. Saves CarPhysicsTest.unity (press Play,
-    /// arrow keys = CarTestDrive).
-    [MenuItem("Hanoi/Dev/Cars/Physics Test")]
-    public static void PhysicsTest()
-    {
-        var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
-        HanoiLighting.Apply();
-        var asphalt = HanoiSetup.LitMaterial("M_Asphalt", new Color(0.18f, 0.18f, 0.19f), 0.2f);
-        HanoiSetup.Box("Ground", new Vector3(0, -0.05f, 0), new Vector3(1000, 0.1f, 1000), asphalt);
-        GameObject.Find("Ground").AddComponent<BoxCollider>();      // HanoiSetup.Box drops colliders; top y = 0
-        var go =(GameObject)PrefabUtility.InstantiatePrefab(LoadPrefab(RigId));
-        go.transform.position = new Vector3(0f, 0.3f, 0f);           // dropped from 30 cm
-        var rig = go.GetComponent<CarRig>();
-        var rb = rig.AddPhysics();
-        go.AddComponent<CarTestDrive>();
-        Physics.SyncTransforms();
-
-        var mode = Physics.simulationMode;
-        Physics.simulationMode = SimulationMode.Script;
-        const float dt = 0.02f;
-        void Run(float seconds, float torque, float steer)
-        {
-            rig.SetControls(torque, steer);
-            for (float t = 0; t < seconds; t += dt) { Physics.Simulate(dt); rig.SyncWheels(); }
-        }
-        float axleModel = rig.wheelRadius;
-        Run(3f, 0f, 0f);
-        float restY = go.transform.position.y;
-        float wheelY = (rig.wheelFL.position.y + rig.wheelFR.position.y + rig.wheelRL.position.y + rig.wheelRR.position.y) / 4f;
-        float tilt = Vector3.Angle(go.transform.up, Vector3.up);
-        bool grounded = rig.colFL.isGrounded && rig.colFR.isGrounded && rig.colRL.isGrounded && rig.colRR.isGrounded;
-        Debug.Log($"[Cars] physics rest: root y {restY:F3} (0 = modelled ride height), wheel centres y {wheelY:F3} " +
-                  $"(axle {axleModel:F3}), tilt {tilt:F2} deg, all wheels grounded {grounded}, colliderLift {rig.colliderLift}");
-        HanoiSetup.Shot(Camera.main, "car_c4_6_physics_rest", go.transform.position + new Vector3(-5f, 1.2f, -4f), go.transform.position + Vector3.up * 0.5f);
-
-        var p0 = go.transform.position;
-        Run(4f, 900f, 0f);
-        var p1 = go.transform.position;
-        float speed = rb.linearVelocity.magnitude;
-        Run(3f, 600f, 25f);
-        var p2 = go.transform.position;
-        float yaw = Vector3.SignedAngle(Vector3.forward, go.transform.forward, Vector3.up);
-        Run(3f, 0f, 0f);
-        rig.SetControls(0f, 0f, 3000f);
-        for (float t = 0; t < 2f; t += dt) { Physics.Simulate(dt); rig.SyncWheels(); }
-        float minY = Mathf.Min(p1.y, p2.y, go.transform.position.y);
-        Debug.Log($"[Cars] physics drive: straight 4 s -> {Vector3.Distance(p0, p1):F1} m along z {p1.z - p0.z:F1}, " +
-                  $"speed {speed * 3.6f:F0} km/h; steering 3 s -> yaw {yaw:F0} deg; root y stays {minY:F3}..; " +
-                  $"after braking speed {rb.linearVelocity.magnitude * 3.6f:F1} km/h, grounded " +
-                  $"{rig.colFL.isGrounded && rig.colFR.isGrounded && rig.colRL.isGrounded && rig.colRR.isGrounded}");
-        HanoiSetup.Shot(Camera.main, "car_c4_7_physics_drive", go.transform.position + new Vector3(-6f, 2f, -5f), go.transform.position + Vector3.up * 0.5f);
-        Physics.simulationMode = mode;
-
-        // the saved scene starts from rest at the origin (Play: arrow keys)
-        go.transform.SetPositionAndRotation(new Vector3(0f, restY, 0f), Quaternion.identity);
-        rb.linearVelocity = Vector3.zero; rb.angularVelocity = Vector3.zero;
-        Camera.main.transform.SetPositionAndRotation(new Vector3(0f, 3f, -8f), Quaternion.Euler(12f, 0f, 0f));
-        EditorSceneManager.SaveScene(scene, PhysicsScene);
-    }
-
-    public static void RunBatch()
-    {
-        ImportCars();
-        BuildGallery();
-        PhysicsTest();
-    }
+    public static void RunBatch() => ImportCars();
 }

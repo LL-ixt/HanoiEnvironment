@@ -1,22 +1,19 @@
 using System;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using Debug = UnityEngine.Debug;
 
 /// <summary>
-/// TRAFFIC T3: the Chùa Bộc test area's traffic. Reads city.json "traffic" (Map/pipeline/traffic.py) into a
-/// TrafficNet, pools motorbikes with riders (SM_Moto_SH_Rig + HanoiRiders.Ride) and saves
-/// Assets/Hanoi/FlyoverTest/Traffic.unity (one TrafficSystem; open it next to the city + flyover scenes and press
-/// Play). Menus "Hanoi/Chùa Bộc", "Hanoi/Cổng Bách Khoa", "Hanoi/Dev/..." or batch: -executeMethod TrafficBuilder.RunBatch
-/// (build, simulate 120 s from the editor, log the numbers, shots ft_t3_*).
+/// Traffic scene of an area (Assets/Hanoi/Areas/&lt;area&gt;/Traffic.unity): reads city.json "traffic" + "signals"
+/// (Map/pipeline/traffic.py, signals.py) into a TrafficNet, pools motorbikes with riders (SM_Moto_SH_Rig + HanoiRiders.Ride)
+/// and cars (SM_Car_LuxA2_Rig), places the traffic light poles. One TrafficSystem; open it next to the map scenes and press
+/// Play. Without a Roster.asset in the area folder the traffic is random; people with their own routes are planned in the
+/// window Hanoi/Traffic/Lộ trình người. Called by CityGenerator (Hanoi/Tạo môi trường từ OSM) inside CityTarget.With.
 /// </summary>
 public static class TrafficBuilder
 {
-    public const string ScenePath = "Assets/Hanoi/FlyoverTest/Traffic.unity";
     const int PoolSize = 48;      // bikes
     const int PoolCars = 14;      // cars (~15 % of the traffic)
 
@@ -31,9 +28,6 @@ public static class TrafficBuilder
     [Serializable] class JunctionJ { public int id; public int[] links; }
     [Serializable] class ApproachJ { public int junction, phase; public string name; public int[] lanes; public float[] stops; public bool pole; public float x, y, yaw; }
 
-    // ------------------------------------------------------------------ build
-    [MenuItem("Hanoi/Dev/Chùa Bộc/Build Traffic Scene")]
-    public static void Build() => CityTarget.With(CityTarget.FlyoverTest, () => BuildInTarget());
 
     // ------------------------------------------------------------------ areas (CityTarget.Area)
     [MenuItem("Hanoi/Mở bản đồ mẫu", priority = 1)]
@@ -60,7 +54,7 @@ public static class TrafficBuilder
     {
         if (!File.Exists(Path.Combine(HanoiSetup.ProjectDir, TargetScene))) return BuildInTarget();
         var scene = EditorSceneManager.OpenScene(TargetScene, OpenSceneMode.Single);
-        var sys = UnityEngine.Object.FindFirstObjectByType<TrafficSystem>();
+        var sys = UnityEngine.Object.FindAnyObjectByType<TrafficSystem>();
         if (sys == null) return BuildInTarget();
         sys.net = LoadNet();
         int n = PlacePoles(sys);
@@ -75,7 +69,7 @@ public static class TrafficBuilder
     public static string SmokeTestInTarget(out bool ok)
     {
         var scene = EditorSceneManager.OpenScene(TargetScene, OpenSceneMode.Single);
-        var sys = UnityEngine.Object.FindFirstObjectByType<TrafficSystem>();
+        var sys = UnityEngine.Object.FindAnyObjectByType<TrafficSystem>();
         sys.Init();
         sys.Simulate(120f);
         ok = sys.stats.spawned > 0;
@@ -84,7 +78,7 @@ public static class TrafficBuilder
         return s;
     }
 
-    /// The traffic scene of the current CityTarget (FlyoverTest: same path as ScenePath).
+    /// The traffic scene of the current CityTarget.
     public static string TargetScene => CityTarget.Dir + "/Traffic.unity";
 
     /// The people and routes of the current CityTarget (Plan GATE R1).
@@ -185,21 +179,6 @@ public static class TrafficBuilder
         return sys.poles.Count;
     }
 
-    /// Lanes + poles of the current city.json into the open traffic scene: the pool and the behaviour values stay.
-    [MenuItem("Hanoi/Dev/Chùa Bộc/Update Lanes + Signals")]
-    public static void UpdateSignals() => CityTarget.With(CityTarget.FlyoverTest, () =>
-    {
-        var sys = UnityEngine.Object.FindFirstObjectByType<TrafficSystem>();
-        if (sys == null) { Debug.LogWarning("[Traffic] no TrafficSystem open"); return; }
-        Undo.RegisterFullObjectHierarchyUndo(sys.gameObject, "Update lanes + signals");
-        sys.net = LoadNet();
-        int n = PlacePoles(sys);
-        MapTags.TagScene(sys.gameObject.scene);
-        EditorUtility.SetDirty(sys);
-        EditorSceneManager.MarkSceneDirty(sys.gameObject.scene);
-        Debug.Log($"[Traffic] {sys.net.lanes.Count} lanes, {sys.net.lanes.Count(l => l.signal > 0)} with a light, {n} poles (Ctrl+S saves the scene)");
-    });
-
     /// New traffic scene for the current CityTarget (random traffic, or the area's Roster.asset when there is one).
     /// Returns false (and builds nothing) when city.json has no drivable lanes.
     public static bool BuildInTarget()
@@ -269,7 +248,7 @@ public static class TrafficBuilder
         OpenInTarget();
         EditorSettings.asyncShaderCompilation = false;
         var cam = Camera.main;
-        var sys = UnityEngine.Object.FindFirstObjectByType<TrafficSystem>();
+        var sys = UnityEngine.Object.FindAnyObjectByType<TrafficSystem>();
         Vector3 centre = Vector3.zero;
         if (sys != null && sys.net.lanes.Count > 0)
         {
@@ -291,9 +270,6 @@ public static class TrafficBuilder
     }
 
     // ------------------------------------------------------------------ open
-    [MenuItem("Hanoi/Chùa Bộc/Mở map + traffic")]
-    public static void Open() => CityTarget.With(CityTarget.FlyoverTest, OpenInTarget);
-
     internal static void OpenInTarget()
     {
         CityPlacer.OpenAll();
@@ -303,88 +279,7 @@ public static class TrafficBuilder
             EditorSceneManager.OpenScene(TargetScene, OpenSceneMode.Additive);
     }
 
-    // ------------------------------------------------------------------ test + shots
-    [MenuItem("Hanoi/Dev/Chùa Bộc/Traffic Test + Shots")]
-    public static void RunTest() => CityTarget.With(CityTarget.FlyoverTest, TestInTarget);
-
-    static void TestInTarget()
-    {
-        OpenInTarget();
-        EditorSettings.asyncShaderCompilation = false;
-        var sys = UnityEngine.Object.FindFirstObjectByType<TrafficSystem>();
-        sys.Init();
-        sys.Populate(32);
-        const float dt = 0.05f;
-        var sw = new Stopwatch();
-        for (int t = 1; t <= 120; t++)
-        {
-            sw.Start();
-            for (float x = 0f; x < 1f; x += dt) sys.Step(dt);
-            sw.Stop();
-            if (t % 30 == 0) Debug.Log($"[Traffic] T3 t = {t} s: {sys.Summary()}");
-        }
-        sys.Pose();
-        foreach (var o in sys.stats.overlaps) Debug.Log("[Traffic] overlap " + o);
-        Debug.Log($"[Traffic] T3 cost of the model: {sw.Elapsed.TotalMilliseconds / (120f / dt):F3} ms per 50 ms step " +
-                  $"({sys.ActiveCount} bikes)");
-
-        var (flys, roadY) = FlyoverBuilder.Load();
-        var f = flys[0];
-        var path = new FlyoverBuilder.Path3(f, roadY);
-        Vector3 G(float s) { var q = path.Pos(s); q.y = 0.2f; return q; }
-        var mid = G((f.clear_from + f.clear_to) / 2f);
-        var inward = new Vector3(-mid.x, 0f, -mid.z).normalized;
-        var cam = Camera.main;
-        // eye level on the road: a ground lane point 30-45 m from the junction, looking at it
-        Vector3 eye = mid + inward * 38f;
-        float bestD = float.MaxValue;
-        foreach (var l in sys.net.lanes)
-        {
-            if (l.link || l.fly) continue;
-            foreach (var q in l.pts)
-            {
-                float d = Vector3.Distance(new Vector3(q.x, 0f, q.z), new Vector3(mid.x, 0f, mid.z));
-                if (d > 30f && d < 45f && Mathf.Abs(d - 38f) < bestD) { bestD = Mathf.Abs(d - 38f); eye = q; }
-            }
-        }
-        HanoiSetup.Shot(cam, "ft_t3_1_junction_eye", eye + Vector3.up * 1.7f, mid + Vector3.up * 1.2f);
-        HanoiSetup.Shot(cam, "ft_t3_2_drone", mid + inward * 55f + Vector3.up * 32f, mid);
-        HanoiSetup.ShotSized(cam, "ft_t3_3_top", mid + Vector3.up * 220f, mid, 1600, 1600);
-        float sd = f.clear_from - 30f;
-        var right = new Vector3(path.Dir(sd).z, 0f, -path.Dir(sd).x);
-        HanoiSetup.Shot(cam, "ft_t3_4_deck", path.Pos(sd) + Vector3.up * 1.5f + right * 1.5f, path.Pos(sd + 60f) + Vector3.up * 1f);
-        if (sys.FindVehicle(true, out var p, out var fwd) || sys.FindVehicle(false, out p, out fwd))
-            HanoiSetup.Shot(cam, "ft_t3_5_chase", p - fwd * 7f + Vector3.up * 3f, p + Vector3.up * 1f);
-        if (sys.FindVehicleNear(mid, out p, out fwd))
-            HanoiSetup.Shot(cam, "ft_t3_6_near_junction", p - fwd * 9f + Vector3.up * 2.4f + new Vector3(fwd.z, 0f, -fwd.x) * 2.5f, p + Vector3.up * 1f);
-        if (sys.FindCar(mid, out p, out fwd))
-        {
-            var side = new Vector3(fwd.z, 0f, -fwd.x);
-            HanoiSetup.Shot(cam, "ft_t4_1_car_chase", p - fwd * 10f + Vector3.up * 3f + side * 2f, p + Vector3.up * 1f);
-            HanoiSetup.Shot(cam, "ft_t4_2_car_side", p + side * 8f + fwd * 4f + Vector3.up * 1.6f, p + Vector3.up * 0.8f);
-        }
-        if (sys.FindVehicleNear(mid + inward * 60f, out p, out fwd))
-            HanoiSetup.Shot(cam, "ft_t3_7_front", p + fwd * 12f + Vector3.up * 1.6f, p + Vector3.up * 1f);
-        Debug.Log($"[Traffic] shots in {HanoiSetup.ShotsDir}");
-    }
-
-    /// 120 s of traffic for several seeds (collisions, forced entries, waits): checks the rules are not luck.
-    public static void RunSeeds() => CityTarget.With(CityTarget.FlyoverTest, () =>
-    {
-        EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
-        var sys = UnityEngine.Object.FindFirstObjectByType<TrafficSystem>();
-        foreach (int seed in new[] { 1, 2, 3, 4, 5, 6 })
-        {
-            sys.seed = seed;
-            sys.Init();
-            sys.Populate(32);
-            sys.Simulate(120f);
-            Debug.Log($"[Traffic] seed {seed}: {sys.Summary()}");
-            foreach (var o in sys.stats.overlaps.Take(6)) Debug.Log($"[Traffic] seed {seed} overlap " + o);
-        }
-    });
-
-    // ------------------------------------------------------------------ behaviour presets (Plan TB)
+    // ------------------------------------------------------------------ behaviour presets
     public const string PresetDir = "Assets/Hanoi/Traffic/Presets";
 
     /// The default presets: only the missing ones are created, edits made in the Behaviour window stay.
@@ -420,10 +315,4 @@ public static class TrafficBuilder
 
     public static TrafficPreset[] LoadPresets() => AssetDatabase.FindAssets("t:TrafficPreset", new[] { PresetDir })
         .Select(g => AssetDatabase.LoadAssetAtPath<TrafficPreset>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
-
-    public static void RunBatch()
-    {
-        Build();
-        RunTest();
-    }
 }

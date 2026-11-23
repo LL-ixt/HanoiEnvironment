@@ -48,7 +48,7 @@ public partial class TrafficPlannerWindow : EditorWindow
     TrafficRoster Roster => sys != null ? sys.roster : null;
     RosterRoute Route => Roster != null ? Roster.routes.Find(r => r.id == routeId) : null;
 
-    [MenuItem("Hanoi/Traffic/Lộ trình người")]
+    [MenuItem("Hanoi/Traffic/Lộ trình người", priority = 21)]
     public static TrafficPlannerWindow Open()
     {
         var w = GetWindow<TrafficPlannerWindow>("Lộ trình người");
@@ -77,7 +77,7 @@ public partial class TrafficPlannerWindow : EditorWindow
 
     bool FindSystem()
     {
-        if (sys == null) { sys = FindFirstObjectByType<TrafficSystem>(); router = null; }
+        if (sys == null) { sys = FindAnyObjectByType<TrafficSystem>(); router = null; }
         if (sys == null) return false;
         if (router == null || routerNet != sys.net)
         {

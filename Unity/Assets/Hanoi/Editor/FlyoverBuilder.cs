@@ -16,7 +16,7 @@ using UnityEngine.SceneManagement;
 /// curb + galvanised railing, round piers with a collar) follows the reference photos.
 ///  - 'deck' parts: slab + box girder on round piers; 'ramp' parts: solid approach between walls.
 ///  - Pieces of ~60 m, each a LODGroup: LOD0 body + railing + markings, LOD1 body only.
-/// Menu "Hanoi/Dev/Chùa Bộc/Build Flyovers" (FlyoverTest.cs) or batch FlyoverTest.RunF3Batch.
+/// Called by CityGenerator for the flyovers of an area.
 /// </summary>
 public static class FlyoverBuilder
 {

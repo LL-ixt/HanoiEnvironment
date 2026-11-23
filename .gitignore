@@ -40,20 +40,9 @@ sysinfo.txt
 *.VC.db
 mono_crash.*
 
-# Generated map data, rebuilt by CityPlacer / ChunkBuilder / MetroBuilder from the pipeline output.
-# HLOD meshes (~250 MB) come from Hanoi > City > Build HLOD; metro mesh from MetroBuilder.RebuildBatch.
-Unity/Assets/Hanoi/City/HLOD/
-Unity/Assets/Hanoi/City/HLOD.meta
-Unity/Assets/Hanoi/Metro/Generated/
-Unity/Assets/Hanoi/Metro/Generated.meta
-# flyover test area: HLOD (Hanoi > Flyover Test > Place City + HLOD), flyover meshes (> Build Flyovers)
-Unity/Assets/Hanoi/FlyoverTest/HLOD/
-Unity/Assets/Hanoi/FlyoverTest/HLOD.meta
-Unity/Assets/Hanoi/FlyoverTest/Generated/
-Unity/Assets/Hanoi/FlyoverTest/Generated.meta
-# Chunk scenes (~140 MB) can hold hand edits (locked buildings); uncomment only if you never edit by hand:
-# Unity/Assets/Hanoi/City/Chunks/
-# Unity/Assets/Hanoi/City/Chunks.meta
+# Unity scene auto-recovery after a crash
+Unity/Assets/_Recovery/
+Unity/Assets/_Recovery.meta
 
 # ============================================================ Player builds, logs, benchmarks
 Builds/
@@ -76,11 +65,11 @@ venv/
 # ============================================================ Downloaded archives / derived data
 # Raw CC0 texture zips (the extracted maps are what the scripts read)
 Textures/src/**/*.zip
-# Pipeline scratch output and backups (the .geojson / city.json files stay)
-Map/out/*.png
+# Pipeline output of the areas you generate (Map/out_<area>); only the sample map ships with the repository
+Map/out/
+Map/out_*/
+!Map/out_sample/
 Map/out_*/*.png
-Map/out/city_before_*.json
-Map/out/*_shot.json
 
 # ============================================================ OS / editors / tools
 .DS_Store

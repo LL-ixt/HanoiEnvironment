@@ -10,8 +10,8 @@ using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// M3: put the variant library on the cleaned map (Map/out/city.json) and write one scene per
-/// 200 m chunk (Assets/Hanoi/City/Chunks) + a main scene listing them.
+/// Puts the variant library on the cleaned map (Map/out_<area>/city.json) and writes one scene per
+/// 200 m chunk (Assets/Hanoi/Areas/<area>/Chunks) + a main scene listing them.
 ///  - Tube-house lots: consecutive lots along one block edge form a row; TubeHousePicker picks
 ///    the variants (no identical neighbours, side windows at row ends and height steps). The house
 ///    is stretched across the lot width (x) and to the lot depth (z).
@@ -20,11 +20,11 @@ using UnityEngine.SceneManagement;
 ///  - Manual edits survive re-runs: locked PlacedBuildings and hand-added objects are kept, lots
 ///    whose building was deleted by hand are tombstoned (CityPlacement.asset).
 /// Map metres: x = east, y = north  ->  Unity x = east, z = north.
-/// Menu "Hanoi/Dev/Map chính/..." or batch: -executeMethod CityPlacer.RunBatch
+/// Called by CityGenerator inside CityTarget.With(CityTarget.Area(...)).
 /// </summary>
 public static class CityPlacer
 {
-    // main map by default; a test area via CityTarget.With (FlyoverTest.cs)
+    // the area of CityTarget.With (CityGenerator)
     static string CityDir => CityTarget.Dir;
     static string ChunkDir => CityTarget.ChunkDir;
     static string MainScene => CityTarget.MainScene;
@@ -270,7 +270,6 @@ public static class CityPlacer
     }
 
     // ------------------------------------------------------------------ run
-    [MenuItem("Hanoi/Dev/Map chính/Place City (all chunks)")]
     public static void Run()
     {
         var t0 = DateTime.Now;
@@ -515,128 +514,20 @@ public static class CityPlacer
         var reg = new GameObject("CityChunks").AddComponent<CityChunks>();
         reg.chunkSize = g.size;
         reg.chunks = chunks;
-        reg.loadMetro = CityTarget.IsMain;           // the metro scene is laid out on the main map
         reg.gameObject.AddComponent<ChunkStreamer>();
         MapTags.TagScene(scene);
         EditorSceneManager.SaveScene(scene, MainScene);
         HanoiLighting.BakeEnvironment();
         EditorSceneManager.SaveScene(scene, MainScene);
-
-        // build settings: main scene first, then every chunk (needed to stream them in a player build);
-        // a test area never replaces the main map there
-        if (!CityTarget.IsMain) return;
-        EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(MainScene, true) }
-            .Concat(chunks.Select(c => new EditorBuildSettingsScene(c.scenePath, true)))
-            .Concat(File.Exists(Path.Combine(HanoiSetup.ProjectDir, MetroBuilder.ScenePath))
-                ? new[] { new EditorBuildSettingsScene(MetroBuilder.ScenePath, true) } : new EditorBuildSettingsScene[0]).ToArray();
     }
 
     // ------------------------------------------------------------------ viewing
-    [MenuItem("Hanoi/Dev/Map chính/Open Main + All Chunks")]
     public static void OpenAll()
     {
         EditorSceneManager.OpenScene(MainScene, OpenSceneMode.Single);
-        var reg = UnityEngine.Object.FindFirstObjectByType<CityChunks>();
+        var reg = UnityEngine.Object.FindAnyObjectByType<CityChunks>();
         foreach (var c in reg.chunks)
             EditorSceneManager.OpenScene(c.scenePath, OpenSceneMode.Additive);
-        if (CityTarget.IsMain && File.Exists(Path.Combine(HanoiSetup.ProjectDir, MetroBuilder.ScenePath)))      // elevated metro (own scene)
-            EditorSceneManager.OpenScene(MetroBuilder.ScenePath, OpenSceneMode.Additive);
         reg.SyncHlod();                      // chunk loaded -> its HLOD is hidden (CityChunks.Update keeps it so)
-    }
-
-    public static void Shots()
-    {
-        OpenAll();
-        EditorSettings.asyncShaderCompilation = false;
-        var city = LoadCity();
-        var cam = Camera.main;
-        // a dense street (chunk 10,4 has the most lots) and the Royal City towers
-        var focus = new Vector2(820f, 16f);
-        var lot = city.lots.OrderBy(l => (new Vector2(l.cx, l.cy) - focus).sqrMagnitude).First();
-        var p = new Vector3(lot.cx, 0f, lot.cy);
-        var f = new Vector3(lot.front[0], 0f, lot.front[1]);
-        var right = new Vector3(-f.z, 0f, f.x);
-        HanoiSetup.Shot(cam, "m3_1_street", p + f * 5f + Vector3.up * 1.7f - right * 12f, p + right * 25f + Vector3.up * 6f + f * 1f);
-        HanoiSetup.Shot(cam, "m3_2_drone", p + f * 70f + Vector3.up * 80f - right * 60f, p);
-        var r5 = city.buildings.FirstOrDefault(b => b.name == "R5") ?? city.buildings[0];
-        var t = new Vector3(r5.cx, 30f, r5.cy);
-        HanoiSetup.Shot(cam, "m3_3_towers", t + new Vector3(-380f, 160f, -380f), t);
-        HanoiSetup.Shot(cam, "m3_4_overview", new Vector3(-1100f, 1100f, -1500f), new Vector3(0f, 0f, 0f));
-        Debug.Log($"[City] shots: street at lot ({lot.cx}, {lot.cy}), towers at {r5.name}");
-    }
-
-    public static void RunBatch()
-    {
-        Run();
-        Shots();
-    }
-
-    /// Nguyễn Trãi under metro 2A (corridor between the two carriageways): drone, eye level, far HLOD.
-    public static void MetroShots()
-    {
-        OpenAll();
-        EditorSettings.asyncShaderCompilation = false;
-        var cam = Camera.main;
-        var a = new Vector3(-863f, 0f, -446f);          // two points on the viaduct centreline (city.json rails)
-        var b = new Vector3(22f, 0f, 195f);
-        var dir = (b - a).normalized;
-        var p = Vector3.Lerp(a, b, 0.25f);
-        HanoiSetup.Shot(cam, "r1_1_drone", p - dir * 90f + Vector3.up * 55f, p + dir * 120f);
-        HanoiSetup.Shot(cam, "r1_2_street", p + Vector3.up * 1.7f, p + dir * 100f + Vector3.up * 3f);
-        EditorSceneManager.OpenScene(MainScene, OpenSceneMode.Single);      // HLOD only
-        HanoiSetup.Shot(Camera.main, "r1_3_hlod", p - dir * 300f + Vector3.up * 220f, p + dir * 150f);
-    }
-
-    /// Raised sidewalk + kerb checks: junction from above, eye level, close-up on the kerb, Nguyen Trai under the metro.
-    public static void StreetShots()
-    {
-        OpenAll();
-        EditorSettings.asyncShaderCompilation = false;
-        var cam = Camera.main;
-        var j = new Vector3(-641f, 0.22f, 294f);              // junction of report_kerb_0.png
-        HanoiSetup.Shot(cam, "s2_1_junction_top", j + new Vector3(0f, 60f, -1f), j);
-        HanoiSetup.Shot(cam, "s2_2_eye", new Vector3(-626f, 1.7f, 284f), new Vector3(-650f, 1.2f, 298f));
-        HanoiSetup.Shot(cam, "s2_3_kerb_close", new Vector3(-646f, 1.0f, 291f), new Vector3(-652f, 0.1f, 298f));
-        var n = new Vector3(-381f, 0.22f, -69f);              // Nguyen Trai x metro (report_kerb_1.png)
-        HanoiSetup.Shot(cam, "s2_4_nguyentrai", n + new Vector3(30f, 25f, 40f), n);
-        HanoiSetup.Shot(cam, "s2_5_nguyentrai_eye", n + new Vector3(18f, 1.7f, 22f), n + new Vector3(-12f, 1.5f, -8f));
-    }
-
-    public static void RunStreetBatch()
-    {
-        Run();
-        StreetShots();
-    }
-
-    /// Re-run check: lock + move one house, delete another, place again -> both edits survive.
-    public static void RunLockTest()
-    {
-        string path = $"{ChunkDir}/{ChunkName(10, 4)}.unity";
-        var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
-        var houses = Root(scene, "Buildings").GetComponentsInChildren<PlacedBuilding>();
-        var moved = houses[0]; var deleted = houses[1];
-        moved.locked = true;
-        moved.transform.position += new Vector3(0f, 5f, 0f);
-        string movedKey = moved.lotKey, deletedKey = deleted.lotKey;
-        Vector3 movedPos = moved.transform.position;
-        UnityEngine.Object.DestroyImmediate(deleted.gameObject);
-        EditorSceneManager.SaveScene(scene);
-
-        Run();
-
-        scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
-        var after = Root(scene, "Buildings").GetComponentsInChildren<PlacedBuilding>();
-        var m = after.FirstOrDefault(x => x.lotKey == movedKey);
-        bool okMoved = m != null && m.locked && Vector3.Distance(m.transform.position, movedPos) < 0.01f;
-        bool okDeleted = after.All(x => x.lotKey != deletedKey);
-        Debug.Log($"[City] lock test: locked house kept at its edited position = {okMoved}, deleted lot stays empty = {okDeleted}");
-
-        // undo the test edits: unlock + restore, forget the tombstone, place again
-        if (m != null) { m.locked = false; EditorSceneManager.SaveScene(scene); }
-        var record = AssetDatabase.LoadAssetAtPath<CityPlacement>(RecordPath);
-        record.tombstones.Remove(deletedKey);
-        EditorUtility.SetDirty(record);
-        AssetDatabase.SaveAssets();
-        Run();
     }
 }

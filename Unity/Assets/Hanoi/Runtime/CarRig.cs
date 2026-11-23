@@ -26,7 +26,7 @@ public class CarRig : MonoBehaviour
     [Tooltip("Static sag of the springs under the car's weight (sets the spring rate).")]
     public float sag = 0.05f;
     [Tooltip("WheelColliders sit this far above the axles so that, loaded, the wheels rest on the modelled axles " +
-             "(measured by HanoiCars.PhysicsTest).")]
+             "(tuned with a physics drop test).")]
     public float colliderLift = 0.10f;
     public WheelCollider colFL, colFR, colRL, colRR;
 

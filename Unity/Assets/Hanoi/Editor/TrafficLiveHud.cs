@@ -46,7 +46,7 @@ public static class TrafficLiveHud
     {
         if (!Application.isPlaying) { sys = null; return; }
         double now = EditorApplication.timeSinceStartup;
-        if (sys == null && now > nextFind) { nextFind = now + 1.0; sys = Object.FindFirstObjectByType<TrafficSystem>(); }
+        if (sys == null && now > nextFind) { nextFind = now + 1.0; sys = Object.FindAnyObjectByType<TrafficSystem>(); }
         if (!Live) return;
         if (follow && sys.GetInfo(Vehicle, out var info) && SceneView.lastActiveSceneView != null) SceneView.lastActiveSceneView.pivot = info.pos;
         if (now > nextRepaint) { nextRepaint = now + 0.2; SceneView.RepaintAll(); }
@@ -58,7 +58,7 @@ public static class TrafficLiveHud
 
     public static bool SelectNode(string id)
     {
-        if (sys == null) sys = Object.FindFirstObjectByType<TrafficSystem>();
+        if (sys == null) sys = Object.FindAnyObjectByType<TrafficSystem>();
         var n = sys != null ? sys.net.nodes.Find(x => x.id == id) : null;
         if (n == null) return false;
         node = n;

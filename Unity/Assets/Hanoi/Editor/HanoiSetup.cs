@@ -6,8 +6,8 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
-/// Step 2 tooling: import the Blender kit, wire it to the Hanoi shaders, build a street test scene
-/// and capture test shots. Menu "Hanoi/..." or batch: -executeMethod HanoiSetup.RunBatch
+/// Imports the Blender tube-house kit and wires it to the Hanoi shaders; shared helpers (materials, textures, LODs,
+/// shots). Menu Hanoi/Dev/Import/Kit + Materials or batch: -executeMethod HanoiSetup.RunBatch
 /// </summary>
 public static class HanoiSetup
 {

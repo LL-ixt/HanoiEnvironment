@@ -131,11 +131,11 @@ public class TrafficSystem : MonoBehaviour
     public bool fillOncoming;
     /// Bikes held up before a junction use the whole road, stand beside riders of other turns at the stop line and enter
     /// the junction from where they stand. Off: with the 1000-vehicle roster 14 % fewer trips and waits of 17 min
-    /// (measured 2026-11-17, ChaosCheck.Measure).
+    /// (measured 2026-11-17, the ChaosCheck tool of branch traffic-chaos).
     public bool fillQueue;
     /// Bikes do not swerve in front of a rolling car that would then have to brake hard (CutsIn). Off: with the 1000-vehicle
     /// roster it cut the hard cut-ins by about a quarter but cars and bikes got slower (bikes kept off the car's column ride
-    /// beside it and block its own moves; measured 2026-11-18, 6 seeds, ChaosCheck.RunCars -carsCutIn).
+    /// beside it and block its own moves; measured 2026-11-18, 6 seeds, ChaosCheck.RunCars on branch traffic-chaos).
     public bool carCutInRule;
     [NonSerialized] public int experimentOff;   // tests only: 1 squeeze, 2 paddling, 4 home place, 8 gap middles, 16 bold look rate,
                                                 // 32 filling up to the stop line, 64 into the oncoming lane, 128 passing slow cars,
@@ -143,7 +143,7 @@ public class TrafficSystem : MonoBehaviour
                                                 // 2048 new ways when jammed + crowd-shy random turns (Plan SPREAD),
                                                 // 8192 no cut-in rule even with carCutInRule on, 16384 cars do not pick their place (and two
                                                 // cars side by side keep only the car side gap, as before)
-                                                // (4096 is taken by ChaosCheck.Measure: queue fill on)
+                                                // (4096 is taken by the ChaosCheck tool of branch traffic-chaos: queue fill on)
     [Tooltip("Count vehicles in contact (statistics only, O(N^2): off in play mode, on in the editor tests).")]
     public bool measure = true;
 

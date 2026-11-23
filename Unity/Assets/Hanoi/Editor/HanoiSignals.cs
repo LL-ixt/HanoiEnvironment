@@ -8,7 +8,7 @@ using UnityEngine.Rendering;
 /// <summary>
 /// Traffic light from Blender (Export/Signals: build_signal.py -> SM_TrafficLight.fbx, 3 LODs, 7 material slots) as a prefab
 /// with a LODGroup and a TrafficSignal. Materials (URP/Lit): M_SigBody / M_SigGrey, and for each lamp colour an Off and an
-/// On (emissive, blooms) variant shared by all poles. Menu "Hanoi/Signals/Import Signal", batch -executeMethod HanoiSignals.RunBatch.
+/// On (emissive, blooms) variant shared by all poles. Menu Hanoi/Dev/Import/Signal, batch -executeMethod HanoiSignals.RunBatch.
 /// Model: "City Traffic Light" by ghhhpoka, CC-BY 4.0 (Export/Signals/CREDIT.txt).
 /// </summary>
 public static class HanoiSignals
@@ -106,60 +106,5 @@ public static class HanoiSignals
         AssetDatabase.SaveAssets();
     }
 
-    /// Shots in a throw-away scene added next to whatever is open (far away from the city, own camera and sun): the three
-    /// vehicle states with the pedestrian head, and the three LODs side by side. Nothing of the open scenes is touched.
-    [MenuItem("Hanoi/Dev/Signals/Gallery Shots")]
-    public static void GalleryShots()
-    {
-        EditorSettings.asyncShaderCompilation = false;
-        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
-        var prev = EditorSceneManager.GetActiveScene();
-        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
-        EditorSceneManager.SetActiveScene(scene);
-        var o = new Vector3(50000f, 0f, 50000f);
-        var ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
-        ground.transform.position = o;
-        ground.transform.localScale = new Vector3(8f, 1f, 4f);
-        var gm = HanoiSetup.MaterialAsset("M_SigGround", "Universal Render Pipeline/Lit");
-        gm.SetColor("_BaseColor", new Color(0.35f, 0.35f, 0.33f));
-        ground.GetComponent<Renderer>().sharedMaterial = gm;
-        var sun = new GameObject("Sun").AddComponent<Light>();
-        sun.type = LightType.Directional;
-        sun.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
-        var cam = new GameObject("Cam").AddComponent<Camera>();
-        cam.clearFlags = CameraClearFlags.SolidColor;
-        cam.backgroundColor = new Color(0.55f, 0.65f, 0.8f);
-        cam.nearClipPlane = 0.1f;
-        var states = new[] { (TrafficSignal.Light.Green, false), (TrafficSignal.Light.Yellow, false), (TrafficSignal.Light.Red, true) };
-        for (int i = 0; i < 3; i++)
-        {
-            var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
-            go.transform.position = o + new Vector3(i * 4f, 0f, 0f);
-            var s = go.GetComponent<TrafficSignal>();
-            s.auto = false;
-            s.SetState(states[i].Item1, states[i].Item2);
-        }
-        for (int lod = 0; lod < 3; lod++)          // each LOD forced
-        {
-            var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
-            go.transform.position = o + new Vector3(lod * 3f, 0f, 8f);
-            var s = go.GetComponent<TrafficSignal>();
-            s.auto = false;
-            s.SetState(TrafficSignal.Light.Green, false);
-            go.GetComponent<LODGroup>().ForceLOD(lod);
-        }
-        HanoiSetup.Shot(cam, "sig_s2_warmup", o + new Vector3(4f, 4.8f, -9f), o + new Vector3(4f, 4.4f, 0f));   // first render of a new scene comes out empty
-        HanoiSetup.Shot(cam, "sig_s2_states", o + new Vector3(4f, 4.8f, 9f), o + new Vector3(4f, 4.4f, 0f));
-        HanoiSetup.Shot(cam, "sig_s2_head", o + new Vector3(1.2f, 5.1f, 3.6f), o + new Vector3(0.1f, 4.9f, 0.3f));
-        HanoiSetup.Shot(cam, "sig_s2_lods", o + new Vector3(3f, 3.6f, 14.5f), o + new Vector3(3f, 3.2f, 8f));
-        EditorSceneManager.SetActiveScene(prev);
-        EditorSceneManager.CloseScene(scene, true);
-        Debug.Log($"[Signals] shots in {HanoiSetup.ShotsDir}");
-    }
-
-    public static void RunBatch()
-    {
-        ImportSignal();
-        GalleryShots();
-    }
+    public static void RunBatch() => ImportSignal();
 }

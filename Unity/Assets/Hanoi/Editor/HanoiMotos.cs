@@ -7,9 +7,9 @@ using UnityEngine.Rendering;
 
 /// <summary>
 /// MOTO X4: motorbikes from Blender (Blender/scripts/build_moto.py -> Export/Vehicles: FBX, atlas,
-/// vehicles.json) as prefabs with LODGroups, a gallery street, and the parked bikes of the city
+/// vehicles.json) as prefabs with LODGroups, used for the parked bikes of the city
 /// (Map/osm_pipeline.place_motos -> city.json chunk.moto, placed by CityPlacer.PlaceMotos).
-/// Menu "Hanoi/Dev/Motos/..." (import: Hanoi/Dev/Import/Motos) or batch: -executeMethod HanoiMotos.RunBatch / RunCityBatch
+/// Menu Hanoi/Dev/Import/Motos or batch: -executeMethod HanoiMotos.RunBatch
 /// Prefabs:
 ///   SM_Moto_SH_C0..C5  parked bike, one prefab per paint colour (merged mesh per LOD); the city
 ///                      picks one at random per bike (seeded, so re-placing gives the same colours).
@@ -24,7 +24,6 @@ public static class HanoiMotos
     const string ModelsDir = MotoRoot + "/Models";
     const string PrefabDir = MotoRoot + "/Prefabs";
     const string TexDir = MotoRoot + "/Textures";
-    const string GalleryScene = MotoRoot + "/MotoGallery.unity";
     public const string ParkedId = "SM_Moto_SH";
     const string RigId = "SM_Moto_SH_Rig";
 
@@ -223,122 +222,5 @@ public static class HanoiMotos
     /// Parked bike prefab of colour k (0..5).
     public static GameObject LoadParked(int k) => LoadPrefab(ColourId(k));
 
-    // ------------------------------------------------------------------ gallery
-    [MenuItem("Hanoi/Dev/Motos/Build Moto Gallery")]
-    public static void BuildGallery()
-    {
-        var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
-        HanoiLighting.Apply();
-        var cam = Camera.main;
-        cam.farClipPlane = 2000f; cam.nearClipPlane = 0.05f; cam.fieldOfView = 60f;
-        var asphalt = HanoiSetup.LitMaterial("M_Asphalt", new Color(0.18f, 0.18f, 0.19f), 0.2f);
-        var paving = HanoiSetup.LitMaterial("M_Sidewalk", new Color(0.50f, 0.48f, 0.45f), 0.15f);
-        HanoiSetup.Box("Ground", new Vector3(0, -0.05f, 0), new Vector3(1000, 0.1f, 1000), asphalt);
-
-        // street along X like the tree gallery: tube houses facing +Z on a 4 m sidewalk, bikes in front
-        const float road = 4f, walk = 4f, lotW = 4f, walkY = 0.15f;
-        const int houses = 16;
-        float zHouse = -(road + walk);
-        float rowLen = houses * lotW;
-        var root = new GameObject("MotoGallery").transform;
-        HanoiSetup.Box("Sidewalk", new Vector3(0, walkY / 2, -(road + walk / 2)), new Vector3(rowLen + 20, walkY, walk), paving);
-        var tubes = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Hanoi/Library/Prefabs" })
-            .Select(g => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(g)))
-            .Select(g => g.GetComponent<BuildingVariant>())
-            .Where(v => v != null && v.type == "tube" && string.IsNullOrEmpty(v.exposed) && v.depth <= 12.5f).ToList();
-        var rng = new System.Random(5);
-        for (int i = 0; i < houses && tubes.Count > 0; i++)
-        {
-            var h = (GameObject)PrefabUtility.InstantiatePrefab(tubes[rng.Next(tubes.Count)].gameObject, root);
-            h.transform.SetPositionAndRotation(new Vector3(-rowLen / 2f + (i + 0.5f) * lotW, walkY, zHouse), Quaternion.identity);
-        }
-        // the same rule as the city: some fronts get 1-4 bikes against the facade, nose in or out
-        var colours = Enumerable.Range(0, Paints.Length).Select(LoadParked).ToArray();
-        int n = 0;
-        for (int i = 0; i < houses; i++)
-        {
-            if (i % 3 == 1) continue;                                  // empty fronts
-            int count = 1 + rng.Next(4);
-            bool noseIn = rng.NextDouble() < 0.7;
-            for (int k = 0; k < count; k++)
-            {
-                float x = -rowLen / 2f + (i + 0.5f) * lotW + (k - (count - 1) / 2f) * 0.8f;
-                var b = (GameObject)PrefabUtility.InstantiatePrefab(colours[PickPaint(rng.NextDouble())], root);
-                b.name = $"Moto_{n++:00}";
-                float yaw = (noseIn ? 180f : 0f) + (float)(rng.NextDouble() * 14 - 7);
-                b.transform.SetPositionAndRotation(new Vector3(x, walkY, zHouse + 0.35f + 1.0f), Quaternion.Euler(0, yaw, 0));
-            }
-        }
-        // LOD comparison, away from the street
-        var lodRoot = new GameObject("LodCompare").transform;
-        for (int k = 0; k < 3; k++)
-        {
-            var b = (GameObject)PrefabUtility.InstantiatePrefab(colours[4], lodRoot);
-            b.name = $"Moto_forceLOD{k}";
-            b.transform.SetPositionAndRotation(new Vector3(200f + k * 2.6f, 0f, 200f), Quaternion.Euler(0, 90f, 0));
-        }
-        var rig = (GameObject)PrefabUtility.InstantiatePrefab(LoadPrefab(RigId), lodRoot);
-        rig.transform.SetPositionAndRotation(new Vector3(200f + 8.2f, 0f, 200f), Quaternion.Euler(0, 90f, 0));
-        rig.GetComponent<MotoRig>().Drive(0.5f, -12f, 0f);                // steered + rolled, to show the pivots
-        EditorSceneManager.SaveScene(scene, GalleryScene);
-        Debug.Log($"[Motos] gallery: {n} parked bikes in front of {houses} tube houses -> {GalleryScene}");
-        CaptureShots();
-    }
-
-    [MenuItem("Hanoi/Dev/Motos/Capture Moto Shots")]
-    public static void CaptureShots()
-    {
-        if (EditorSceneManager.GetActiveScene().path != GalleryScene)
-            EditorSceneManager.OpenScene(GalleryScene);
-        EditorSettings.asyncShaderCompilation = false;
-        var cam = Camera.main;
-        float z = -(4f + 4f) + 1.35f;
-        HanoiSetup.Shot(cam, "x4_1_street_eye", new Vector3(-30f, 1.6f, -1.0f), new Vector3(-12f, 1.0f, z));
-        HanoiSetup.Shot(cam, "x4_2_close", new Vector3(-21f, 1.4f, -2.2f), new Vector3(-24f, 0.6f, z));
-        HanoiSetup.Shot(cam, "x4_3_far20", new Vector3(-20f, 1.7f, 14f), new Vector3(-10f, 1.0f, z));
-        HanoiSetup.Shot(cam, "x4_4_drone", new Vector3(-20f, 25f, 22f), new Vector3(0f, 0f, z));
-        var groups = Object.FindObjectsByType<LODGroup>(FindObjectsSortMode.None).Where(g => g.name.Contains("_forceLOD")).ToArray();
-        foreach (var g in groups) g.ForceLOD(int.Parse(g.name.Substring(g.name.Length - 1)));
-        HanoiSetup.Shot(cam, "x4_5_lods", new Vector3(204f, 1.3f, 194.5f), new Vector3(204f, 0.6f, 200f));
-        foreach (var g in groups) g.ForceLOD(-1);
-        Debug.Log($"[Motos] shots in {HanoiSetup.ShotsDir}");
-    }
-
-    public static void RunBatch()
-    {
-        ImportMotos();
-        BuildGallery();
-    }
-
-    // ------------------------------------------------------------------ city
-    [MenuItem("Hanoi/Dev/Motos/City Moto Shots")]
-    public static void CityShots()
-    {
-        EditorSettings.asyncShaderCompilation = false;
-        EditorSceneManager.OpenScene("Assets/Hanoi/City/City_Main.unity", OpenSceneMode.Single);
-        var reg = Object.FindFirstObjectByType<CityChunks>();
-        var cam = Camera.main;
-        // densest stretch of parked bikes (Map/out/report_motos_dense.png): map (x, y) -> Unity (x, z)
-        var c = new Vector3(-404.9f, 0f, -151.1f);
-        HanoiTrees.LoadAround(reg, c, 300f);
-        var along = new Vector3(0.80f, 0f, 0.60f);                   // street direction there (~37 deg)
-        var side = new Vector3(-along.z, 0f, along.x);               // towards the road
-        HanoiSetup.Shot(cam, "x4_c1_street", c - along * 22f + side * 5f + Vector3.up * 1.6f, c + along * 6f + Vector3.up * 0.8f);
-        HanoiSetup.Shot(cam, "x4_c2_walk", c - along * 10f + side * 2.6f + Vector3.up * 1.6f, c + along * 4f + Vector3.up * 0.7f);
-        HanoiSetup.Shot(cam, "x4_c3_drone", c + side * 30f + Vector3.up * 35f, c);
-        Debug.Log($"[Motos] city shots in {HanoiSetup.ShotsDir}");
-    }
-
-    /// Whole chain after a change of the bikes or of their layout (Map/osm_pipeline.py):
-    /// import bikes, place the city (houses + trees + bikes), rebuild HLOD, shots.
-    public static void RunCityBatch()
-    {
-        CityBenchmarkBuild.ConfigureRendering();
-        HanoiTrees.ImportTrees();
-        ImportMotos();
-        CityPlacer.Run();
-        ChunkBuilder.Run();
-        BuildGallery();
-        CityShots();
-    }
+    public static void RunBatch() => ImportMotos();
 }

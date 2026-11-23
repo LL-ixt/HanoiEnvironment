@@ -26,7 +26,7 @@ public class TrafficBehaviourWindow : EditorWindow
     double lastFollow;
     const float ObstacleRange = 30f;    // m: something nearer than this counts as "obstacle ahead"
 
-    [MenuItem("Hanoi/Traffic/Hành vi xe")]
+    [MenuItem("Hanoi/Traffic/Hành vi xe", priority = 20)]
     public static void OpenMenu() => Open();
 
     public static TrafficBehaviourWindow Open()
@@ -70,7 +70,7 @@ public class TrafficBehaviourWindow : EditorWindow
     /// Finds the system of the open scene (null if there is none).
     TrafficSystem FindSystem()
     {
-        if (sys == null) sys = FindFirstObjectByType<TrafficSystem>();
+        if (sys == null) sys = FindAnyObjectByType<TrafficSystem>();
         return sys;
     }
 
@@ -139,7 +139,7 @@ public class TrafficBehaviourWindow : EditorWindow
         string json = SessionState.GetString(KeepKey, "");
         if (json.Length == 0) return;
         SessionState.EraseString(KeepKey);
-        var s = FindFirstObjectByType<TrafficSystem>();
+        var s = FindAnyObjectByType<TrafficSystem>();
         if (s == null) return;
         var p = CreateInstance<TrafficPreset>();
         JsonUtility.FromJsonOverwrite(json, p);

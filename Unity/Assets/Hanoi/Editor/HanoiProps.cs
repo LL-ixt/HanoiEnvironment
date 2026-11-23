@@ -10,7 +10,7 @@ using UnityEngine.Rendering;
 /// props atlas, build_cart.py -> SM_Cart_Rac with the vehicle atlas) as prefabs with LODGroups, placed
 /// in the city from Map/osm_pipeline.place_props (city.json chunk.prop = [x, z, kind, yaw]) by
 /// CityPlacer.PlaceProps. Kind index = Ids (0 sign at sidewalk corners / alley mouths, 1 power pole,
-/// 2 garbage cart). Menu "Hanoi/Props/..." or batch -executeMethod HanoiProps.RunCityBatch.
+/// 2 garbage cart). Menu Hanoi/Dev/Import/Props or batch -executeMethod HanoiProps.RunBatch.
 /// Materials (Hanoi/Vehicle, no per-instance data): M_StreetProps = props atlas, no paint cell;
 /// M_Cart = the moto atlas with the green paint of Ref/xe rac.jpg.
 /// </summary>
@@ -111,39 +111,5 @@ public static class HanoiProps
     public static GameObject LoadPrefab(int kind) =>
         kind >= 0 && kind < Ids.Length ? AssetDatabase.LoadAssetAtPath<GameObject>($"{PrefabDir}/{Ids[kind]}.prefab") : null;
 
-    // ------------------------------------------------------------------ city shots
-    [System.Serializable] class ShotJ { public string name; public float[] camera, target; }
-    [System.Serializable] class ShotsJ { public ShotJ[] shots; }
-
-    /// Street views with signs, a pole, parked bikes, trees and a cart: spots and cameras picked by
-    /// Map/find_props_shot.py (camera on the street centreline at eye height, + a higher view).
-    [MenuItem("Hanoi/Dev/Props/City Props Shots")]
-    public static void CityShots()
-    {
-        EditorSettings.asyncShaderCompilation = false;
-        EditorSceneManager.OpenScene("Assets/Hanoi/City/City_Main.unity", OpenSceneMode.Single);
-        var reg = Object.FindFirstObjectByType<CityChunks>();
-        var cam = Camera.main;
-        var all = JsonUtility.FromJson<ShotsJ>(File.ReadAllText(Path.GetFullPath(Path.Combine(HanoiSetup.ProjectDir, "../Map/out/props_shot.json"))));
-        foreach (var s in all.shots)
-        {
-            var pos = new Vector3(s.camera[0], s.camera[1], s.camera[2]);
-            var tgt = new Vector3(s.target[0], s.target[1], s.target[2]);
-            HanoiTrees.LoadAround(reg, tgt, 300f);
-            HanoiSetup.Shot(cam, s.name, pos, tgt);
-        }
-        Debug.Log($"[Props] {all.shots.Length} city shots in {HanoiSetup.ShotsDir}");
-    }
-
-    /// Whole chain after the props or their layout changed: import, place the city, HLOD, shots.
-    public static void RunCityBatch()
-    {
-        CityBenchmarkBuild.ConfigureRendering();
-        HanoiTrees.ImportTrees();
-        HanoiMotos.ImportMotos();
-        ImportProps();
-        CityPlacer.Run();
-        ChunkBuilder.Run();
-        CityShots();
-    }
+    public static void RunBatch() => ImportProps();
 }

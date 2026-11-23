@@ -15,7 +15,7 @@ using UnityEngine.SceneManagement;
 /// TagScene tags by the structure of the scene (the root an object hangs under) and is called at the end of
 /// CityPlacer.Run (chunk scenes + main scene), ChunkBuilder.Run (HLOD), FlyoverBuilder.Build and TrafficBuilder, so every
 /// area of the City Generator comes out tagged. Only objects still "Untagged" are touched: a tag set by hand stays.
-/// Menus Hanoi/Dev/Tags/... tag scenes that already exist; batch: -executeMethod MapTags.RunBatch -area &lt;slug&gt; | -main | -flyovertest.
+/// Scenes that already exist are re-tagged with batch -executeMethod MapTags.RunBatch [-area &lt;slug&gt;].
 /// </summary>
 public static class MapTags
 {
@@ -116,7 +116,7 @@ public static class MapTags
                 paths.AddRange(Directory.GetFiles(dir, "*.unity").Select(f => CityTarget.ChunkDir + "/" + Path.GetFileName(f)).OrderBy(p => p));
             paths.Add(CityTarget.MainScene);
             paths.Add(FlyoverBuilder.ScenePath);
-            if (target == CityTarget.FlyoverTest) paths.Add(TrafficBuilder.ScenePath);
+            paths.Add(CityTarget.Dir + "/Traffic.unity");
             foreach (var p in paths)
             {
                 if (!File.Exists(Path.Combine(HanoiSetup.ProjectDir, p))) continue;
@@ -131,30 +131,17 @@ public static class MapTags
         return counts;
     }
 
-    [MenuItem("Hanoi/Dev/Tags/Tag all areas (Assets/Hanoi/Areas)")]
+    /// Re-tags every area (after a change of the tag rules). Batch: -executeMethod MapTags.RunBatch [-area <name>]
     public static void TagAreas()
     {
-        string root = Path.Combine(HanoiSetup.ProjectDir, "Assets/Hanoi/Areas");
-        if (!Directory.Exists(root)) return;
-        foreach (var d in Directory.GetDirectories(root)) TagTarget(CityTarget.Area(Path.GetFileName(d)));
+        foreach (var a in CityTarget.Areas()) TagTarget(CityTarget.Area(a));
     }
-
-    [MenuItem("Hanoi/Dev/Tags/Tag main map")]
-    public static void TagMain() => TagTarget(CityTarget.Main);
-
-    [MenuItem("Hanoi/Dev/Tags/Tag Flyover Test area")]
-    public static void TagFlyoverTest() => TagTarget(CityTarget.FlyoverTest);
-
-    [MenuItem("Hanoi/Dev/Tags/Declare tags only")]
-    public static void DeclareTags() => EnsureTags();
 
     public static void RunBatch()
     {
         var args = Environment.GetCommandLineArgs();
         int i = Array.IndexOf(args, "-area");
         if (i >= 0) TagTarget(CityTarget.Area(args[i + 1]));
-        else if (Array.IndexOf(args, "-main") >= 0) TagMain();
-        else if (Array.IndexOf(args, "-flyovertest") >= 0) TagFlyoverTest();
         else TagAreas();
     }
 }

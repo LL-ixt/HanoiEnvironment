@@ -29,7 +29,7 @@ public static class HanoiLighting
     public const float FogDensity = 0.0015f;
     public const float ShadowDistance = 150f;
 
-    [MenuItem("Hanoi/Lighting/Apply to Open Scene")]
+    [MenuItem("Hanoi/Ánh sáng cho scene đang mở", priority = 40)]
     public static void ApplyMenu()
     {
         Apply();

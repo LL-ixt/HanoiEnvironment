@@ -13,12 +13,11 @@ using UnityEngine.SceneManagement;
 ///    baked to world space. UV2 = (house world position, 2) so the shader derives the same paint /
 ///    dirt seed as for the separate house (HanoiSeeds in HanoiCommon.hlsl).
 ///  - The chunk's ground meshes (road, sidewalk, green, water) are merged as extra submeshes.
-/// Run after CityPlacer (which rebuilds the main scene). Menu "Hanoi/Dev/Map chính/Build HLOD" or batch:
-/// -executeMethod ChunkBuilder.RunBatch
+/// Run after CityPlacer (which rebuilds the main scene); called by CityGenerator.
 /// </summary>
 public static class ChunkBuilder
 {
-    // main map by default; a test area via CityTarget.With (FlyoverTest.cs)
+    // the area of CityTarget.With (CityGenerator)
     static string HlodDir => CityTarget.HlodDir;
     static string MainScene => CityTarget.MainScene;
     const string MatDir = "Assets/Hanoi/Materials";
@@ -136,13 +135,12 @@ public static class ChunkBuilder
         return -1;
     }
 
-    [MenuItem("Hanoi/Dev/Map chính/Build HLOD")]
     public static void Run()
     {
         var t0 = System.DateTime.Now;
         Directory.CreateDirectory(Path.Combine(HanoiSetup.ProjectDir, HlodDir));
         EditorSceneManager.OpenScene(MainScene, OpenSceneMode.Single);
-        var chunks = Object.FindFirstObjectByType<CityChunks>().chunks.ToList();
+        var chunks = Object.FindAnyObjectByType<CityChunks>().chunks.ToList();
 
         var results = new Dictionary<string, (string meshPath, bool[] used, int tris, int houses)>();
         long totalTris = 0; int totalHouses = 0, trees = 0, missingTrees = 0;
@@ -210,7 +208,7 @@ public static class ChunkBuilder
 
         // main scene: one renderer per chunk under "HLOD"
         var main = EditorSceneManager.OpenScene(MainScene, OpenSceneMode.Single);
-        var reg = Object.FindFirstObjectByType<CityChunks>();
+        var reg = Object.FindAnyObjectByType<CityChunks>();
         var old = main.GetRootGameObjects().FirstOrDefault(g => g.name == "HLOD");
         if (old != null) Object.DestroyImmediate(old);
         var hRoot = new GameObject("HLOD").transform;
@@ -235,57 +233,5 @@ public static class ChunkBuilder
         Debug.Log($"[HLOD] {trees} trees merged as crown blobs ({missingTrees} without an HLOD mesh)");
         Debug.Log($"[HLOD] {results.Count} chunks, {totalHouses} buildings merged, {totalTris:N0} triangles in total " +
                   $"(max {results.Values.Max(r => r.tris):N0} / chunk), {(System.DateTime.Now - t0).TotalSeconds:F0} s");
-    }
-
-    /// Same views twice: HLOD only, then the real chunk scenes with the HLOD hidden -> compare colours.
-    public static void Shots()
-    {
-        EditorSettings.asyncShaderCompilation = false;
-        EditorSceneManager.OpenScene(MainScene, OpenSceneMode.Single);
-        var cam = Camera.main;
-        var views = new (string name, Vector3 pos, Vector3 target)[]
-        {
-            ("mid_300m", new Vector3(500f, 140f, -260f), new Vector3(800f, 0f, 20f)),
-            ("far_1500m", new Vector3(-1100f, 1100f, -1500f), Vector3.zero),
-        };
-        foreach (var v in views) HanoiSetup.Shot(cam, $"m4_{v.name}_hlod", v.pos, v.target);
-
-        var reg = Object.FindFirstObjectByType<CityChunks>();
-        foreach (var c in reg.chunks)
-            EditorSceneManager.OpenScene(c.scenePath, OpenSceneMode.Additive);
-        reg.SyncHlod();                      // HLOD of every loaded chunk off
-        foreach (var v in views) HanoiSetup.Shot(cam, $"m4_{v.name}_houses", v.pos, v.target);
-        Debug.Log("[HLOD] shots written");
-    }
-
-    /// Whole-map pictures of the main scene alone (HLOD of every chunk, i.e. what the far view will be):
-    /// a top-down orthographic map and a few oblique views. Batch: -executeMethod ChunkBuilder.MapShots
-    [MenuItem("Hanoi/Dev/Map chính/Capture Map Overview")]
-    public static void MapShots()
-    {
-        EditorSettings.asyncShaderCompilation = false;
-        EditorSceneManager.OpenScene(MainScene, OpenSceneMode.Single);
-        var cam = Camera.main;
-        var reg = Object.FindFirstObjectByType<CityChunks>();
-        float x0 = reg.chunks.Min(c => c.boundsXZ.xMin), x1 = reg.chunks.Max(c => c.boundsXZ.xMax);
-        float z0 = reg.chunks.Min(c => c.boundsXZ.yMin), z1 = reg.chunks.Max(c => c.boundsXZ.yMax);
-        var centre = new Vector3((x0 + x1) / 2f, 0f, (z0 + z1) / 2f);
-        cam.farClipPlane = 6000f;
-        // top-down, north up
-        cam.orthographic = true;
-        cam.orthographicSize = (z1 - z0) / 2f + 40f;
-        HanoiSetup.ShotSized(cam, "map_topdown", centre + Vector3.up * 1500f, centre, 3200, (int)(3200 * (cam.orthographicSize * 2f) / (x1 - x0 + 80f)));
-        cam.orthographic = false;
-        cam.fieldOfView = 50f;
-        HanoiSetup.Shot(cam, "map_oblique_south", centre + new Vector3(0f, 1000f, -1900f), centre + new Vector3(0f, 0f, 150f));
-        HanoiSetup.Shot(cam, "map_oblique_west", centre + new Vector3(-2000f, 900f, -300f), centre);
-        HanoiSetup.Shot(cam, "map_oblique_high", centre + new Vector3(700f, 700f, -1100f), centre + new Vector3(-150f, 0f, 100f));
-        Debug.Log($"[Map] bounds x {x0:F0}..{x1:F0}, z {z0:F0}..{z1:F0} = {(x1 - x0) * (z1 - z0) / 1e6f:F1} km2 box, {reg.chunks.Count} chunks");
-    }
-
-    public static void RunBatch()
-    {
-        Run();
-        Shots();
     }
 }

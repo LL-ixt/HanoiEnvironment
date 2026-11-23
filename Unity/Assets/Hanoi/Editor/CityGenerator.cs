@@ -76,7 +76,7 @@ public class CityGenerator : EditorWindow
     // ------------------------------------------------------------------ helpers
     static string MapDir => Path.GetFullPath(Path.Combine(HanoiSetup.ProjectDir, "../Map"));
 
-    /// "Chùa Bộc (1).osm" -> "chua_boc_1": a name safe for folders, scene names and the chunk prefix.
+    /// "Phố Huế (1).osm" -> "pho_hue_1": a name safe for folders, scene names and the chunk prefix.
     public static string Slug(string s)
     {
         var d = (s ?? "").Replace('đ', 'd').Replace('Đ', 'D').Normalize(NormalizationForm.FormD);
