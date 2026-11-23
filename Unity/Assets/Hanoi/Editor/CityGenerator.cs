@@ -459,7 +459,10 @@ public class CityGenerator : EditorWindow
     {
         Application.LogCallback hook = (msg, st, type) =>
         {
-            if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) { errorsSeen++; Log("[Unity] " + msg); }
+            if (type != LogType.Error && type != LogType.Exception && type != LogType.Assert) return;
+            if (FromUnityPackage(msg, st)) { Log("[Unity, bỏ qua] " + msg); return; }
+            errorsSeen++;
+            Log("[Unity] " + msg);
         };
         Application.logMessageReceived += hook;
         try
@@ -510,6 +513,10 @@ public class CityGenerator : EditorWindow
             Repaint();
         }
     }
+
+    /// Errors of Unity's own packages (seen on the first import of a fresh clone, e.g. "Host type is not matching any asset
+    /// type at Path Packages/com.unity.render-pipelines.core/...") do not stop the build: only errors of this project count.
+    static bool FromUnityPackage(string msg, string stack) => (msg ?? "").Contains("Packages/com.unity.");
 
     void Step(string label, float frac, Action a)
     {

@@ -36,6 +36,8 @@ cd BuildingGenerate
 python -m pip install -r Map/requirements.txt
 ```
 
+> Nên clone vào **đường dẫn ngắn**, ví dụ `D:\BuildingGenerate`. Windows giới hạn đường dẫn ở 260 ký tự; nếu thư mục project nằm quá sâu, Unity sẽ lỗi khi import gói ShaderGraph.
+
 3. Mở **Unity Hub → Add → Add project from disk** → chọn thư mục `BuildingGenerate/Unity` (là thư mục con `Unity`, không phải thư mục gốc).
 4. Mở bằng Unity **6000.4.8f1**. Lần đầu Unity import toàn bộ asset nên mất vài phút. Các lần sau mở nhanh.
 5. Trên thanh menu sẽ có mục **Hanoi**.
@@ -121,6 +123,8 @@ Muốn sửa bản đồ bằng tay (thêm hoặc bỏ đường, vùng không x
 | Bấm Play nhưng không thấy xe | Kiểm tra scene `Traffic` đã mở chưa (nút **Mở** của khu mở đủ cả map và xe). Xe xuất hiện dần từ các đầu đường |
 | Nhìn xa không thấy nhà | Khu được dựng khi tắt HLOD. Tạo lại với HLOD bật |
 | Lệnh batch báo project đang bị khoá | Đóng Unity Editor trước khi chạy batch |
+| Lần mở đầu có lỗi `DirectoryNotFoundException … PackageCache/com.unity.shadergraph…` | Đường dẫn project quá dài (giới hạn 260 ký tự của Windows). Chuyển project tới đường dẫn ngắn như `D:\BuildingGenerate`, xoá thư mục `Unity/Library` rồi mở lại |
+| Log có dòng `[Unity, bỏ qua] … Packages/com.unity…` | Lỗi nội bộ của gói Unity, hay gặp ở lần import đầu tiên. Không ảnh hưởng tới việc dựng khu |
 | Material `M_Asphalt` / `M_Sidewalk` hiện là đã sửa trong git sau khi dựng | Chỉ khác ký tự xuống dòng (LF/CRLF), nội dung không đổi. Có thể `git checkout` lại |
 
 ## 7. Cấu trúc thư mục

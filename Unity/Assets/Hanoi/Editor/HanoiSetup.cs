@@ -271,6 +271,7 @@ public static class HanoiSetup
         var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
         tex.ReadPixels(new Rect(0, 0, w, h), 0, 0);
         tex.Apply();
+        Directory.CreateDirectory(ShotsDir);
         File.WriteAllBytes(Path.Combine(ShotsDir, name + ".png"), tex.EncodeToPNG());
         RenderTexture.active = null;
         cam.targetTexture = prev;
