@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="make_test_osm.py">
+  <bounds minlat="21.0038240" minlon="105.8437491" maxlat="21.0061760" maxlon="105.8462509"/>
+  <node id="1000" visible="true" version="1" lat="21.0050000" lon="105.8437491"/>
+  <node id="1001" visible="true" version="1" lat="21.0050000" lon="105.8450000"/>
+  <node id="1002" visible="true" version="1" lat="21.0050000" lon="105.8462509"/>
+  <node id="1003" visible="true" version="1" lat="21.0038240" lon="105.8450000"/>
+  <node id="1004" visible="true" version="1" lat="21.0061760" lon="105.8450000"/>
+  <way id="100" visible="true" version="1">
+    <nd ref="1000"/>
+    <nd ref="1001"/>
+    <tag k="highway" v="tertiary"/>
+    <tag k="name" v="Đường A"/>
+  </way>
+  <way id="101" visible="true" version="1">
+    <nd ref="1001"/>
+    <nd ref="1002"/>
+    <tag k="highway" v="tertiary"/>
+    <tag k="name" v="Đường A"/>
+  </way>
+  <way id="102" visible="true" version="1">
+    <nd ref="1003"/>
+    <nd ref="1001"/>
+    <tag k="highway" v="tertiary"/>
+    <tag k="name" v="Đường B"/>
+  </way>
+  <way id="103" visible="true" version="1">
+    <nd ref="1001"/>
+    <nd ref="1004"/>
+    <tag k="highway" v="tertiary"/>
+    <tag k="name" v="Đường B"/>
+  </way>
+</osm>

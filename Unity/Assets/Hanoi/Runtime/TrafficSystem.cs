@@ -56,7 +56,7 @@ using UnityEngine;
 ///    lane, leans / steers with the curvature of its real path (lane bend + swerve; MotoRig.LeanFor / SteerFor).
 /// Play mode: Start populates (a timetable starts empty), Update steps. Editor tools: Init / Populate / Simulate / Pose.
 /// </summary>
-public class TrafficSystem : MonoBehaviour
+public partial class TrafficSystem : MonoBehaviour   // game-theory layer (Plan GAME): TrafficGame.cs
 {
     [Serializable]
     public class Slot { public MotoRig moto; public Renderer[] rider; public CarRig car; public Renderer[] paint; }   // a bike + rider, or a car
@@ -155,7 +155,7 @@ public class TrafficSystem : MonoBehaviour
     const float SignalHardBrake = 6f;     // m/s2: a red is obeyed up to this braking (yellow: 1.5 x the comfortable one)
     const float JunctionOffset = 13f;     // s: the clocks of neighbouring signalled junctions do not switch together
 
-    class Veh
+    partial class Veh
     {
         public Slot slot;
         public int index, laneIdx;             // place in the pool, place in the lane's list (sorted by s)
@@ -319,6 +319,7 @@ public class TrafficSystem : MonoBehaviour
         sources.Clear();
         for (int i = 0; i < net.lanes.Count; i++) if (net.lanes[i].src && !net.lanes[i].link) sources.Add(i);
         stats = new Stats();
+        GameInit();
         spawnTimer = 0f;
         time = 0f;
         stepCount = 0;            // the gap-seeking rhythm; left over from an earlier run it acted as a hidden extra seed
@@ -614,10 +615,12 @@ public class TrafficSystem : MonoBehaviour
         a.next = Choose(lane, P(a));
         a.roll = (float)rng.NextDouble();
         a.boldU = (float)rng.NextDouble();
+        if (gameOn) { a.level = RollLevel(); a.gPat = rolledPat; RollNorm(a); a.gLevelSet = true; gameStats.spawnedBy[a.level]++; }   // own generator: the traffic draws stay the same
         a.latT = a.car ? 0f : (float)(rng.NextDouble() * 2 - 1) * LatMax(lane);   // cars keep the lane centre
         a.lat = a.latPrev = a.latT;
         a.v = vFrac *Mathf.Max(2.5f, Wanted(a, net.lanes[lane].speed));
         a.onFly = net.lanes[lane].fly;
+        if (a.car) GameSize(a);                            // Plan GAME: big vehicle or car (no-op with the game off)
         if (a.car)
         {
             // random look: car paint
@@ -629,6 +632,7 @@ public class TrafficSystem : MonoBehaviour
             if (HasBikePaint) PaintBike(a, rng.NextDouble());
             if (HasRiderLook(a)) { double shirt = rng.NextDouble(), helmet = rng.NextDouble(); PaintRider(a, shirt, helmet); }
         }
+        GameTint(a);                                       // Plan GAME: colour of the level (or back to the materials)
         Go(a.slot).SetActive(true);
         stats.spawned++;
         return true;
@@ -646,6 +650,7 @@ public class TrafficSystem : MonoBehaviour
         a.sigSeen = a.sigGo = -1;
         a.endS = -1f;
         a.own = null;
+        GameReset(a);
     }
 
     bool HasCarPaint(Veh a) => carMats != null && carMats.Length > 0 && a.slot.paint != null;
@@ -866,6 +871,7 @@ public class TrafficSystem : MonoBehaviour
         var p = P(a);
         var ln = net.lanes[a.lane];
         float v0 = Mathf.Max(2.5f, Wanted(a, ln.speed));
+        if (gameOn && a.gPush) v0 *= PushSpeed;                       // Plan GAME: a committed bully speeds up (signal)
         float dEnd = ln.Length - a.s;
         float ratio = 0f;
         a.wanted = v0;
@@ -876,7 +882,7 @@ public class TrafficSystem : MonoBehaviour
         // only the lanes that matter are looked at (per-lane lists, rebuilt every step): the own lane, the next lane,
         // the lane past a junction link and the sibling links of this lane
         float reach = p.minGap + a.v * p.headway + a.v * a.v / (2f * Mathf.Sqrt(p.accel * p.brake));
-        float widest = 0.5f * (a.len + CarLen);                       // the longest vehicle ahead: smallest gap at a position
+        float widest = 0.5f * (a.len + MaxLen);                       // the longest vehicle ahead: smallest gap at a position
         var same = byLane[a.lane];
         for (int i = a.laneIdx + 1; i < same.Count; i++)
         {
@@ -973,7 +979,11 @@ public class TrafficSystem : MonoBehaviour
                 if (a.next2 < 0) a.next2 = After(a, a.next, 2);
                 if (a.next2 >= 0 && net.lanes[a.next2].link) { tgt = a.next2; dStop = dEnd + nl.Length; }
             }
-            if (!a.atRed && tgt >= 0 && a.hold != tgt && a.hold2 != tgt && dStop < a.v * a.v / (2f * p.brake) + 3f)
+            if (gameOn && !a.atRed && tgt >= 0 && a.hold != tgt && a.hold2 != tgt && (a.gTgt == tgt || dStop < GameZone(a, p)))
+                GameJunction(a, tgt, dStop, p, ref ratio);                // Plan GAME: Level-k / Bayes / commitment
+            else if (gameOn && tgt >= 0 && (a.hold == tgt || a.hold2 == tgt))
+                GameEmergency(a, tgt, dStop, ref ratio);
+            else if (!gameOn && !a.atRed && tgt >= 0 && a.hold != tgt && a.hold2 != tgt && dStop < a.v * a.v / (2f * p.brake) + 3f)
             {
                 bool room = ExitHasRoom(a, tgt);
                 // a long wait may squeeze past the cross traffic, never into a full exit: standing inside the junction
@@ -987,6 +997,7 @@ public class TrafficSystem : MonoBehaviour
                 }
             }
         }
+        if (gameOn && a.car) GameCutInCheck(a);                      // Plan GAME: cut-ins in front of cars / big vehicles
         if (a.car && measure)
         {
             // a bike leader that makes the rolling car brake harder than CutInBrake: did the bike just come into the car's
@@ -1011,7 +1022,10 @@ public class TrafficSystem : MonoBehaviour
             a.lastLead = nb;
         }
         float free = 1f - Mathf.Pow(a.v / v0, 4f);
-        return Mathf.Clamp(p.accel * (free - ratio * ratio), -7f, p.accel);
+        float acc = Mathf.Clamp(p.accel * (free - ratio * ratio), -7f, p.accel);
+        if (gameOn && a.gHes > 0f && acc > 0f) acc = 0f;               // Plan GAME: hesitating after a Leader/Follower flip
+        if (a.big && acc < -BigMaxBrake) acc = -BigMaxBrake;           // Plan GAME: a heavy vehicle cannot stop like a car
+        return acc;
     }
 
     /// IDM interaction with something `gap` m ahead going `vl` m/s; the tightest one is remembered on the vehicle (State view).
@@ -1061,6 +1075,7 @@ public class TrafficSystem : MonoBehaviour
             a.sigSeen = sl;
             if (rng.NextDouble() < runRedChance) { a.sigGo = sl; return false; }
         }
+        if (gameOn && GameRunsRed(a, sl, dist)) { a.sigGo = sl; return false; }   // Plan GAME: violator / following the crowd
         float front = dist - 0.5f * a.len;
         float brake = st == TrafficSignal.Light.Yellow ? 1.5f * p.brake : SignalHardBrake;
         if (a.v > 1f && front < a.v * a.v / (2f * brake)) { a.sigGo = sl; return false; }   // cannot stop: clears the junction
@@ -1164,9 +1179,11 @@ public class TrafficSystem : MonoBehaviour
     {
         float latBefore = a.lat;
         a.latPrev = a.lat;
+        if (gameOn) GameMove(a, dt);
         a.v = Mathf.Max(0f, a.v + a.acc * dt);
         float ds = a.v * dt;
         var cur = net.lanes[a.lane];
+        if (gameOn && cur.signal > 0 && a.s < cur.stopS && a.s + ds >= cur.stopS) GameStopLine(a);   // Plan GAME
         if (useSignals && cur.signal > 0 && a.s < cur.stopS && a.s + ds >= cur.stopS && LightOf(cur.signal - 1, cur.phase) == TrafficSignal.Light.Red)
         {
             stats.redCrossed++;
@@ -1180,7 +1197,7 @@ public class TrafficSystem : MonoBehaviour
             a.wait += dt;
             stats.maxWait = Mathf.Max(stats.maxWait, a.wait);
             // under a light the stream that blocks ends with its phase: only a real gridlock (a whole cycle) forces the entry
-            float limit = P(a).patience + (useSignals && a.waitSignalled ? 2f * (signalGreen + signalYellow + signalAllRed) : 0f);
+            float limit = P(a).patience * (gameOn ? a.gPat : 1f) + (useSignals && a.waitSignalled ? 2f * (signalGreen + signalYellow + signalAllRed) : 0f);
             if (a.wait > limit && !a.force)
             {
                 a.force = true;
@@ -1193,6 +1210,7 @@ public class TrafficSystem : MonoBehaviour
         var ln = net.lanes[a.lane];
         while (a.s > ln.Length)
         {
+            if (gameOn && ln.link) GameLeftLink(a.lane);                          // Plan GAME: post-encroachment time
             a.s -= ln.Length;
             if (Scheduled) laneLeft[a.lane]++;
             if (a.hold == a.lane) { holders[a.lane]--; a.hold = a.hold2; a.hold2 = -1; a.force = false; a.wait = 0f; }
@@ -1211,6 +1229,8 @@ public class TrafficSystem : MonoBehaviour
             if (a.route != null && (++a.pos >= a.route.Length || a.route[a.pos] != a.lane)) stats.offRoute++;
             a.next = a.next2 >= 0 ? a.next2 : After(a, a.lane, 1);
             a.next2 = -1;
+            if (gameOn && a.gTgt == a.lane) GameEnd(a);                           // Plan GAME: entered without a decision to go
+            if (gameOn && ln.link) GameEnteredLink(a, a.lane);
             if (ln.link && a.hold != a.lane)                                      // could not stop in time
             {
                 if (!CanEnter(a.lane) && stats.overlaps.Count < 14)
@@ -1351,7 +1371,7 @@ public class TrafficSystem : MonoBehaviour
                 if (Mathf.Abs(pa.y - pb.y) > 2f) continue;                 // flyover over the street
                 float d = Mathf.Sqrt((pa.x - pb.x) * (pa.x - pb.x) + (pa.z - pb.z) * (pa.z - pb.z));
                 if (d < stats.minDist) stats.minDist = d;
-                if (d < (a.car ? 0.9f : 0.35f) + (b.car ? 0.9f : 0.35f))      // body half widths
+                if (d < HalfWidth(a) + HalfWidth(b))                          // body half widths
                 {
                     stats.collisionFrames++;
                     if (a.car || b.car)
@@ -1395,7 +1415,7 @@ public class TrafficSystem : MonoBehaviour
     {
         a.roomL = a.roomR = float.MaxValue;
         if (a.car && Mathf.Abs(a.latT - a.lat) < 0.02f && Mathf.Abs(a.latV) < 0.01f) return;     // a car in its lane centre
-        float win = 0.5f * (a.len + CarLen) + 0.3f;
+        float win = 0.5f * (a.len + MaxLen) + 0.3f;
         RoomIn(a, byLane[a.lane], 1f, 0f, win);
         if (!a.car && NoCutIn && (Mathf.Abs(a.latT - a.lat) > 0.02f || Mathf.Abs(a.latV) > 0.01f)) CarRoom(a);
         if (openRoad && !net.lanes[a.lane].link)
@@ -1433,7 +1453,7 @@ public class TrafficSystem : MonoBehaviour
     // keeps the larger gap it wants, the next bike fills that one too and the car never gets anywhere. A bike only moves in
     // front of a car when the car would not have to brake harder than CutInBrake (bold riders accept up to CutInBold x more);
     // in front of a standing car it may (bikes fill every gap at a red light).
-    bool NoCutIn => carCutInRule && (experimentOff & 8192) == 0;
+    bool NoCutIn => (carCutInRule || (gameOn && gapRuleOn)) && (experimentOff & 8192) == 0;   // Plan GAME: gap acceptance
     const float CutInBrake = 1f;      // m/s2 the car may have to brake for a calm rider
     const float CutInBold = 2.5f;     // the boldest rider accepts this times more
     const float CutInLook = 40f;      // m behind the bike: a car further back has time for anything
@@ -1444,6 +1464,7 @@ public class TrafficSystem : MonoBehaviour
     bool CutsIn(Veh b, Veh c, float gap)
     {
         if (c.v < CutInRolling) return false;
+        if (gameOn && gapRuleOn) return GameCutVeto(b, c, gap);     // Plan GAME: TTC as the rider perceives it (tau + illusion)
         var p = P(c);
         float star = p.minGap + Mathf.Max(0f, c.v * p.headway + c.v * (c.v - b.v) / (2f * Mathf.Sqrt(p.accel * p.brake)));
         float r = star / Mathf.Max(gap, 0.1f);
@@ -1708,7 +1729,7 @@ public class TrafficSystem : MonoBehaviour
         LatRange(a, out float lo, out float hi);                           // (but everyone fills up to the stop line)
         if (hi - lo < 0.2f) return;
         seekLo = lo; seekHi = hi;
-        Gather(a, -(CarLen + 0.5f), SeekLook + CarLen);
+        Gather(a, -(MaxLen + 0.5f), SeekLook + MaxLen);
         takeable.Clear();
         if (openRoad && !net.lanes[a.lane].link)
             foreach (var ad in adjacent[a.lane]) takeable.Add(CanTake(a, ad.lane));
@@ -2193,6 +2214,15 @@ public class TrafficSystem : MonoBehaviour
         a.own = roster.ProfileOf(src);
         a.roll = src.roll;
         a.boldU = src.boldSet ? src.bold : Hash01(a.person * 7919 + seed * 31);   // the same person is always as bold
+        if (gameOn)                                                               // ... and always of the same level
+        {
+            a.level = LevelFromU(Hash01(a.person * 104729 + seed * 17));
+            a.gPat = 1f + patienceSpread * (Hash01(a.person * 7477 + seed * 5) * 2f - 1f);
+            RollNorm(a, Hash01(a.person * 5381 + seed * 3), Hash01(a.person * 3571 + seed * 11));
+            a.gLevelSet = true;
+        }
+        if (a.car && a.big) GameSize(a);                                          // a roster car is never big
+        GameTint(a);
     }
 
     /// Editor card: the person on vehicle i was edited -> takes effect now. False if the vehicle carries nobody of the roster.
@@ -2502,7 +2532,7 @@ public class TrafficSystem : MonoBehaviour
             LatRange(a, out float lo, out float hi);
             if (hi - lo < 0.2f) continue;
             seekLo = lo; seekHi = hi;
-            Gather(a, -(CarLen + 0.5f), SeekLook + CarLen);
+            Gather(a, -(MaxLen + 0.5f), SeekLook + MaxLen);
             float here = ReachAhead(a, a.lat), best = here, at = a.lat;
             for (float c = lo; c <= hi + 0.001f; c += 0.2f) { float r = ReachAhead(a, c); if (r > best) { best = r; at = c; } }
             if (best - here < 2.5f) continue;

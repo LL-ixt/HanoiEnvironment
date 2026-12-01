@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="make_test_osm.py">
+  <bounds minlat="21.0044572" minlon="105.8434604" maxlat="21.0055428" maxlon="105.8465396"/>
+  <node id="1000" visible="true" version="1" lat="21.0050000" lon="105.8434604"/>
+  <node id="1001" visible="true" version="1" lat="21.0050000" lon="105.8442302"/>
+  <node id="1002" visible="true" version="1" lat="21.0050000" lon="105.8450000"/>
+  <node id="1003" visible="true" version="1" lat="21.0050000" lon="105.8457698"/>
+  <node id="1004" visible="true" version="1" lat="21.0050000" lon="105.8465396"/>
+  <way id="100" visible="true" version="1">
+    <nd ref="1000"/>
+    <nd ref="1001"/>
+    <nd ref="1002"/>
+    <nd ref="1003"/>
+    <nd ref="1004"/>
+    <tag k="highway" v="tertiary"/>
+    <tag k="name" v="Đường thẳng"/>
+  </way>
+</osm>

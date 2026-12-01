@@ -110,6 +110,7 @@ Muốn sửa bản đồ bằng tay (thêm hoặc bỏ đường, vùng không x
   4. Tab **Sinh test**: sinh hàng loạt người theo các tuyến đã có (số người, khung giờ, giờ cao điểm, tỷ lệ ô tô).
 
   Danh sách được lưu ở `Areas/<tên khu>/Roster.asset`.
+- **Hanoi → Traffic → Hành vi trò chơi (game theory)**: prototype nghiên cứu hành vi (Level-k, niềm tin Bayes, chìa đầu xe, ảo giác xe lớn, vượt đèn đỏ theo đám đông, tiến hoá chiến lược) trên các khu thí nghiệm `xroad`, `xroad_sig`, `road2`. Chi tiết: [docs/traffic-game-research.md](docs/traffic-game-research.md).
 - **Hanoi → Ánh sáng cho scene đang mở**: áp bầu trời, nắng và hậu kỳ cho scene đang mở (scene tạo bằng cửa sổ đã có sẵn).
 
 ## 6. Lỗi thường gặp
